@@ -38,8 +38,10 @@ extension SettingRowButton {
       HStack {
         Image(icon: icon)
           .resizable()
+          .renderingMode(.template)
           .scaledToFit()
           .frame(width: 24, height: 24)
+          .foregroundStyle(.icon)
 
         Text(title)
           .font(.B1_M)

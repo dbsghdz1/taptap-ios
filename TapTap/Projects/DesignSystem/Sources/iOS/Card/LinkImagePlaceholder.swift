@@ -5,17 +5,19 @@ public struct LinkImagePlaceholder: View {
   private let brand: LinkBrand?
   private let width: CGFloat
   private let height: CGFloat
+  private let cornerRadius: CGFloat
 
-  public init(linkURL: String?, width: CGFloat, height: CGFloat) {
+  public init(linkURL: String?, width: CGFloat, height: CGFloat, cornerRadius: CGFloat = 6) {
     self.brand = LinkBrand(urlString: linkURL)
     self.width = width
     self.height = height
+    self.cornerRadius = cornerRadius
   }
 
   public var body: some View {
     content
       .frame(width: width, height: height)
-      .clipShape(RoundedRectangle(cornerRadius: 6))
+      .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
       .accessibilityHidden(true)
   }
 

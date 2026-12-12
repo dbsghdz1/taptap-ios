@@ -59,14 +59,15 @@ public extension SearchRecentRowView {
             .renderingMode(.template)
             .foregroundStyle(buttonColor)
             .frame(width: 24, height: 24)
+            .padding(PointerStyle.needsVisibleControls ? 10 : 0)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .onHover { isDeleteHovered = $0 }
-        .opacity(isHovered ? 1 : 0)
+        .opacity(isHovered || PointerStyle.needsVisibleControls ? 1 : 0)
       }
       .padding(.horizontal, 20)
-      .frame(height: 36)
+      .frame(height: PointerStyle.needsVisibleControls ? 44 : 36)
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)

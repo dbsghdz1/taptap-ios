@@ -39,6 +39,15 @@ struct HighlightListSection: View {
         if let popupTarget,
            let anchor = preferences[popupTarget] {
           let rect = proxy[anchor]
+
+          if PointerStyle.needsVisibleControls {
+            Color.clear
+              .contentShape(Rectangle())
+              .frame(width: 10_000, height: 10_000)
+              .offset(x: -5_000, y: -5_000)
+              .onTapGesture { self.popupTarget = nil }
+          }
+
           popup(for: popupTarget)
             .position(
               x: rect.maxX - HighlightPopupLayout.width / 2,

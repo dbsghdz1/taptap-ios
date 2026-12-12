@@ -98,6 +98,13 @@ public struct LinkDetailView: View {
       }
     }
     .background(Color.background)
+    .onAppear { ShellEvents.send(.screenViewed(.linkDetail)) }
+    #if os(iOS)
+    .onChange(of: deleteTarget != nil) { _, isPresented in
+      guard isPresented else { return }
+      UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
+    #endif
     .onDisappear {
       if !viewModel.isDeleted {
         viewModel.saveMemoIfNeeded()
@@ -181,8 +188,10 @@ private extension LinkDetailView {
       NSWorkspace.shared.open(url)
     }
 #else
-    // iPadOS에는 기본 브라우저 지정 개념이 있어 특정 앱을 지목하지 않고 시스템에 맡긴다.
-    UIApplication.shared.open(url)
+    guard let safariURL = URL(string: "x-safari-\(url.absoluteString)") else { return }
+    UIApplication.shared.open(safariURL) { isOpened in
+      if !isOpened { UIApplication.shared.open(url) }
+    }
 #endif
   }
 

@@ -84,7 +84,7 @@ public struct MacPopupItem: View {
       }
       .padding(.leading, 8)
       .padding(.trailing, 40)
-      .padding(.vertical, 6)
+      .padding(.vertical, PointerStyle.needsVisibleControls ? 11 : 6)
       .frame(width: 160, alignment: .leading)
       .background(backgroundColor)
       .clipShape(RoundedRectangle(cornerRadius: 6))

@@ -22,7 +22,7 @@ public struct AddLinkView: View {
   
   @Environment(\.modelContext) private var modelContext
   
-  @State private var linkURL: String = ""
+  @State private var linkURL: String
   @State private var selectedCategoryID: UUID?
   @State private var isSaving: Bool = false
   @State private var statusMessage: String?
@@ -31,6 +31,7 @@ public struct AddLinkView: View {
 
   
   public init(
+    initialURL: String = "",
     categories: [CategoryItem] = [],
     totalLinkCount: Int = 0,
     backForwardLeadingPadding: CGFloat = 20,
@@ -39,6 +40,7 @@ public struct AddLinkView: View {
     onAddCategory: @escaping () -> Void = {},
     onBack: @escaping () -> Void = {}
   ) {
+    self._linkURL = State(initialValue: initialURL)
     self.categories = categories
     self.totalLinkCount = totalLinkCount
     self.backForwardLeadingPadding = backForwardLeadingPadding
@@ -76,6 +78,7 @@ public struct AddLinkView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .background(Color.background)
+    .onAppear { ShellEvents.send(.screenViewed(.addLink)) }
     .task(id: linkURL) {
       await checkDuplicateLink(for: linkURL)
     }
@@ -172,6 +175,7 @@ private extension AddLinkView {
       
       modelContext.insert(article)
       try modelContext.save()
+      ShellEvents.send(.linkSaved(hasCategory: selectedCategory != nil))
       
       linkURL = ""
       selectedCategoryID = nil

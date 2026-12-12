@@ -32,6 +32,9 @@ public struct RootView: View {
   @State private var isDuplicateCategoryName: Bool = false
   
   @ObservedObject var searchViewModel: SearchViewModel
+  private let options: ShellOptions
+  @Binding private var addLinkRequest: String?
+  @State private var addLinkURL: String = ""
   @State private var isSearchOverlayPresented: Bool = false
   
   @State private var wasAutoCollapsed: Bool = false
@@ -52,8 +55,14 @@ public struct RootView: View {
   @State private var editCategoryIconNumber: Int = 1
   @State private var isDuplicateEditCategoryName: Bool = false
 
-  public init(searchViewModel: SearchViewModel) {
+  public init(
+    searchViewModel: SearchViewModel,
+    options: ShellOptions = ShellOptions(),
+    addLinkRequest: Binding<String?> = .constant(nil)
+  ) {
     self.searchViewModel = searchViewModel
+    self.options = options
+    self._addLinkRequest = addLinkRequest
   }
 
   private var isSeeAllSelected: Bool {
@@ -91,7 +100,9 @@ public struct RootView: View {
           currentHeight = newHeight
         }
     }
+    #if os(macOS)
     .frame(minWidth: 640, minHeight: 450)
+    #endif
   }
   
   private var contentView: some View {
@@ -106,7 +117,7 @@ public struct RootView: View {
             selectedCategoryID: selectedCategoryID,
             isCollapsed: isSidebarCollapsed,
             onToggleSidebar: toggleSidebar,
-            onAddLink: showAddLink,
+            onAddLink: { showAddLink() },
             onSeeAllLinks: showAllLinks,
             onAddCategory: showAddCategoryPopover,
             onSelectCategory: { category in
@@ -181,6 +192,7 @@ public struct RootView: View {
             onClose: closeAddCategoryPopover,
             onSave: saveNewCategory
           )
+          .modifier(VisibleHeightFrame(height: currentHeight))
           .zIndex(30)
           .onEscape { closeAddCategoryPopover() }
         }
@@ -200,6 +212,7 @@ public struct RootView: View {
             onClose: closeEditCategoryPopover,
             onSave: saveEditedCategory
           )
+          .modifier(VisibleHeightFrame(height: currentHeight))
           .zIndex(30)
           .onEscape { closeEditCategoryPopover() }
         }
@@ -215,6 +228,7 @@ public struct RootView: View {
             isDontShowAgainChecked: $isAddLinkNoticeDontShowAgain,
             onClose: closeAddLinkNotice
           )
+          .modifier(VisibleHeightFrame(height: currentHeight))
           .zIndex(30)
           .onEscape { closeAddLinkNotice() }
         }
@@ -226,9 +240,17 @@ public struct RootView: View {
             .contentShape(Rectangle())
             .onTapGesture { isSettingAlertPresented = false }
 
-          SettingAlertView(onClose: { isSettingAlertPresented = false })
+          SettingAlertView(
+            guides: options.guides,
+            onGuideTap: { guide in
+              isSettingAlertPresented = false
+              options.onGuideTap(guide)
+            },
+            onClose: { isSettingAlertPresented = false }
+          )
             .padding(.horizontal, currentWidth < 600 ? 20 : 0)
             .padding(.vertical, currentHeight < 640 ? 20 : 0)
+            .modifier(VisibleHeightFrame(height: currentHeight))
             .zIndex(30)
             .onEscape { isSettingAlertPresented = false }
         }
@@ -246,6 +268,7 @@ public struct RootView: View {
             onSelect: movePopoverOnSelect,
             onDismiss: dismissMovePicker
           )
+          .modifier(VisibleHeightFrame(height: currentHeight))
           .zIndex(30)
           .onEscape { dismissMovePicker() }
         }
@@ -270,6 +293,14 @@ public struct RootView: View {
       .frame(maxWidth: .infinity, maxHeight: .infinity)
       .onAppear {
         searchViewModel.updateArticles(articles)
+      }
+      .onChange(of: addLinkRequest) { _, url in
+        guard let url else { return }
+        addLinkRequest = nil
+        showAddLink(url: url)
+      }
+      .onChange(of: isSearchOverlayPresented) { _, isPresented in
+        if isPresented { ShellEvents.send(.screenViewed(.search)) }
       }
       .onChange(of: articles) { _, newValue in
         searchViewModel.updateArticles(newValue)
@@ -408,6 +439,7 @@ public struct RootView: View {
     
     do {
       try modelContext.save()
+      ShellEvents.send(.categoryCreated(totalCount: allCategories.count))
       linkListViewModel.selectContext(.category(newCategory.id))
       closeAddCategoryPopover()
     } catch {
@@ -419,6 +451,7 @@ public struct RootView: View {
   private func toggleCategoryFavorite(_ categoryID: UUID) {
     do {
       try CategoryCommand(context: modelContext).toggleFavorite(id: categoryID)
+      ShellEvents.send(.categoryFavoriteToggled(isFavorite: category(id: categoryID)?.isFavorite ?? false))
     } catch {
       print("Failed to toggle category favorite: \(error)")
     }
@@ -442,7 +475,9 @@ public struct RootView: View {
         linkListViewModel.selectContext(.allLinks)
       }
       
+      let linkCount = (category(id: categoryID)?.links ?? []).count
       try CategoryCommand(context: modelContext).deleteCategory(id: categoryID)
+      ShellEvents.send(.categoryDeleted(linkCount: linkCount))
     } catch {
       print("Failed to delete category: \(error)")
     }
@@ -454,14 +489,16 @@ public struct RootView: View {
         articles: articles,
         categories: allCategories,
         viewModel: linkListViewModel,
-        onAddLink: showAddLink,
-        editToolbarBackForwardLeadingPadding: isSidebarCollapsed ? 72 : 20
+        onAddLink: { showAddLink() },
+        editToolbarBackForwardLeadingPadding: isSidebarCollapsed ? 72 : 20,
+        header: options.listHeader
       )
 
       if selectedDetail == .addLink {
         // AddLinkView는 자체 상단바("링크 추가하기" + 추가 버튼)를 그리므로
         // contentStack에서 MacToolbar를 숨긴 상태(selectedDetail != .linkList)로 들어온다.
         AddLinkView(
+          initialURL: addLinkURL,
           categories: allCategories,
           totalLinkCount: articles.count,
           backForwardLeadingPadding: isSidebarCollapsed ? 72 : 20,
@@ -470,6 +507,7 @@ public struct RootView: View {
           onAddCategory: showAddCategoryPopover,
           onBack: { selectedDetail = .linkList }
         )
+        .id(addLinkURL)
       }
     }
   }
@@ -517,6 +555,7 @@ public struct RootView: View {
         name: trimmedName,
         icon: CategoryIcon(number: editCategoryIconNumber)
       )
+      ShellEvents.send(.categoryEdited)
     } catch {
       print("Failed to update category: \(error)")
     }
@@ -554,18 +593,20 @@ public struct RootView: View {
     }
   }
 
-  private func showAddLink() {
+  private func showAddLink(url: String = "") {
     isSearchOverlayPresented = false
     isSaveSuccessToastPresented = false
     searchViewModel.clearSearch()
     linkListViewModel.endEditing()
+    addLinkURL = url
     selectedDetail = .addLink
-    isAddLinkNoticePresented = !isAddLinkNoticeHidden
+    isAddLinkNoticePresented = url.isEmpty && !isAddLinkNoticeHidden
   }
 
   private func openArticleDetail(_ article: ArticleItem) {
     article.lastViewedDate = Date()
     try? modelContext.save()
+    ShellEvents.send(.linkOpened(isFromSearch: true))
 
     selectedDetail = .linkList
     isSearchOverlayPresented = false
@@ -594,6 +635,16 @@ public struct RootView: View {
     saveSuccessCategoryName = article.category?.categoryName ?? "전체"
     saveSuccessToastID = UUID()
     isSaveSuccessToastPresented = true
+  }
+}
+
+private struct VisibleHeightFrame: ViewModifier {
+  let height: CGFloat
+
+  func body(content: Content) -> some View {
+    content
+      .frame(maxHeight: height)
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
   }
 }
 

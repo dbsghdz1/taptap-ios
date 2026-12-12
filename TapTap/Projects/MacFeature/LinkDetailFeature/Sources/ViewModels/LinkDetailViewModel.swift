@@ -69,8 +69,10 @@ public final class LinkDetailViewModel {
     let nextMemo = editedMemo.trimmingCharacters(in: .whitespacesAndNewlines)
     guard nextMemo != article.userMemo else { return }
 
+    let isEdit = !article.userMemo.isEmpty
     article.userMemo = nextMemo
     saveChanges {
+      ShellEvents.send(.memoSaved(isEdit: isEdit))
       if showsToast {
         showToast("메모를 저장했어요")
       }
@@ -88,6 +90,7 @@ public final class LinkDetailViewModel {
       persistence.delete(article)
       try persistence.save()
       isDeleted = true
+      ShellEvents.send(.linksDeleted(count: 1))
     } catch {
       showToast("삭제하지 못했어요")
       print("delete link failed: \(error)")
@@ -131,7 +134,9 @@ public final class LinkDetailViewModel {
       return
     }
 
+    var isEdit = false
     if case let .editing(_, editingCommentID) = commentEditingTarget {
+      isEdit = true
       highlight.comments = highlight.comments.map { comment in
         guard comment.id == editingCommentID else { return comment }
         return Comment(id: comment.id, type: nextType, text: nextText)
@@ -151,7 +156,9 @@ public final class LinkDetailViewModel {
     commentEditingTarget = nil
     draftCommentType = ""
     draftCommentText = ""
-    saveChanges()
+    saveChanges {
+      ShellEvents.send(.memoSaved(isEdit: isEdit))
+    }
   }
 
   public func deleteComment(
@@ -164,6 +171,7 @@ public final class LinkDetailViewModel {
       draftCommentText = ""
     }
     saveChanges {
+      ShellEvents.send(.memoDeleted)
       showDeleteToast("메모를 삭제했어요")
     }
   }
@@ -178,6 +186,7 @@ public final class LinkDetailViewModel {
     article.highlights?.removeAll { $0.id == highlightID }
     persistence?.delete(highlight)
     saveChanges {
+      ShellEvents.send(.highlightDeleted)
       showDeleteToast("하이라이트를 삭제했어요")
     }
   }

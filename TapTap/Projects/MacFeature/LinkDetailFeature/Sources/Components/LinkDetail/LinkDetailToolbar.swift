@@ -32,6 +32,8 @@ struct LinkDetailToolbar: View {
         } icon: {
           DesignSystemAsset.macLink.swiftUIImage
             .resizable()
+            .renderingMode(.template)
+            .foregroundStyle(.icon)
             .scaledToFit()
             .frame(width: 16, height: 16)
         }
@@ -39,7 +41,8 @@ struct LinkDetailToolbar: View {
       
       LinkDetailToolbarButton(width: 52, action: onOpenMemo) {
         DesignSystemAsset.macSquareEdit.swiftUIImage
-          .foregroundStyle(.textw)
+          .renderingMode(.template)
+          .foregroundStyle(.icon)
       }
       
       LinkDetailToolbarButton(width: 52, action: onDelete) {

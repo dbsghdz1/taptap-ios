@@ -175,6 +175,7 @@ private extension SearchViewModel {
     selectedCategory = "전체"
     applyFilter()
     isSearching = false
+    ShellEvents.send(.searchSubmitted(queryLength: trimmed.count, resultCount: searchResults.count))
   }
 
   // 입력 중 연관 키워드 탐색 메소드

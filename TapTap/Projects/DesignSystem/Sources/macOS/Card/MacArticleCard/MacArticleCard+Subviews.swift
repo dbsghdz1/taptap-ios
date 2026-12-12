@@ -40,7 +40,24 @@ extension MacArticleCard {
     }
   }
 
+  @ViewBuilder
   var rightContents: some View {
+    if PointerStyle.needsVisibleControls {
+      HStack(alignment: .bottom, spacing: 6) {
+        if !isEditing {
+          editButton
+        }
+
+        articleImage
+      }
+      .padding(.vertical, 10)
+      .padding(.trailing, 10)
+    } else {
+      hoverContents
+    }
+  }
+
+  private var hoverContents: some View {
     ZStack(alignment: .bottomTrailing) {
       articleImage
         .padding(.vertical, 10)
@@ -91,7 +108,20 @@ extension MacArticleCard {
     }
   }
 
+  @ViewBuilder
   private var faviconFallback: some View {
+    #if os(iOS)
+    if LinkBrand(urlString: linkURL) != nil {
+      LinkImagePlaceholder(linkURL: linkURL, width: 90, height: 90, cornerRadius: 8)
+    } else {
+      siteIcon
+    }
+    #else
+    siteIcon
+    #endif
+  }
+
+  private var siteIcon: some View {
     Group {
       if let faviconURL {
         AsyncImage(url: faviconURL) { phase in
@@ -138,7 +168,7 @@ extension MacArticleCard {
         .foregroundStyle(isEditButtonHovered ? Color.icon : Color.iconGray)
         .frame(width: 24, height: 24)
         .frame(width: 36, height: 36)
-        .background(isEditButtonHovered ? Color.n0 : Color.n10)
+        .background(isEditButtonHovered ? Color.n0 : editButtonBackground)
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .overlay {
           RoundedRectangle(cornerRadius: 8)
@@ -150,6 +180,10 @@ extension MacArticleCard {
     .anchorPreference(key: MacEditMenuAnchorKey.self, value: .bounds) { anchor in
       isEditMenuPresented ? anchor : nil
     }
+  }
+
+  private var editButtonBackground: Color {
+    PointerStyle.needsVisibleControls ? .clear : .n10
   }
 
   var selectionIndicator: some View {

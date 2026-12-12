@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+
+import Core
 import DesignSystem
 
 enum SettingDestination: Hashable {
@@ -15,6 +17,8 @@ enum SettingDestination: Hashable {
 }
 
 struct SettingAlertView: View {
+  var guides: [ShellGuide] = []
+  var onGuideTap: (ShellGuide) -> Void = { _ in }
   let onClose: () -> Void
   @State private var path = NavigationPath()
 
@@ -39,36 +43,36 @@ struct SettingAlertView: View {
         }
         .frame(height: 40)
 
-        VStack(spacing: 20) {
-          SettingRowButton(type: .text("1.1.0"), icon: MacIcon.info, title: "앱 버전")
+        ScrollView {
+          VStack(spacing: guides.isEmpty ? 20 : 8) {
+            ForEach(guides) { guide in
+              SettingRowButton(icon: guide.icon, title: guide.title) {
+                onGuideTap(guide)
+              }
+            }
 
-          SettingRowButton(icon: MacIcon.shield, title: "개인정보 처리방침") {
-            path.append(SettingDestination.privacy)
-          }
+            if !guides.isEmpty {
+              Rectangle()
+                .fill(.divider1)
+                .frame(height: 1)
+            }
 
-          SettingRowButton(icon: MacIcon.file, title: "서비스 이용약관") {
-            path.append(SettingDestination.terms)
+            infoRows
           }
-
-          SettingRowButton(icon: MacIcon.opensource, title: "사용된 오픈 소스") {
-            path.append(SettingDestination.opensource)
-          }
+          .padding(.top, 10)
         }
-        .padding(.top, 10)
-
-        Spacer()
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.never)
       }
       .padding(.top, 10)
       .padding(.horizontal, 20)
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+      .background(Color.n0)
       .navigationDestination(for: SettingDestination.self) { destination in
-        switch destination {
-        case .privacy:
-          SettingPrivacyView(onClose: onClose)
-        case .terms:
-          SettingTermsView(onClose: onClose)
-        case .opensource:
-          SettingOpensourceView(onClose: onClose)
-        }
+        page(for: destination)
+          #if os(iOS)
+          .toolbar(.hidden, for: .navigationBar)
+          #endif
       }
     }
     .toolbar(.hidden)
@@ -76,5 +80,39 @@ struct SettingAlertView: View {
     // 다크 모드에서 딤 배경과 명도가 같아지지 않도록 한 단계 위 면(n0)을 쓴다.
     .background(Color.n0)
     .clipShape(RoundedRectangle(cornerRadius: 16))
+    .onAppear { ShellEvents.send(.screenViewed(.setting)) }
+  }
+
+  @ViewBuilder
+  private func page(for destination: SettingDestination) -> some View {
+    switch destination {
+    case .privacy:
+      SettingPrivacyView(onClose: onClose)
+    case .terms:
+      SettingTermsView(onClose: onClose)
+    case .opensource:
+      SettingOpensourceView(onClose: onClose)
+    }
+  }
+
+  private var appVersion: String {
+    Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+  }
+
+  @ViewBuilder
+  private var infoRows: some View {
+    SettingRowButton(type: .text(appVersion), icon: MacIcon.info, title: "앱 버전")
+
+    SettingRowButton(icon: MacIcon.shield, title: "개인정보 처리방침") {
+      path.append(SettingDestination.privacy)
+    }
+
+    SettingRowButton(icon: MacIcon.file, title: "서비스 이용약관") {
+      path.append(SettingDestination.terms)
+    }
+
+    SettingRowButton(icon: MacIcon.opensource, title: "사용된 오픈 소스") {
+      path.append(SettingDestination.opensource)
+    }
   }
 }

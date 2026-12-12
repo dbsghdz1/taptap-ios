@@ -12,15 +12,18 @@ public struct SearchRecentLinksCard: View {
   private let title: String
   private let onTap: () -> Void
   private let image: String?
+  private let linkURL: String?
   @State private var isHovered = false
   
   public init(
     title: String = "",
     image: String?,
+    linkURL: String? = nil,
     onTap: @escaping () -> Void,
   ) {
     self.title = title
     self.image = image
+    self.linkURL = linkURL
     self.onTap = onTap
   }
 }
@@ -64,6 +67,16 @@ public extension SearchRecentLinksCard {
     .animation(.easeOut(duration: 0.1), value: isHovered)
   }
   
+  private var placeholder: some View {
+    #if os(iOS)
+    LinkImagePlaceholder(linkURL: linkURL, width: 62, height: 62, cornerRadius: 8)
+    #else
+    Image("notImage")
+      .resizable()
+      .scaledToFill()
+    #endif
+  }
+
   private var thumbnailView: some View {
     Group {
       if let image, !image.isEmpty, let url = URL(string: image) {
@@ -75,20 +88,14 @@ public extension SearchRecentLinksCard {
               .scaledToFill()
 
           case .empty, .failure:
-            Image("notImage")
-              .resizable()
-              .scaledToFill()
+            placeholder
 
           @unknown default:
-            Image("notImage")
-              .resizable()
-              .scaledToFill()
+            placeholder
           }
         }
       } else {
-        Image("notImage")
-          .resizable()
-          .scaledToFill()
+        placeholder
       }
     }
     .frame(width: 62, height: 62)

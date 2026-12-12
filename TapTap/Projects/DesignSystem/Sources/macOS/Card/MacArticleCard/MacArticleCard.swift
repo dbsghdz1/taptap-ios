@@ -71,7 +71,9 @@ extension MacArticleCard {
     .animation(.easeInOut(duration: 0.16), value: isEditing)
     .contentShape(RoundedRectangle(cornerRadius: 12))
     .onTapGesture(perform: handleCardTap)
+    #if os(macOS)
     .simultaneousGesture(pressGesture)
+    #endif
   }
 
   var cardContent: some View {

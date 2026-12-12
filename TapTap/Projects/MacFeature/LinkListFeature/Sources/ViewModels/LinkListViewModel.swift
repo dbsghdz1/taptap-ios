@@ -440,6 +440,7 @@ public final class LinkListViewModel {
     }
 
     saveChanges {
+      ShellEvents.send(.linksMoved(count: targetArticles.count))
       showMoveToast(
         movedCount: targetArticles.count,
         categoryName: targetArticles.count == 1 ? categoryName(for: category) : nil,
@@ -472,6 +473,7 @@ public final class LinkListViewModel {
     movingArticle.category = category
 
     saveChanges {
+      ShellEvents.send(.linksMoved(count: 1))
       showMoveToast(
         movedCount: 1,
         categoryName: categoryName(for: category),
@@ -508,6 +510,7 @@ public final class LinkListViewModel {
     }
 
     saveChanges {
+      ShellEvents.send(.linksDeleted(count: targetArticles.count))
       pendingDeletedArticles.removeAll()
       hiddenArticleIDs.removeAll()
       applyFilters()

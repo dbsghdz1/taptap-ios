@@ -21,6 +21,7 @@ public struct LinkListContainerView: View {
   private let viewModel: LinkListViewModel
   private let onAddLink: () -> Void
   private let editToolbarBackForwardLeadingPadding: CGFloat
+  private let header: AnyView?
 
   @State private var detailViewModel: LinkDetailViewModel?
 
@@ -29,13 +30,15 @@ public struct LinkListContainerView: View {
     categories: [CategoryItem],
     viewModel: LinkListViewModel,
     onAddLink: @escaping () -> Void = {},
-    editToolbarBackForwardLeadingPadding: CGFloat = 20
+    editToolbarBackForwardLeadingPadding: CGFloat = 20,
+    header: AnyView? = nil
   ) {
     self.articles = articles
     self.categories = categories
     self.viewModel = viewModel
     self.onAddLink = onAddLink
     self.editToolbarBackForwardLeadingPadding = editToolbarBackForwardLeadingPadding
+    self.header = header
   }
   
   public var body: some View {
@@ -139,6 +142,7 @@ private extension LinkListContainerView {
 
       LinkListView(
         viewModel: viewModel,
+        header: viewModel.activeContext == .allLinks && !viewModel.isEditing ? header : nil,
         onArticleTap: openArticle,
         onMoveTap: viewModel.presentSingleMovePicker,
         onDeleteTap: viewModel.requestDeleteSingleLink,
@@ -180,6 +184,7 @@ private extension LinkListContainerView {
   }
 
   func openArticle(_ article: ArticleItem) {
+    ShellEvents.send(.linkOpened(isFromSearch: false))
     viewModel.openArticle(article)
     syncDetailViewModel()
   }
