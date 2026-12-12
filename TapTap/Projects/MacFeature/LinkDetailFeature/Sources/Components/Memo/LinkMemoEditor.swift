@@ -43,6 +43,8 @@ extension LinkMemoEditor {
   private var headerView: some View {
     HStack(spacing: 9) {
       DesignSystemAsset.macSquareEdit.swiftUIImage
+        .renderingMode(.template)
+        .foregroundStyle(.icon)
         .scaledToFit()
         .frame(width: 24, height: 24)
         .padding(.leading, 10)
@@ -59,6 +61,7 @@ extension LinkMemoEditor {
       } label: {
         DesignSystemAsset.x.swiftUIImage
           .resizable()
+          .renderingMode(.template)
           .aspectRatio(contentMode: .fit)
           .foregroundStyle(.icon)
           .frame(width: 19, height: 19)

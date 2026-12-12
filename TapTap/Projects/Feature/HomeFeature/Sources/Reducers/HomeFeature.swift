@@ -32,6 +32,7 @@ public struct HomeFeature {
     var showToast: Bool = false
     var deleteAlert: String? = nil
     var toastMessage: String = ""
+    var isReturningFromLayoutChange = false
     
     public struct AlertBannerState: Equatable {
       let text: String
@@ -39,6 +40,13 @@ public struct HomeFeature {
     }
     
     public init() {}
+
+    public mutating func prepareForLayoutChange() {
+      articleList.articles = []
+      articleList.hasLoadedArticles = false
+      categoryList = CategoryListFeature.State()
+      isReturningFromLayoutChange = true
+    }
   }
   
   public enum Action: Equatable {
@@ -81,7 +89,11 @@ public struct HomeFeature {
     Reduce { state, action in
       switch action {
       case .onAppear:
-        analytics.track(UsageEvent.screenViewed(.home))
+        if state.isReturningFromLayoutChange {
+          state.isReturningFromLayoutChange = false
+        } else {
+          analytics.track(UsageEvent.screenViewed(.home))
+        }
         state.articleList.isFirstHighlightCardDismissed = userDefaultsClient.loadFirstHighlightCardDismissed()
         return .run { send in
           await send(.fetchArticles)

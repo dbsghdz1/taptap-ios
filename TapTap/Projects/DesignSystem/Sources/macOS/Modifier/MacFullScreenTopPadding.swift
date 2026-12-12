@@ -100,3 +100,11 @@ public extension View {
 }
 
 #endif
+
+#if os(iOS)
+import SwiftUI
+
+public extension View {
+  func macFullScreenTopPadding(_ height: CGFloat = 28) -> some View { self }
+}
+#endif

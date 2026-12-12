@@ -6,13 +6,20 @@
 //
 
 import SwiftUI
+
+import Core
 import MacSearchFeature
 
 @main
 struct SearchFeatureExampleApp: App {
+  @StateObject private var viewModel = SearchViewModel(
+    searchService: DefaultSearchService(),
+    recentService: DefaultRecentSearchService()
+  )
+
   var body: some Scene {
     WindowGroup {
-      SearchView()
+      SearchView(viewModel: viewModel, onArticleTap: { _ in })
     }
   }
 }

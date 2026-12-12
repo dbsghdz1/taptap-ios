@@ -64,6 +64,7 @@ struct AddCategoryPopover: View {
       Button(action: onClose) {
         Image(icon: Icon.x)
           .resizable()
+          .renderingMode(.template)
           .frame(width: 20, height: 20)
           .foregroundStyle(Color.icon)
           .frame(width: 40, height: 40)
@@ -170,7 +171,7 @@ struct AddCategoryPopover: View {
         .frame(height: 32)
         .allowsHitTesting(false)
       }
-      .frame(height: 243)
+      .frame(minHeight: 80, maxHeight: 243)
     }
     .padding(.horizontal, 20)
   }

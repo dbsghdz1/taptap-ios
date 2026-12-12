@@ -14,6 +14,7 @@ import DesignSystem
 public struct LinkListView: View {
   @Bindable private var viewModel: LinkListViewModel
 
+  private let header: AnyView?
   private let onArticleTap: (ArticleItem) -> Void
   private let onMoveTap: (ArticleItem) -> Void
   private let onDeleteTap: (ArticleItem) -> Void
@@ -24,6 +25,7 @@ public struct LinkListView: View {
 
   public init(
     viewModel: LinkListViewModel,
+    header: AnyView? = nil,
     onArticleTap: @escaping (ArticleItem) -> Void = { _ in },
     onMoveTap: @escaping (ArticleItem) -> Void = { _ in },
     onDeleteTap: @escaping (ArticleItem) -> Void = { _ in },
@@ -31,6 +33,7 @@ public struct LinkListView: View {
     onAddLinkTap: @escaping () -> Void = {}
   ) {
     self.viewModel = viewModel
+    self.header = header
     self.onArticleTap = onArticleTap
     self.onMoveTap = onMoveTap
     self.onDeleteTap = onDeleteTap
@@ -51,7 +54,14 @@ public struct LinkListView: View {
         onEditTap: onEditTap
       )
       
-      if viewModel.displayedArticles.isEmpty {
+      if viewModel.displayedArticles.isEmpty, let header {
+        ScrollView {
+          header
+            .frame(maxWidth: 600)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 4)
+        }
+      } else if viewModel.displayedArticles.isEmpty {
         LinkListEmptyView(onAddLink: onAddLinkTap)
       } else {
         articleList
@@ -73,6 +83,12 @@ private extension LinkListView {
   var articleList: some View {
     ScrollView {
       LazyVStack(spacing: 8) {
+        if let header {
+          header
+            .frame(maxWidth: 600)
+            .padding(.bottom, 8)
+        }
+
         ForEach(viewModel.displayedArticles) { article in
           let isSelected = Binding<Bool>(
             get: {

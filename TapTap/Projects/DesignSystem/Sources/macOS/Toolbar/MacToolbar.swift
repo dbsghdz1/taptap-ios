@@ -5,7 +5,7 @@
 //  Created by 여성일 on 4/6/26.
 //
 
-#if os(macOS)
+#if os(macOS) || os(iOS)
 import SwiftUI
 
 public struct MacToolbar: View {
@@ -73,6 +73,7 @@ public extension MacToolbar {
       .padding(.leading, searchBarLeadingPadding)
     }
     .padding(.vertical, 20)
+    .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
     .background(
       GeometryReader { geo in
         Color.clear

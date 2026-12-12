@@ -35,6 +35,11 @@ final class ShareViewController: UIViewController {
     extractAllData()
     addObservers()
   }
+
+  override func viewDidLayoutSubviews() {
+    super.viewDidLayoutSubviews()
+    fitSheetToContentOnPad()
+  }
 }
 
 // MARK: - Configuration Method
@@ -96,6 +101,20 @@ private extension ShareViewController {
       }
       hostingController.didMove(toParent: self)
     }
+  }
+}
+
+private extension ShareViewController {
+  func fitSheetToContentOnPad() {
+    guard traitCollection.userInterfaceIdiom == .pad, !isSaveComplete,
+          let contentView = hostingController?.view else { return }
+    let height = contentView.systemLayoutSizeFitting(
+      CGSize(width: view.bounds.width, height: UIView.layoutFittingCompressedSize.height),
+      withHorizontalFittingPriority: .required,
+      verticalFittingPriority: .fittingSizeLevel
+    ).height
+    guard height > 0, abs(preferredContentSize.height - height) > 1 else { return }
+    preferredContentSize = CGSize(width: 540, height: height)
   }
 }
 

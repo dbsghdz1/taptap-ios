@@ -15,7 +15,6 @@ import MyCategoryFeature
 
 public struct HomeView {
   @Bindable var store: StoreOf<HomeFeature>
-  @Environment(\.scenePhase) private var scenePhase
   
   public init(
     store: StoreOf<HomeFeature>
@@ -80,17 +79,7 @@ extension HomeView: View {
         }
       }
     }
-    .onAppear {
-      store.send(.onAppear)
-    }
-    .onChange(of: scenePhase) { _, newPhase in
-      if newPhase == .active {
-        store.send(.scenePhaseChangedToActive)
-      }
-    }
-    .onReceive(NotificationCenter.default.publisher(for: .extensionActivated)) { _ in
-      store.send(.extensionActivated)
-    }
+    .homeLifecycle(store: store)
     .background(Color.background)
     .toolbar(.hidden)
     .task {

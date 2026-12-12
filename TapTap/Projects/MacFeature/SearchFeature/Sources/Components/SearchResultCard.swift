@@ -20,6 +20,7 @@ public struct SearchResultCard: View {
   private let date: String
   private let category: String
   private let image: String?
+  private let linkURL: String?
 
   @State private var isHovered = false
 
@@ -28,12 +29,14 @@ public struct SearchResultCard: View {
     date: String,
     category: String,
     image: String?,
+    linkURL: String? = nil,
     action: @escaping () -> Void
   ) {
     self.title = title
     self.date = date
     self.category = category
     self.image = image
+    self.linkURL = linkURL
     self.action = action
   }
 }
@@ -85,6 +88,16 @@ public extension SearchResultCard {
     .animation(.easeOut(duration: 0.12), value: isHovered)
   }
 
+  private var placeholder: some View {
+    #if os(iOS)
+    LinkImagePlaceholder(linkURL: linkURL, width: 90, height: 90, cornerRadius: 8)
+    #else
+    Image("notImage")
+      .resizable()
+      .scaledToFill()
+    #endif
+  }
+
   private var thumbnailView: some View {
     Group {
       if let image, !image.isEmpty, let url = URL(string: image) {
@@ -96,20 +109,14 @@ public extension SearchResultCard {
               .scaledToFill()
 
           case .empty, .failure:
-            Image("notImage")
-              .resizable()
-              .scaledToFill()
+            placeholder
 
           @unknown default:
-            Image("notImage")
-              .resizable()
-              .scaledToFill()
+            placeholder
           }
         }
       } else {
-        Image("notImage")
-          .resizable()
-          .scaledToFill()
+        placeholder
       }
     }
     .frame(width: 90, height: 90)

@@ -13,6 +13,7 @@ import DesignSystem
 
 public struct OnboardingHighlightGuideView {
   public let store: StoreOf<OnboardingHighlightGuideFeature>
+  @State private var contentWidth: CGFloat = 0
   
   public init(store: StoreOf<OnboardingHighlightGuideFeature>) {
     self.store = store
@@ -23,6 +24,7 @@ extension OnboardingHighlightGuideView: View {
   public var body: some View {
     ZStack(alignment: .topLeading) {
       Color.background.ignoresSafeArea()
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { contentWidth = $0 - 20 * 2 }
       
       VStack(spacing: 0) {
         TopAppBarDefaultRightIconx(title: store.state.headerTitle) {
@@ -156,7 +158,7 @@ extension OnboardingHighlightGuideView: View {
                   )
                   .animation(.easeInOut(duration: 0.3), value: store.state.visibleToolTip)
                   .offset(
-                    x: (UIScreen.main.bounds.width - 20 * 2 - 226) / 2,
+                    x: (contentWidth - 226) / 2,
                     y: geometry.size.height + 20
                   )
                 }

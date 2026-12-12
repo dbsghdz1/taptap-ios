@@ -6,7 +6,12 @@
 //
 
 import SwiftUI
+
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 
 import Core
 import DesignSystem
@@ -16,6 +21,7 @@ public struct LinkDetailView: View {
   @Bindable private var viewModel: LinkDetailViewModel
   @State private var isMemoPanelPresented: Bool = false
   @State private var deleteTarget: LinkDetailDeleteTarget?
+  @Environment(\.scenePhase) private var scenePhase
 
   public init(viewModel: LinkDetailViewModel) {
     self.viewModel = viewModel
@@ -93,10 +99,32 @@ public struct LinkDetailView: View {
       }
     }
     .background(Color.background)
-    .onDisappear {
-      if !viewModel.isDeleted {
-        viewModel.saveMemoIfNeeded()
+    .onAppear {
+      ShellEvents.send(.screenViewed(.linkDetail))
+      viewModel.refresh()
+    }
+    .onChange(of: viewModel.articleID) { _, _ in
+      ShellEvents.send(.screenViewed(.linkDetail))
+      viewModel.refresh()
+    }
+    .onChange(of: StoreChanges.shared.revision) { _, _ in
+      viewModel.refresh()
+    }
+    .onChange(of: scenePhase) { _, phase in
+      switch phase {
+      case .active: viewModel.refresh()
+      case .background: viewModel.saveMemoIfNeeded()
+      default: break
       }
+    }
+    #if os(iOS)
+    .onChange(of: deleteTarget != nil) { _, isPresented in
+      guard isPresented else { return }
+      UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
+    #endif
+    .onDisappear {
+      viewModel.commitPendingEdits()
     }
     .animation(.easeInOut(duration: 0.2), value: viewModel.toastMessage)
     .animation(.easeInOut(duration: 0.2), value: viewModel.deleteToastMessage)
@@ -169,11 +197,18 @@ private extension LinkDetailView {
 
   func openOriginalLink() {
     guard let url = URL(string: viewModel.article.urlString) else { return }
+#if os(macOS)
     if let safariURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.Safari") {
       NSWorkspace.shared.open([url], withApplicationAt: safariURL, configuration: NSWorkspace.OpenConfiguration())
     } else {
       NSWorkspace.shared.open(url)
     }
+#else
+    guard let safariURL = URL(string: "x-safari-\(url.absoluteString)") else { return }
+    UIApplication.shared.open(safariURL) { isOpened in
+      if !isOpened { UIApplication.shared.open(url) }
+    }
+#endif
   }
 
   func closeMemoPanel() {

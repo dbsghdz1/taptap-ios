@@ -54,6 +54,7 @@ public extension SearchRecentLinksView {
           SearchRecentLinksCard(
             title: item.title,
             image: item.imageURL,
+            linkURL: item.urlString,
             onTap: { onTap(item) }
           )
         }

@@ -15,6 +15,7 @@ public enum Module: String {
   case Shared
   case TapTapMac
   case AnalyticsKit
+  case Shell
 }
 
 public enum FeatureModule: String {

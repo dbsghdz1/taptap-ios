@@ -5,7 +5,7 @@
 //  Created by 이승진 on 5/12/26.
 //
 
-#if os(macOS)
+#if os(macOS) || os(iOS)
 import SwiftUI
 
 /// macOS 팝업 메뉴에서 사용하는 액션 row입니다.
@@ -84,7 +84,7 @@ public struct MacPopupItem: View {
       }
       .padding(.leading, 8)
       .padding(.trailing, 40)
-      .padding(.vertical, 6)
+      .padding(.vertical, PointerStyle.needsVisibleControls ? 11 : 6)
       .frame(width: 160, alignment: .leading)
       .background(backgroundColor)
       .clipShape(RoundedRectangle(cornerRadius: 6))

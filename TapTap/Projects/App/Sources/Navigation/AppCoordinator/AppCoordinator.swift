@@ -8,13 +8,19 @@
 import ComposableArchitecture
 
 import AddLinkFeature
+import AnalyticsKit
 import HomeFeature
+import LinkDetailFeature
 import SettingFeature
 import OnboardingFeature
 import OriginalFeature
+import Shared
 
 @Reducer
 public struct AppCoordinator {
+  @Dependency(\.analytics) var analytics
+  @Dependency(\.swiftDataClient) var swiftDataClient
+
   public struct State: Equatable {
     var path = StackState<Path.State>()
     var home = HomeFeature.State()
@@ -25,12 +31,31 @@ public struct AppCoordinator {
   public enum Action: Equatable {
     case path(StackActionOf<Path>)
     case home(HomeFeature.Action)
+    case layoutChanged
   }
   
   public var body: some ReducerOf<Self> {
     Scope(state: \.home, action: \.home) { HomeFeature() }
     Reduce { state, action in
       switch action {
+      case .layoutChanged:
+        let drafts = state.path.compactMap { element -> LinkDetailDraft? in
+          guard case let .linkDetail(detail) = element else { return nil }
+          return detail.draft
+        }
+        state.path.removeAll()
+        state.home.prepareForLayoutChange()
+        guard !drafts.isEmpty else { return .none }
+        return .run { @MainActor _ in
+          for draft in drafts {
+            do {
+              try draft.save(using: swiftDataClient, analytics: analytics)
+            } catch {
+              print("save draft failed: \(error)")
+            }
+          }
+        }
+
       case .home(.delegate(.route(.setting))):
         state.path.append(.setting(.init()))
         return .none

@@ -142,7 +142,7 @@ TapTap.memo = {
       textarea.focus();
     }
     this.memoUIElement.style.display = 'flex';
-    if (textarea && !('ontouchend' in window)) {
+    if (textarea && TapTap.gesture.usesMouse()) {
       textarea.focus();
     }
   },

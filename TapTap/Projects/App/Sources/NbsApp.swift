@@ -15,14 +15,22 @@ struct NbsApp: App {
 
   let store = Store(initialState: AppFeature.State()) {
     AppFeature()
+  } withDependencies: {
+    if UIDevice.current.userInterfaceIdiom == .pad {
+      $0.swiftDataClient = SwiftDataClient(context: AppGroupContainer.shared.mainContext)
+    }
   }
 
   @Environment(\.scenePhase) private var scenePhase
 
+  private var isPad: Bool {
+    UIDevice.current.userInterfaceIdiom == .pad
+  }
+
   var body: some Scene {
     WindowGroup {
       AppView(store: store)
-        .ignoresSafeArea()
+        .ignoresSafeArea(edges: isPad ? [] : .all)
     }
     .onChange(of: scenePhase) { _, phase in
       guard phase == .active else { return }

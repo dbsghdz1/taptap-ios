@@ -5,7 +5,7 @@
 //  Created by 이승진 on 4/13/26.
 //
 
-#if os(macOS)
+#if os(macOS) || os(iOS)
 
 import SwiftUI
 
@@ -71,7 +71,9 @@ extension MacArticleCard {
     .animation(.easeInOut(duration: 0.16), value: isEditing)
     .contentShape(RoundedRectangle(cornerRadius: 12))
     .onTapGesture(perform: handleCardTap)
+    #if os(macOS)
     .simultaneousGesture(pressGesture)
+    #endif
   }
 
   var cardContent: some View {

@@ -95,23 +95,20 @@ public final class SearchViewModel: ObservableObject {
     guard !trimmed.isEmpty else { return }
 
     recentService.add(trimmed)
-    performSearch()
-    hasSubmittedSearch = true
+    submitSearch()
   }
 
   // 최근 검색어 선택 메소드
   public func selectRecentKeyword(_ keyword: String) {
     query = keyword
-    performSearch()
-    hasSubmittedSearch = true
+    submitSearch()
   }
 
   // 연관 검색어 선택 메소드
   public func selectRelatedKeyword(_ keyword: String) {
     query = keyword
     recentService.add(keyword)
-    performSearch()
-    hasSubmittedSearch = true
+    submitSearch()
   }
 
   // 최근 검색어 삭제 메소드
@@ -175,6 +172,15 @@ private extension SearchViewModel {
     selectedCategory = "전체"
     applyFilter()
     isSearching = false
+  }
+
+  private func submitSearch() {
+    performSearch()
+    hasSubmittedSearch = true
+
+    let queryLength = query.trimmingCharacters(in: .whitespacesAndNewlines).count
+    guard queryLength > 0 else { return }
+    ShellEvents.send(.searchSubmitted(queryLength: queryLength, resultCount: searchResults.count))
   }
 
   // 입력 중 연관 키워드 탐색 메소드

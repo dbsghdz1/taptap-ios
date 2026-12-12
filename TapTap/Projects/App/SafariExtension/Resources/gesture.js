@@ -8,17 +8,30 @@
 window.TapTap = window.TapTap || {};
 TapTap.gesture = {
   lastTapTime: 0,
+  lastTapPoint: null,
+  lastPointerType: '',
+  touchStartPoint: null,
+  isMultiTouch: false,
   
   init: function() {
+    document.addEventListener('touchstart', this.handleTouchStart.bind(this), { capture: true, passive: true });
     document.addEventListener('touchend', this.handleTouchEnd.bind(this), false);
-    if (!('ontouchend' in window)) {
-      document.addEventListener('dblclick', this.handleDoubleTap.bind(this), false);
-      document.addEventListener('mouseup', this.handleMouseUpSelection.bind(this), false);
-    }
+    document.addEventListener('pointerdown', (event) => { this.lastPointerType = event.pointerType; }, true);
+    document.addEventListener('dblclick', this.handleDoubleClick.bind(this), false);
+    document.addEventListener('mouseup', this.handleMouseUpSelection.bind(this), false);
+  },
+
+  usesMouse: function() {
+    return !('ontouchend' in window) || this.lastPointerType === 'mouse';
+  },
+
+  handleDoubleClick: function(event) {
+    if (!this.usesMouse()) return;
+    this.handleDoubleTap(event);
   },
 
   handleMouseUpSelection: function(event) {
-    if (event.button !== 0) return;
+    if (!this.usesMouse() || event.button !== 0) return;
 
     const tooltip = TapTap.tooltip;
     const memoUI = TapTap.memo && TapTap.memo.memoUIElement;
@@ -45,15 +58,36 @@ TapTap.gesture = {
     }, 0);
   },
 
+  handleTouchStart: function(event) {
+    this.isMultiTouch = event.touches.length > 1;
+    const touch = event.changedTouches[0];
+    this.touchStartPoint = { x: touch.clientX, y: touch.clientY };
+  },
+
   handleTouchEnd: function(event) {
+    const touch = event.changedTouches[0];
+    const point = { x: touch.clientX, y: touch.clientY };
+    const isTap = !this.isMultiTouch && event.touches.length === 0 && this.isNear(point, this.touchStartPoint, 10);
+
+    if (!isTap) {
+      this.lastTapTime = 0;
+      this.lastTapPoint = null;
+      return;
+    }
+
     const currentTime = new Date().getTime();
     const timeSinceLastTap = currentTime - this.lastTapTime;
 
-    if (timeSinceLastTap < 300 && timeSinceLastTap > 0) {
+    if (timeSinceLastTap < 300 && timeSinceLastTap > 0 && this.isNear(point, this.lastTapPoint, 40)) {
       this.handleDoubleTap(event);
     }
 
     this.lastTapTime = currentTime;
+    this.lastTapPoint = point;
+  },
+
+  isNear: function(a, b, distance) {
+    return Boolean(b) && Math.hypot(a.x - b.x, a.y - b.y) <= distance;
   },
 
   handleDoubleTap: function(event) {

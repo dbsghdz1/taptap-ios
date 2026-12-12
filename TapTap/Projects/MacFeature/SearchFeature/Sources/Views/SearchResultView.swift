@@ -32,6 +32,7 @@ public extension SearchResultView {
             date: formattedDate(item.createAt),
             category: item.category?.categoryName ?? "전체",
             image: item.imageURL ?? "",
+            linkURL: item.urlString,
             action: {
               onTap(item)
             }

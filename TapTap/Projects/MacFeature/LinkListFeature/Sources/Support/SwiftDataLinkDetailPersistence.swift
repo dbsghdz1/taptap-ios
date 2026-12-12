@@ -5,6 +5,7 @@
 //  Created by 이승진 on 6/3/26.
 //
 
+import Foundation
 import SwiftData
 
 import Core
@@ -20,6 +21,34 @@ struct SwiftDataLinkDetailPersistence: LinkDetailPersistence {
 
   func save() throws {
     try modelContext.save()
+  }
+
+  func refresh(articleID: String) -> Bool {
+    let descriptor = FetchDescriptor<ArticleItem>(predicate: #Predicate { $0.id == articleID })
+
+    do {
+      guard
+        let current = try modelContext.fetch(descriptor).first,
+        let stored = try ModelContext(modelContext.container).fetch(descriptor).first
+      else { return false }
+
+      if current.userMemo != stored.userMemo {
+        current.userMemo = stored.userMemo
+      }
+
+      let storedComments = Dictionary(
+        (stored.highlights ?? []).map { ($0.id, $0.comments) },
+        uniquingKeysWith: { _, latest in latest }
+      )
+      for highlight in current.highlights ?? [] {
+        guard let comments = storedComments[highlight.id], comments != highlight.comments else { continue }
+        highlight.comments = comments
+      }
+      return true
+    } catch {
+      print("refresh link detail failed: \(error)")
+      return true
+    }
   }
 
   func delete(_ highlight: HighlightItem) {

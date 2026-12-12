@@ -116,6 +116,8 @@ private extension LinkTabBar {
             .frame(width: 14, height: 14)
             .frame(width: 20, height: 20)
             .macHoverBackground(cornerRadius: 4, normal: .clear, hovered: .n30)
+            .padding(PointerStyle.needsVisibleControls ? 8 : 0)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
       }

@@ -15,6 +15,7 @@ import Core
 @Observable
 public final class LinkDetailViewModel {
   public private(set) var article: ArticleItem
+  public private(set) var articleID: String
   public var editedMemo: String
   public var selectedHighlightID: String?
   public var commentEditingTarget: CommentEditingTarget?
@@ -24,6 +25,7 @@ public final class LinkDetailViewModel {
   public private(set) var toastMessage: String?
   public private(set) var deleteToastMessage: String?
 
+  @ObservationIgnored private var loadedMemo: String
   @ObservationIgnored private var persistence: (any LinkDetailPersistence)?
   @ObservationIgnored private var toastDismissTask: Task<Void, Never>?
   @ObservationIgnored private var deleteToastDismissTask: Task<Void, Never>?
@@ -33,7 +35,9 @@ public final class LinkDetailViewModel {
     persistence: (any LinkDetailPersistence)? = nil
   ) {
     self.article = article
+    self.articleID = article.id
     self.editedMemo = article.userMemo
+    self.loadedMemo = article.userMemo
     self.persistence = persistence
   }
 
@@ -52,25 +56,48 @@ public final class LinkDetailViewModel {
   }
 
   public func updateArticle(_ article: ArticleItem) {
-    guard self.article.id != article.id else {
+    guard articleID != article.id else {
       self.article = article
+      adoptStoredMemoIfUntouched()
       return
     }
 
+    commitPendingEdits()
     self.article = article
+    articleID = article.id
     editedMemo = article.userMemo
+    loadedMemo = article.userMemo
     selectedHighlightID = nil
     cancelCommentEditing()
   }
 
-  public func saveMemoIfNeeded(showsToast: Bool = false) {
-    guard !isDeleted else { return }
+  public func refresh() {
+    guard refreshFromStore() else { return }
+    adoptStoredMemoIfUntouched()
+  }
 
+  public func commitPendingEdits() {
+    guard hasEditedMemo || commentEditingTarget != nil, refreshFromStore() else { return }
+    saveMemoIfNeeded()
+
+    guard
+      let target = commentEditingTarget,
+      let highlight = highlights.first(where: { $0.id == target.highlightID })
+    else { return }
+    saveCommentEditing(for: highlight)
+  }
+
+  public func saveMemoIfNeeded(showsToast: Bool = false) {
+    guard !isDeleted, hasEditedMemo else { return }
+
+    loadedMemo = editedMemo
     let nextMemo = editedMemo.trimmingCharacters(in: .whitespacesAndNewlines)
     guard nextMemo != article.userMemo else { return }
 
+    let isEdit = !article.userMemo.isEmpty
     article.userMemo = nextMemo
     saveChanges {
+      ShellEvents.send(.memoSaved(isEdit: isEdit))
       if showsToast {
         showToast("메모를 저장했어요")
       }
@@ -88,6 +115,7 @@ public final class LinkDetailViewModel {
       persistence.delete(article)
       try persistence.save()
       isDeleted = true
+      ShellEvents.send(.linksDeleted(count: 1))
     } catch {
       showToast("삭제하지 못했어요")
       print("delete link failed: \(error)")
@@ -131,7 +159,10 @@ public final class LinkDetailViewModel {
       return
     }
 
+    guard refreshFromStore() else { return }
+    var isEdit = false
     if case let .editing(_, editingCommentID) = commentEditingTarget {
+      isEdit = true
       highlight.comments = highlight.comments.map { comment in
         guard comment.id == editingCommentID else { return comment }
         return Comment(id: comment.id, type: nextType, text: nextText)
@@ -151,19 +182,23 @@ public final class LinkDetailViewModel {
     commentEditingTarget = nil
     draftCommentType = ""
     draftCommentText = ""
-    saveChanges()
+    saveChanges {
+      ShellEvents.send(.memoSaved(isEdit: isEdit))
+    }
   }
 
   public func deleteComment(
     _ comment: Comment,
     from highlight: HighlightItem
   ) {
+    guard refreshFromStore() else { return }
     highlight.comments = highlight.comments.filter { $0.id != comment.id }
     if commentEditingTarget?.isEditingComment(comment.id) == true {
       commentEditingTarget = nil
       draftCommentText = ""
     }
     saveChanges {
+      ShellEvents.send(.memoDeleted)
       showDeleteToast("메모를 삭제했어요")
     }
   }
@@ -178,6 +213,7 @@ public final class LinkDetailViewModel {
     article.highlights?.removeAll { $0.id == highlightID }
     persistence?.delete(highlight)
     saveChanges {
+      ShellEvents.send(.highlightDeleted)
       showDeleteToast("하이라이트를 삭제했어요")
     }
   }
@@ -196,6 +232,20 @@ public final class LinkDetailViewModel {
 }
 
 private extension LinkDetailViewModel {
+  var hasEditedMemo: Bool { editedMemo != loadedMemo }
+
+  func refreshFromStore() -> Bool {
+    guard !isDeleted else { return false }
+    return persistence?.refresh(articleID: articleID) ?? true
+  }
+
+  func adoptStoredMemoIfUntouched() {
+    guard !hasEditedMemo else { return }
+    guard editedMemo.trimmingCharacters(in: .whitespacesAndNewlines) != article.userMemo else { return }
+    editedMemo = article.userMemo
+    loadedMemo = article.userMemo
+  }
+
   func saveChanges(onSuccess: () -> Void = {}) {
     do {
       try persistence?.save()

@@ -24,6 +24,7 @@ struct SidebarCategoryRow: View {
   private var isHovered: Bool { hoveredCategoryID == categoryID }
   private var isMenuPresented: Bool { presentedMenuCategoryID == categoryID }
   private let trailingAccessoryWidth: CGFloat = 24
+  private let rowHeight: CGFloat = PointerStyle.needsVisibleControls ? 44 : 36
 
   var body: some View {
     HStack(spacing: 10) {
@@ -38,11 +39,20 @@ struct SidebarCategoryRow: View {
         .truncationMode(.tail)
         .frame(maxWidth: .infinity, alignment: .leading)
 
-      if isHovered || isMenuPresented {
+      if PointerStyle.needsVisibleControls || !(isHovered || isMenuPresented) {
+        Text(countText)
+          .font(.B2_M)
+          .foregroundStyle(isSelected ? Color.bl8 : SidebarForeground.caption2)
+          .frame(width: trailingAccessoryWidth, alignment: .leading)
+      }
+
+      if PointerStyle.needsVisibleControls || isHovered || isMenuPresented {
         Button {
           presentedMenuCategoryID = isMenuPresented ? nil : categoryID
         } label: {
           SeeMoreButton(isSelectedRow: isSelected)
+            .padding(PointerStyle.needsVisibleControls ? 10 : 0)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .anchorPreference(
@@ -52,16 +62,11 @@ struct SidebarCategoryRow: View {
           isMenuPresented ? [categoryID: anchor] : [:]
         }
         .frame(width: trailingAccessoryWidth, alignment: .trailing)
-      } else {
-        Text(countText)
-          .font(.B2_M)
-          .foregroundStyle(isSelected ? Color.bl8 : SidebarForeground.caption2)
-          .frame(width: trailingAccessoryWidth, alignment: .leading)
       }
     }
     .padding(.leading, 12)
     .padding(.trailing, 6)
-    .frame(maxWidth: .infinity, minHeight: 36, maxHeight: 36, alignment: .leading)
+    .frame(maxWidth: .infinity, minHeight: rowHeight, maxHeight: rowHeight, alignment: .leading)
     .contentShape(Rectangle())
     .background(
       RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -175,7 +180,7 @@ private struct SidebarCategoryMorePopupButton: View {
       }
       .padding(.leading, 8)
       .padding(.trailing, 12)
-      .padding(.vertical, 6)
+      .padding(.vertical, PointerStyle.needsVisibleControls ? 11 : 6)
       .frame(maxWidth: .infinity, alignment: .leading)
       .background(isHovered ? hoverColor : Color.clear)
       .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))

@@ -86,7 +86,7 @@ private extension LinkMovePopover {
       VStack(spacing: 0) {
         categoryRow(
           title: "전체",
-          icon: Image(icon: Icon.linkMac),
+          icon: Image(icon: Icon.linkMac).renderingMode(.template),
           isSelected: selectedCategory == nil
         ) {
           selectedCategory = nil
@@ -181,6 +181,7 @@ private struct LinkMoveCategoryRow: View {
           .resizable()
           .aspectRatio(contentMode: .fit)
           .frame(width: 28, height: 28)
+          .foregroundStyle(.icon)
         
         Text(title)
           .font(isSelected ? .B1_SB : .B1_M)
