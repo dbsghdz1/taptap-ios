@@ -87,9 +87,12 @@ public struct HomeFeature {
         
       case .scenePhaseChangedToActive:
         state.isCheckingClipboard = true
-        return .run { send in
-          await send(.clipboardResponded(clipboard.getString()))
-        }
+        return .merge(
+          .send(.fetchArticles),
+          .run { send in
+            await send(.clipboardResponded(clipboard.getString()))
+          }
+        )
         
       case let .clipboardResponded(copiedText):
         state.isCheckingClipboard = false
