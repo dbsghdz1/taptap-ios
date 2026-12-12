@@ -19,6 +19,7 @@ public struct HomeFeature {
   @Dependency(\.clipboard) var clipboard
   @Dependency(\.swiftDataClient) var swiftDataClient
   @Dependency(\.analytics) var analytics
+  @Dependency(\.userDefaultsClient) var userDefaultsClient
   
   @ObservableState
   public struct State: Equatable {
@@ -81,6 +82,7 @@ public struct HomeFeature {
       switch action {
       case .onAppear:
         analytics.track(UsageEvent.screenViewed(.home))
+        state.articleList.isFirstHighlightCardDismissed = userDefaultsClient.loadFirstHighlightCardDismissed()
         return .run { send in
           await send(.fetchArticles)
         }
@@ -163,9 +165,11 @@ public struct HomeFeature {
         
       case let .articlesResponse(linkItems):
         state.articleList.articles = linkItems
+        state.articleList.hasLoadedArticles = true
         return .none
         
       case .articlesResponseFailed:
+        state.articleList.hasLoadedArticles = true
         return .none
         
       case .refresh:

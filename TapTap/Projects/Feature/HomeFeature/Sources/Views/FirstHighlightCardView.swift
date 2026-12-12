@@ -1,5 +1,5 @@
 //
-//  TipCardView.swift
+//  FirstHighlightCardView.swift
 //  Feature
 //
 //  Created by 홍 on 10/29/25.
@@ -9,23 +9,23 @@ import SwiftUI
 
 import DesignSystem
 
-struct TipCardView {
+struct FirstHighlightCardView {
   let buttonTap: () -> Void
   let closeTap: () -> Void
 }
 
-extension TipCardView: View {
+extension FirstHighlightCardView: View {
   var body: some View {
     ZStack(alignment: .topTrailing) {
       VStack(spacing: 0) {
-        Text("Safari에서 바로 메모하고\n링크를 남겨보세요")
+        Text("Safari에서 문장을\n두 번 탭하면 남아요")
           .font(.H3)
           .foregroundStyle(.text1)
           .frame(maxWidth: .infinity, alignment: .leading)
           .padding(.leading, 20)
           .padding(.top, 20)
         
-        Text("저장한 내용은 이곳에서 한눈에 볼 수 있어요")
+        Text("남긴 문장은 이곳에 모여요")
           .font(.B2_M)
           .foregroundStyle(.caption1)
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -36,7 +36,7 @@ extension TipCardView: View {
           .frame(width: 300, height: 160)
           .padding(.top, 40)
         
-        MainButton("사용 팁 보러가기 →") {
+        MainButton("첫 문장 남기러 가기 →") {
           buttonTap()
         }
         .padding(.top, 40)
@@ -61,7 +61,7 @@ extension TipCardView: View {
 }
 
 #Preview {
-  TipCardView() {
+  FirstHighlightCardView() {
     
   } closeTap: {
     

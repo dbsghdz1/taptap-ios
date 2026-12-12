@@ -13,6 +13,7 @@ import DesignSystem
 
 struct ArticleListView {
   let store: StoreOf<ArticleListFeature>
+  @Environment(\.scenePhase) private var scenePhase
   
   init(
     store: StoreOf<ArticleListFeature>
@@ -31,15 +32,25 @@ extension ArticleListView: View {
           store.send(.moreLinkButtonTapped)
         }
       
-      if store.state.articles.isEmpty {
-        if store.state.showTipCard {
-          TipCardView {
-            store.send(.tipCardTapped)
-          } closeTap: {
-            store.send(.toggleTipCard)
+      if store.state.isFirstHighlightCardVisible {
+        FirstHighlightCardView {
+          store.send(.firstHighlightCardTapped)
+        } closeTap: {
+          store.send(.firstHighlightCardCloseTapped)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .onAppear {
+          if scenePhase == .active {
+            store.send(.firstHighlightCardAppeared)
           }
-          .clipShape(RoundedRectangle(cornerRadius: 12))
-        } else {
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+          if newPhase == .active {
+            store.send(.firstHighlightCardAppeared)
+          }
+        }
+      } else if store.state.articles.isEmpty {
+        if store.state.hasLoadedArticles {
           EmptyArticleCard(type: .noLinks)
             .padding(.top, 120)
         }
