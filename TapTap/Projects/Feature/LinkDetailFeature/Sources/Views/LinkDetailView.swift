@@ -207,7 +207,7 @@ extension LinkDetailView: View {
   
   /// 기사 이미지
   private var articleImage: some View {
-    AsyncImage(url: URL(string: store.link.imageURL ?? "")) { phase in
+    CachedAsyncImage(url: URL(string: store.link.imageURL ?? "")) { phase in
       switch phase {
       case .empty:
         ProgressView()
@@ -223,8 +223,6 @@ extension LinkDetailView: View {
           .clipShape(RoundedRectangle(cornerRadius: 6))
       case .failure:
         LinkImagePlaceholder(linkURL: store.link.urlString, width: 48, height: 48)
-      @unknown default:
-        EmptyView()
       }
     }
   }
