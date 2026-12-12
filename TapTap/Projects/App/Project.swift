@@ -37,6 +37,12 @@ let appTarget = Target.target(
       "UISupportedInterfaceOrientations": [
         "UIInterfaceOrientationPortrait"
       ],
+      "UISupportedInterfaceOrientations~ipad": [
+        "UIInterfaceOrientationPortrait",
+        "UIInterfaceOrientationPortraitUpsideDown",
+        "UIInterfaceOrientationLandscapeLeft",
+        "UIInterfaceOrientationLandscapeRight"
+      ],
       "CFBundleURLTypes": [
         [
           "CFBundleURLSchemes": ["nbs"]

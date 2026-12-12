@@ -13,7 +13,6 @@ import DesignSystem
 
 struct ArticleListView {
   let store: StoreOf<ArticleListFeature>
-  @Environment(\.scenePhase) private var scenePhase
   
   init(
     store: StoreOf<ArticleListFeature>
@@ -26,7 +25,7 @@ extension ArticleListView: View {
   var body: some View {
     VStack(spacing: 8) {
       if store.state.isFirstHighlightCardVisible && !store.state.articles.isEmpty {
-        firstHighlightCard
+        FirstHighlightCard(store: store)
           .padding(.bottom, 16)
       }
 
@@ -39,7 +38,7 @@ extension ArticleListView: View {
       
       if store.state.articles.isEmpty {
         if store.state.isFirstHighlightCardVisible {
-          firstHighlightCard
+          FirstHighlightCard(store: store)
         } else if store.state.hasLoadedArticles {
           EmptyArticleCard(type: .noLinks)
             .padding(.top, 120)
@@ -81,25 +80,6 @@ extension ArticleListView: View {
       }
     }
     .padding(.horizontal, 20)
-  }
-
-  private var firstHighlightCard: some View {
-    FirstHighlightCardView {
-      store.send(.firstHighlightCardTapped)
-    } closeTap: {
-      store.send(.firstHighlightCardCloseTapped)
-    }
-    .clipShape(RoundedRectangle(cornerRadius: 12))
-    .onAppear {
-      if scenePhase == .active {
-        store.send(.firstHighlightCardAppeared)
-      }
-    }
-    .onChange(of: scenePhase) { _, newPhase in
-      if newPhase == .active {
-        store.send(.firstHighlightCardAppeared)
-      }
-    }
   }
 }
 

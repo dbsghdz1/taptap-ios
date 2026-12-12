@@ -6,8 +6,6 @@ import AnalyticsKit
 import Core
 import DesignSystem
 import Shared
-import MacSearchFeature
-import Shell
 
 import ComposableArchitecture
 
@@ -20,11 +18,6 @@ struct NbsApp: App {
   }
 
   @Environment(\.scenePhase) private var scenePhase
-  /// iPad는 macOS 앱과 같은 셸(사이드바 + 목록 + 상세)을 쓴다. 검색 뷰모델도 그쪽 것을 그대로 쓴다.
-  @StateObject private var searchViewModel = SearchViewModel(
-    searchService: DefaultSearchService(),
-    recentService: DefaultRecentSearchService()
-  )
 
   private var isPad: Bool {
     UIDevice.current.userInterfaceIdiom == .pad
@@ -32,13 +25,8 @@ struct NbsApp: App {
 
   var body: some Scene {
     WindowGroup {
-      if isPad {
-        RootView(searchViewModel: searchViewModel)
-          .modelContainer(AppGroupContainer.shared)
-      } else {
-        AppView(store: store)
-          .ignoresSafeArea()
-      }
+      AppView(store: store)
+        .ignoresSafeArea(edges: isPad ? [] : .all)
     }
     .onChange(of: scenePhase) { _, phase in
       guard phase == .active else { return }

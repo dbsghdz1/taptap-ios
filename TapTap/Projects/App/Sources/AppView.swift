@@ -10,11 +10,16 @@ import SwiftUI
 import ComposableArchitecture
 
 import Core
+import DesignSystem
 import OnboardingFeature
 import Shared
 
 struct AppView {
   @Bindable var store: StoreOf<AppFeature>
+
+  private var isPad: Bool {
+    UIDevice.current.userInterfaceIdiom == .pad
+  }
 }
 
 extension AppView: View {
@@ -26,14 +31,25 @@ extension AppView: View {
         
       case .home:
         if let coordinatorStore = store.scope(state: \.appCoordinator, action: \.appCoordinator) {
-          AppCoordinatorView(store: coordinatorStore)
-            .ignoresSafeArea()
+          if isPad {
+            PadHomeView(store: coordinatorStore)
+          } else {
+            AppCoordinatorView(store: coordinatorStore)
+              .ignoresSafeArea()
+          }
         }
 
       case .onboarding:
         if let onboardingStore = store.scope(state: \.onboardingCoordinator, action: \.onboardingCoordinator) {
-          OnboardingCoordinatorView(store: onboardingStore)
-            .ignoresSafeArea()
+          if isPad {
+            Color.background.ignoresSafeArea()
+            OnboardingCoordinatorView(store: onboardingStore)
+              .frame(maxWidth: 520, maxHeight: 940)
+              .clipShape(RoundedRectangle(cornerRadius: 24))
+          } else {
+            OnboardingCoordinatorView(store: onboardingStore)
+              .ignoresSafeArea()
+          }
         }
       }
     }
