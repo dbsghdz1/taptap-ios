@@ -16,6 +16,8 @@ public enum AnalyticsUserProperty: Equatable, Sendable {
 
   case hasHighlighted(Bool)
 
+  case hasActivatedExtension(Bool)
+
   case deviceShell(String)
 
   var name: String {
@@ -24,6 +26,7 @@ public enum AnalyticsUserProperty: Equatable, Sendable {
     case .savedLinkCount: return "saved_link_count"
     case .categoryCount: return "category_count"
     case .hasHighlighted: return "has_highlighted"
+    case .hasActivatedExtension: return "has_activated_extension"
     case .deviceShell: return "device_shell"
     }
   }
@@ -34,6 +37,7 @@ public enum AnalyticsUserProperty: Equatable, Sendable {
     case .savedLinkCount(let count): return .countBucket(count)
     case .categoryCount(let count): return .countBucket(count)
     case .hasHighlighted(let value): return .bool(value)
+    case .hasActivatedExtension(let value): return .bool(value)
     case .deviceShell(let shell): return .string(shell)
     }
   }

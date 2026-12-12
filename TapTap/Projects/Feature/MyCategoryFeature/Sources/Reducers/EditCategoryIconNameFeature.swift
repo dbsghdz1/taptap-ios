@@ -67,7 +67,7 @@ public struct EditCategoryIconNameFeature {
         return .none
         
       case .compeleteButtonTapped:
-        return .run { [category = state.category, name = state.categoryName] send in
+        return .run { @MainActor [category = state.category, name = state.categoryName] send in
           let categories = try swiftDataClient.category.fetchCategories()
           let isDuplicate = categories.contains { $0.categoryName.lowercased() == name.lowercased() && $0.id != category?.id } || name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "전체"
           

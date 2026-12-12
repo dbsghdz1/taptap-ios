@@ -11,6 +11,7 @@ extension Notification.Name {
   public static let categoryAdded = Notification.Name("categoryAdded")
   public static let categoryDeleted = Notification.Name("categoryDeleted")
   public static let categoryEdited = Notification.Name("categoryEdited")
+  public static let extensionActivated = Notification.Name("extensionActivated")
   public static let linkSaved = Notification.Name("linkSaved")
   public static let linkDeleted = Notification.Name("linkDeleted")
   public static let linkMoved = Notification.Name("linkMoved")

@@ -66,4 +66,29 @@ final class AnalyticsEventTests: XCTestCase {
     XCTAssertEqual(AnalyticsValue.bool(true).firebaseValue as? String, "true")
     XCTAssertEqual(AnalyticsValue.bool(true).amplitudeValue as? Bool, true)
   }
+
+  func test_첫하이라이트_카드_이벤트_이름() {
+    let viewed = UsageEvent.firstHighlightCardViewed(hasLinks: true).event
+    XCTAssertEqual(viewed.name, "first_highlight_card_view")
+    XCTAssertEqual(viewed.parameters["has_links"], .bool(true))
+    XCTAssertEqual(UsageEvent.firstHighlightCardTapped.event.name, "first_highlight_card_tap")
+    XCTAssertEqual(UsageEvent.firstHighlightCardDismissed.event.name, "first_highlight_card_dismiss")
+  }
+
+  func test_확장_활성화_유저프로퍼티() {
+    XCTAssertEqual(AnalyticsUserProperty.hasActivatedExtension(true).name, "has_activated_extension")
+    XCTAssertEqual(AnalyticsUserProperty.hasActivatedExtension(true).value, .bool(true))
+  }
+
+  func test_확장이벤트의_is_practice는_Bool로_바뀐다() {
+    let event = ExtensionEvent(
+      name: "highlight_created",
+      properties: ["is_practice": "true", "surface": "safari_extension"],
+      occurredAt: Date(timeIntervalSince1970: 0),
+      deliveredBy: .foreground
+    ).event
+
+    XCTAssertEqual(event.parameters["is_practice"], .bool(true))
+    XCTAssertEqual(event.parameters["surface"], .string("safari_extension"))
+  }
 }

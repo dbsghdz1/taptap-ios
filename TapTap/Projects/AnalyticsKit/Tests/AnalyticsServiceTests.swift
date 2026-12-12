@@ -42,6 +42,44 @@ final class AnalyticsServiceTests: XCTestCase {
     service.track(ConversionEvent.highlightCreated.event)
   }
 
+  func test_원격전송이_꺼지면_키가_있어도_원격_프로바이더가_붙지_않는다() {
+    let configuration = AnalyticsConfiguration(
+      amplitudeAPIKey: "amplitude-key",
+      mixpanelToken: "mixpanel-token",
+      hasFirebaseConfigFile: true,
+      isDebugLoggingEnabled: true,
+      isRemoteDeliveryEnabled: false
+    )
+
+    let service = AnalyticsService(configuration: configuration)
+
+    XCTAssertEqual(service.providerIdentifiers, ["Console"])
+  }
+
+  func test_원격전송이_켜지면_설정된_원격_프로바이더가_붙는다() {
+    let configuration = AnalyticsConfiguration(
+      amplitudeAPIKey: nil,
+      mixpanelToken: nil,
+      hasFirebaseConfigFile: true,
+      isDebugLoggingEnabled: false,
+      isRemoteDeliveryEnabled: true
+    )
+
+    let service = AnalyticsService(configuration: configuration)
+
+    XCTAssertEqual(service.providerIdentifiers, ["GA4"])
+  }
+
+  func test_Debug_구성은_실행_인자가_있을_때만_원격으로_보낸다() {
+    let key = AnalyticsConfiguration.remoteDeliveryArgumentName
+    UserDefaults.standard.removeObject(forKey: key)
+    XCTAssertFalse(AnalyticsConfiguration.fromMainBundle().isRemoteDeliveryEnabled)
+
+    UserDefaults.standard.set(true, forKey: key)
+    defer { UserDefaults.standard.removeObject(forKey: key) }
+    XCTAssertTrue(AnalyticsConfiguration.fromMainBundle().isRemoteDeliveryEnabled)
+  }
+
   func test_Amplitude는_키가_없으면_시작하지_않는다() {
     XCTAssertFalse(AmplitudeAnalyticsProvider(apiKey: nil).start())
   }

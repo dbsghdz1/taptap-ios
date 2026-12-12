@@ -40,6 +40,7 @@ public struct OnboardingFinishFeature {
       case .startButtonTapped:
         return .run { send in
           try userDefaultsClient.saveOnboardingState()
+          userDefaultsClient.saveNeedsExtensionGuide()
           await send(.delegate(.onboardingCompleted))
         }
         

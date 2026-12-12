@@ -70,7 +70,7 @@ public struct MoveLinkFeature {
       action in
       switch action {
       case .onAppear:
-        return .run { [categoryName = state.categoryName] send in
+        return .run { @MainActor [categoryName = state.categoryName] send in
           do {
             let predicate: Foundation.Predicate<ArticleItem>?
             if categoryName == "전체" {
@@ -125,7 +125,7 @@ public struct MoveLinkFeature {
         }
         
       case .fetchCategories:
-        return .run { send in
+        return .run { @MainActor send in
           let items = try swiftDataClient.category.fetchCategories()
           await send(.fetchCategoriesResponse(items))
         }
@@ -155,7 +155,7 @@ public struct MoveLinkFeature {
         let selected = state.allLinks.filter { state.selectedLinks.contains($0.id) }
         let moveCount = selected.count
         
-        return .run { send in
+        return .run { @MainActor send in
           do {
             try swiftDataClient.link.moveLinks(selected, to: target)
             await send(.moveDone(count: moveCount))

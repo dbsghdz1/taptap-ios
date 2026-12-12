@@ -16,12 +16,29 @@ extension DependencyValues {
   }
 }
 
-public struct ClipboardClient {
-  public var getString: () -> String?
+public struct ClipboardClient: Sendable {
+  public var newLink: @Sendable () async -> String?
 }
 
 extension ClipboardClient: DependencyKey {
-  public static let liveValue = Self(
-    getString: { UIPasteboard.general.string }
+  public static let liveValue: Self = {
+    let checkedChangeCount = LockIsolated<Int?>(nil)
+
+    return Self(
+      newLink: { @MainActor in
+        let pasteboard = UIPasteboard.general
+        let changeCount = pasteboard.changeCount
+        guard checkedChangeCount.value != changeCount else { return nil }
+
+        guard let patterns = try? await pasteboard.detectedPatterns(for: [\.probableWebURL]) else { return nil }
+        checkedChangeCount.setValue(changeCount)
+        guard patterns.contains(\.probableWebURL) else { return nil }
+        return pasteboard.string
+      }
+    )
+  }()
+
+  public static let testValue = Self(
+    newLink: unimplemented("ClipboardClient.newLink", placeholder: nil)
   )
 }

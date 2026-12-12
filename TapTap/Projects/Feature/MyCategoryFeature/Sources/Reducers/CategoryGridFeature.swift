@@ -46,7 +46,7 @@ public struct CategoryGridFeature {
       switch action {
       case .onAppear:
         state.selectedCategories = []
-        return .run { send in
+        return .run { @MainActor send in
           do {
             let categories = try swiftDataClient.category.fetchCategories()
             await send(.fetchCategoriesResponse(categories))

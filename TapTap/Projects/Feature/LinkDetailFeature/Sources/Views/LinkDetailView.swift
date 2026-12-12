@@ -207,7 +207,7 @@ extension LinkDetailView: View {
   
   /// 기사 이미지
   private var articleImage: some View {
-    AsyncImage(url: URL(string: store.link.imageURL ?? "")) { phase in
+    CachedAsyncImage(url: URL(string: store.link.imageURL ?? "")) { phase in
       switch phase {
       case .empty:
         ProgressView()
@@ -222,15 +222,7 @@ extension LinkDetailView: View {
           .clipped()
           .clipShape(RoundedRectangle(cornerRadius: 6))
       case .failure:
-        DesignSystemAsset.notImage.swiftUIImage
-          .resizable()
-          .aspectRatio(contentMode: .fill)
-          .frame(width: 48, height: 48)
-          .foregroundColor(.gray)
-          .clipped()
-          .clipShape(RoundedRectangle(cornerRadius: 6))
-      @unknown default:
-        EmptyView()
+        LinkImagePlaceholder(linkURL: store.link.urlString, width: 48, height: 48)
       }
     }
   }

@@ -56,7 +56,7 @@ public struct AddCategoryFeature {
         return .none
         
       case .saveButtonTapped:
-        return .run { [name = state.categoryName] send in
+        return .run { @MainActor [name = state.categoryName] send in
           let categories = try swiftDataClient.category.fetchCategories()
           let isDuplicate = categories.contains { $0.categoryName.lowercased() == name.lowercased() } ||
             name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "전체"
@@ -72,7 +72,7 @@ public struct AddCategoryFeature {
             categoryName: state.categoryName,
             icon: state.selectedIcon
           )
-          return .run { [analytics] send in
+          return .run { @MainActor [analytics] send in
             try swiftDataClient.category.addCategory(newCategory)
             let totalCount = (try? swiftDataClient.category.fetchCategories().count) ?? -1
             analytics.track(ConversionEvent.categoryCreated(totalCount: totalCount))

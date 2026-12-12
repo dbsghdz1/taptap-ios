@@ -36,7 +36,7 @@ public struct RecentLinkFeature {
     Reduce { state, action in
       switch action {
       case .onAppear:
-        return .run { send in
+        return .run { @MainActor send in
           let links = try swiftDataClient.link.fetchRecentLinks()
           await send(.recentLinkResponse(links))
         }

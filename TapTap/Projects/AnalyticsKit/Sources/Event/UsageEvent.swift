@@ -35,6 +35,10 @@ public enum UsageEvent: AnalyticsEventConvertible, Equatable, Sendable {
   case originalEditCompleted
   case categoryMenuTapped(action: String)
 
+  case firstHighlightCardViewed(hasLinks: Bool)
+  case firstHighlightCardTapped
+  case firstHighlightCardDismissed
+
   public enum Screen: String, Equatable, Sendable {
     case onboarding
     case home
@@ -138,6 +142,18 @@ public enum UsageEvent: AnalyticsEventConvertible, Equatable, Sendable {
         name: "category_menu_tap",
         parameters: ["action": .string(action)]
       )
+
+    case .firstHighlightCardViewed(let hasLinks):
+      return AnalyticsEvent(
+        name: "first_highlight_card_view",
+        parameters: ["has_links": .bool(hasLinks)]
+      )
+
+    case .firstHighlightCardTapped:
+      return AnalyticsEvent(name: "first_highlight_card_tap")
+
+    case .firstHighlightCardDismissed:
+      return AnalyticsEvent(name: "first_highlight_card_dismiss")
     }
   }
 }

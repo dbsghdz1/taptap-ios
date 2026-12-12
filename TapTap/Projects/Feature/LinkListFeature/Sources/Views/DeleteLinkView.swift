@@ -136,6 +136,7 @@ extension DeleteLinkView {
           title: link.title,
           categoryName: link.category?.categoryName ?? "전체",
           imageURL: link.imageURL ?? "notImage",
+          linkURL: link.urlString,
           dateString: link.createAt.formattedKoreanDate(),
           isSelected: binding,
           editMode: .active

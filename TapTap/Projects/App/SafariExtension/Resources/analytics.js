@@ -8,13 +8,15 @@ window.TapTap = window.TapTap || {};
 window.TapTap.analytics = {
   track: function(event, properties) {
     try {
-      browser.runtime.sendMessage({
+      return browser.runtime.sendMessage({
         action: 'trackAnalytics',
         event: event,
         properties: properties || {}
-      }).catch(() => {});
+      })
+        .then((response) => Boolean(response && response.success))
+        .catch(() => false);
     } catch (error) {
-      return;
+      return Promise.resolve(false);
     }
   },
 
@@ -22,8 +24,13 @@ window.TapTap.analytics = {
     this.track('highlight_created', {
       color: highlight.color || 'unknown',
       text_length: String((highlight.text || '').length),
+      is_practice: TapTap.practicePage && TapTap.practicePage.matches() ? 'true' : 'false',
       surface: 'safari_extension'
     });
+  },
+
+  trackExtensionActivated: function() {
+    return this.track('extension_activated', { surface: 'safari_extension' });
   },
 
   trackHighlightDeleted: function() {

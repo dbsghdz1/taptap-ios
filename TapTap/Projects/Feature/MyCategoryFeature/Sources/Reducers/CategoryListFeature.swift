@@ -42,7 +42,7 @@ public struct CategoryListFeature {
     Reduce { state, action in
       switch action {
       case .onAppear:
-        return .run { send in
+        return .run { @MainActor send in
           do {
             let categories = try swiftDataClient.category.fetchCategories()
             await send(.categoriesResponse(categories))

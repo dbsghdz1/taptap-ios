@@ -79,7 +79,7 @@ public struct DeleteCategoryFeature {
       case .confirmAlertConfirmButtonTapped:
         state.isAlert = false
         let deletedLinkCount = state.selectedCategories.reduce(0) { $0 + ($1.links?.count ?? 0) }
-        return .run { [analytics, selectedCategories = state.selectedCategories] send in
+        return .run { @MainActor [analytics, selectedCategories = state.selectedCategories] send in
           let deletedCount = selectedCategories.count
           for category in selectedCategories {
             try swiftDataClient.category.deleteCategory(category)

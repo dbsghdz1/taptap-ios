@@ -20,6 +20,14 @@ let project = Project.project(
       dependencies: [
         .designSystem()
       ]
+    ),
+    Target.target(
+      name: "\(Module.Core.rawValue)Tests",
+      product: .unitTests,
+      sources: ["Tests/**"],
+      dependencies: [
+        .target(name: Module.Core.rawValue)
+      ]
     )
   ]
 )

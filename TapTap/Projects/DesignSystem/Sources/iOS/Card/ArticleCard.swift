@@ -17,6 +17,7 @@ public struct ArticleCard: View {
   private let title: String
   private let categoryName: String?
   private let imageURL: String?
+  private let linkURL: String?
   private let dateString: String
   @Binding private var isSelected: Bool
   private let editMode: EditMode
@@ -26,6 +27,7 @@ public struct ArticleCard: View {
     title: String,
     categoryName: String?,
     imageURL: String?,
+    linkURL: String?,
     dateString: String,
     isSelected: Binding<Bool> = .constant(false),
     editMode: EditMode = .inactive
@@ -33,6 +35,7 @@ public struct ArticleCard: View {
     self.title = title
     self.categoryName = categoryName
     self.imageURL = imageURL
+    self.linkURL = linkURL
     self.dateString = dateString
     self._isSelected = isSelected
     self.editMode = editMode
@@ -123,13 +126,7 @@ private extension ArticleCard {
           .clipped()
           .clipShape(RoundedRectangle(cornerRadius: 6))
       case .failure:
-        DesignSystemAsset.notImage.swiftUIImage
-          .resizable()
-          .aspectRatio(contentMode: .fill)
-          .frame(width: 84, height: 112)
-          .foregroundColor(.gray)
-          .clipped()
-          .clipShape(RoundedRectangle(cornerRadius: 6))
+        LinkImagePlaceholder(linkURL: linkURL, width: 84, height: 112)
       }
     }
   }
@@ -162,12 +159,14 @@ private extension ArticleCard {
         title: "트럼프 “11월 1일부터 중·대형 트럭에 25% 관세 부과”",
         categoryName: "정치",
         imageURL: "https://images.unsplash.com/photo-1542744094-24638eff58bb",
+        linkURL: nil,
         dateString: "2025년 10월 7일"
       )
       ArticleCard(
         title: "AI가 뉴스 생태계를 바꾸다",
         categoryName: "기술",
         imageURL: "https://images.unsplash.com/photo-1542744094-24638eff58bb",
+        linkURL: nil,
         dateString: "2025년 10월 19일",
         isSelected: .constant(true),
         editMode: .active
@@ -176,6 +175,7 @@ private extension ArticleCard {
         title: "AI가 뉴스 생태계를 바꾸다",
         categoryName: "기술",
         imageURL: "https://images.unsplash.com/photo-1542744094-24638eff58bb",
+        linkURL: nil,
         dateString: "2025년 10월 19일",
         isSelected: .constant(false),
         editMode: .active

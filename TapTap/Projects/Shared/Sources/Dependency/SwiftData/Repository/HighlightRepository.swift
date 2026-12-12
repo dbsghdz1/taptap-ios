@@ -10,10 +10,11 @@ import SwiftData
 
 import Core
 
+@MainActor
 public struct HighlightRepository {
-  private let context: ModelContext
+  private nonisolated(unsafe) let context: ModelContext
   
-  public init(context: ModelContext) {
+  public nonisolated init(context: ModelContext) {
     self.context = context
   }
   

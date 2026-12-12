@@ -27,58 +27,54 @@ public struct HomeView {
 extension HomeView: View {
   public var body: some View {
     ZStack {
-      if store.isCheckingClipboard {
-        ProgressView()
-      } else {
-        VStack(spacing: 0) {
-          TopAppBarHome(
-            onTapSearchButton: { store.send(.searchButtonTapped) } ,
-            onTapSettingButton: { store.send(.settingButtonTapped) }
-          )
-          ZStack(alignment: .bottom) {
-            ZStack(alignment: .bottomTrailing) {
-              ScrollView {
-                VStack(spacing: 24) {
-                  CategoryListView(
-                    store: store.scope(
-                      state: \.categoryList,
-                      action: \.categoryList
-                    )
+      VStack(spacing: 0) {
+        TopAppBarHome(
+          onTapSearchButton: { store.send(.searchButtonTapped) } ,
+          onTapSettingButton: { store.send(.settingButtonTapped) }
+        )
+        ZStack(alignment: .bottom) {
+          ZStack(alignment: .bottomTrailing) {
+            ScrollView {
+              VStack(spacing: 24) {
+                CategoryListView(
+                  store: store.scope(
+                    state: \.categoryList,
+                    action: \.categoryList
                   )
-                  ArticleListView(
-                    store: store.scope(
-                      state: \.articleList,
-                      action: \.articleList
-                    )
+                )
+                ArticleListView(
+                  store: store.scope(
+                    state: \.articleList,
+                    action: \.articleList
                   )
-                }
-                .padding(.bottom, 80)
+                )
               }
-              .refreshable {
-                store.send(.refresh)
-              }
-              .scrollIndicators(.hidden)
-              
-              AddFloatingButton {
-                store.send(.floatingButtonTapped)
-              }
-              .padding(.trailing, 20)
-              .padding(.bottom, 12)
+              .padding(.bottom, 80)
             }
+            .refreshable {
+              store.send(.refresh)
+            }
+            .scrollIndicators(.hidden)
             
-            if let alertBanner = store.state.alertBanner {
-              AlertBanner(
-                text: alertBanner.text,
-                message: alertBanner.message,
-                style: .close {
-                  store.send(.dismissAlertBanner)
-                }
-              )
-              .padding(.horizontal, 20)
-              .padding(.bottom, 8)
-              .onTapGesture {
-                store.send(.alertBannerTapped)
+            AddFloatingButton {
+              store.send(.floatingButtonTapped)
+            }
+            .padding(.trailing, 20)
+            .padding(.bottom, 12)
+          }
+          
+          if let alertBanner = store.state.alertBanner {
+            AlertBanner(
+              text: alertBanner.text,
+              message: alertBanner.message,
+              style: .close {
+                store.send(.dismissAlertBanner)
               }
+            )
+            .padding(.horizontal, 20)
+            .padding(.bottom, 8)
+            .onTapGesture {
+              store.send(.alertBannerTapped)
             }
           }
         }
@@ -91,6 +87,9 @@ extension HomeView: View {
       if newPhase == .active {
         store.send(.scenePhaseChangedToActive)
       }
+    }
+    .onReceive(NotificationCenter.default.publisher(for: .extensionActivated)) { _ in
+      store.send(.extensionActivated)
     }
     .background(Color.background)
     .toolbar(.hidden)

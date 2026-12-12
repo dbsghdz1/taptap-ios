@@ -66,6 +66,7 @@ extension SearchResultView {
                 title: result.title,
                 categoryName: result.category?.categoryName ?? "전체",
                 imageURL: result.imageURL ?? "notImage",
+                linkURL: result.urlString,
                 dateString: result.createAt.formattedKoreanDate()
               )
             }

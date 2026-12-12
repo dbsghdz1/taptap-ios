@@ -31,6 +31,7 @@ struct ArticleRowView: View, Equatable {
       title: article.title,
       categoryName: article.category?.categoryName ?? "전체",
       imageURL: article.imageURL ?? "notImage",
+      linkURL: article.urlString,
       dateString: article.createAt.formattedKoreanDate()
     )
     .contentShape(Rectangle())

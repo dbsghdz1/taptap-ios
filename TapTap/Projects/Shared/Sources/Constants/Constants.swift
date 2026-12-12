@@ -14,6 +14,9 @@ public struct Constants {
   }
   
   public static var notionLink: String = "https://nettle-check-e5b.notion.site/taptap"
+
+  public static let practiceArticleURL = "https://dbsghdz1.github.io/taptap-docs/practice/"
+  public static let practiceArticleSafariURL = "x-safari-" + practiceArticleURL
   
   public struct AppInfo {
     public static let privacyPolicy = """

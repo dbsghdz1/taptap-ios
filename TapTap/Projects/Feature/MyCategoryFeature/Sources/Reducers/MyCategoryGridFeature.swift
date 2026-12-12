@@ -42,7 +42,7 @@ public struct MyCategoryGridFeature {
         return .send(.delegate(.favoriteLongPressed(category)))
 
       case .onAppear:
-        return .run { send in
+        return .run { @MainActor send in
           do {
             let categories = try swiftDataClient.category.fetchCategories()
             await send(.fetchCategoriesResponse(categories))

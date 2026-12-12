@@ -34,7 +34,7 @@ public struct CategoryChipFeature {
     Reduce { state, action in
       switch action {
       case .onAppear:
-        return .run { send in
+        return .run { @MainActor send in
           do {
             let items = try swiftDataClient.category.fetchCategories()
             await send(.categoriesResponse(items))

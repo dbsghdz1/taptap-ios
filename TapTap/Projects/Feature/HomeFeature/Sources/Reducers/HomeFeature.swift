@@ -19,10 +19,10 @@ public struct HomeFeature {
   @Dependency(\.clipboard) var clipboard
   @Dependency(\.swiftDataClient) var swiftDataClient
   @Dependency(\.analytics) var analytics
+  @Dependency(\.userDefaultsClient) var userDefaultsClient
   
   @ObservableState
   public struct State: Equatable {
-    var isCheckingClipboard = false
     var articleList = ArticleListFeature.State()
     var categoryList = CategoryListFeature.State()
     var alertBanner: AlertBannerState?
@@ -57,6 +57,7 @@ public struct HomeFeature {
     case settingButtonTapped
     case logoButtonTapped
     case refresh
+    case extensionActivated
     case showToast(String)
     case showDeleteAlert(String)
     case hideDeleteAlert
@@ -81,18 +82,21 @@ public struct HomeFeature {
       switch action {
       case .onAppear:
         analytics.track(UsageEvent.screenViewed(.home))
+        state.articleList.isFirstHighlightCardDismissed = userDefaultsClient.loadFirstHighlightCardDismissed()
         return .run { send in
           await send(.fetchArticles)
         }
         
       case .scenePhaseChangedToActive:
-        state.isCheckingClipboard = true
-        return .run { send in
-          await send(.clipboardResponded(clipboard.getString()))
-        }
+        return .merge(
+          .send(.fetchArticles),
+          .send(.categoryList(.onAppear)),
+          .run { [clipboard] send in
+            await send(.clipboardResponded(clipboard.newLink()))
+          }
+        )
         
       case let .clipboardResponded(copiedText):
-        state.isCheckingClipboard = false
         guard let copiedText,
               let url = URL(string: copiedText),
               let _ = url.host else {
@@ -149,7 +153,7 @@ public struct HomeFeature {
         return .none
         
       case .fetchArticles:
-        return .run { send in
+        return .run { @MainActor send in
           do {
             let links = try swiftDataClient.link.fetchLinks(limit: 6)
             await send(.articlesResponse(links))
@@ -160,15 +164,24 @@ public struct HomeFeature {
         
       case let .articlesResponse(linkItems):
         state.articleList.articles = linkItems
+        state.articleList.hasLoadedArticles = true
+        state.articleList.isWaitingForExtension = userDefaultsClient.loadNeedsExtensionGuide()
+          && !userDefaultsClient.loadExtensionActivated()
         return .none
         
       case .articlesResponseFailed:
+        state.articleList.hasLoadedArticles = true
         return .none
         
       case .refresh:
-        return .run { send in
-          await send(.fetchArticles)
-        }
+        return .merge(
+          .send(.fetchArticles),
+          .send(.categoryList(.onAppear))
+        )
+        
+      case .extensionActivated:
+        state.articleList.isWaitingForExtension = false
+        return .none
         
       case .floatingButtonTapped:
         return .send(.delegate(.route(.addLink(nil))))

@@ -274,7 +274,7 @@ private extension LinkListFeature {
       let categoryName = state.selectedCategory?.categoryName ?? state.initialCategoryName
       let sortOrder = state.articleList.sortOrder
       
-      return .run { send in
+      return .run { @MainActor send in
         do {
           let predicate: Foundation.Predicate<ArticleItem>?
           if categoryName == "전체" {
@@ -340,7 +340,7 @@ private extension LinkListFeature {
 
     case .fetchTotalCount:
       let categoryName = state.selectedCategory?.categoryName ?? state.initialCategoryName
-      return .run { send in
+      return .run { @MainActor send in
         do {
           let count: Int
           if categoryName == "전체" {
@@ -362,7 +362,7 @@ private extension LinkListFeature {
 
     case .fetchCategories:
       guard state.bottomSheetCategories.isEmpty else { return .none }
-      return .run { send in
+      return .run { @MainActor send in
         let items = try swiftDataClient.category.fetchCategories()
         await send(.responseCategoryItems(items))
       }

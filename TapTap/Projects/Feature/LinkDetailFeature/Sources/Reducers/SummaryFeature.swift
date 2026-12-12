@@ -87,7 +87,7 @@ public struct SummaryFeature {
         let highlightId = highlights[highlightIndex].id
         let newText = state.editedCommentText
         
-        return .run { [analytics] _ in
+        return .run { @MainActor [analytics] _ in
           try swiftDataClient.highlight.updateComment(commentId: editingId, newText: newText, highlightId: highlightId)
           analytics.track(ConversionEvent.memoSaved(isEdit: true))
         }
@@ -118,7 +118,7 @@ public struct SummaryFeature {
         
         state.addingCommentToHighlightId = nil
         
-        return .run { [analytics] _ in
+        return .run { @MainActor [analytics] _ in
           try swiftDataClient.highlight.addComment(newComment, to: highlightId)
           analytics.track(ConversionEvent.memoSaved(isEdit: false))
         }
@@ -155,7 +155,7 @@ public struct SummaryFeature {
           
           state.article.highlights?[highlightIndex].comments.removeAll { $0.id == comment.id }
           
-          return .run { [analytics] _ in
+          return .run { @MainActor [analytics] _ in
             try swiftDataClient.highlight.deleteComment(commentId: commentId, highlightId: highlightId)
             analytics.track(ConversionEvent.memoDeleted)
           }
@@ -171,7 +171,7 @@ public struct SummaryFeature {
           
           let highlightId = highlight.id
           
-          return .run { [analytics] _ in
+          return .run { @MainActor [analytics] _ in
             try self.swiftDataClient.highlight.deleteHighlight(highlightId)
             analytics.track(ConversionEvent.highlightDeleted)
           }

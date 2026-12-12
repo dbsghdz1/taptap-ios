@@ -41,7 +41,7 @@ public struct SearchSuggestionFeature {
           state.suggestionItem = []
           return .none
         }
-        return .run { send in
+        return .run { @MainActor send in
           let response = try swiftDataClient.link.searchLinks(query: query, limit: 10)
           await send(.suggestionResponse(response))
         }
