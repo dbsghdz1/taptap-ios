@@ -184,7 +184,9 @@ TapTap.memo = {
     }
 
     localStorage.setItem(pageKey, JSON.stringify(highlights));
-    TapTap.highlight._updateSharedDom(highlights); // DOM에 데이터 저장
+    if (memoToSave) {
+      TapTap.highlight._updateSharedDom(highlights, { kind: 'memo', id: highlightId, memoId: Number(memoToSave.id) });
+    }
 
     if (memoToSave && TapTap.analytics) {
       TapTap.analytics.trackMemoSaved(Boolean(memoId), memoText);
@@ -201,7 +203,7 @@ TapTap.memo = {
           const previousCount = highlight.memos.length;
           highlight.memos = highlight.memos.filter(m => String(m.id) !== String(memoId));
           localStorage.setItem(pageKey, JSON.stringify(highlights));
-          TapTap.highlight._updateSharedDom(highlights); // DOM에 데이터 저장
+          TapTap.highlight._updateSharedDom(highlights, { kind: 'memoRemoved', id: highlightId, memoId: Number(memoId) });
           if (highlight.memos.length < previousCount && TapTap.analytics) {
             TapTap.analytics.trackMemoDeleted();
           }

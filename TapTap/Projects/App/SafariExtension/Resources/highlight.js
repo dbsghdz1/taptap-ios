@@ -93,7 +93,7 @@ TapTap.highlight = {
     
     highlights.push(newHighlight);
     localStorage.setItem(pageKey, JSON.stringify(highlights));
-    this._updateSharedDom(highlights); // DOM에 데이터 저장
+    this._updateSharedDom(highlights, { kind: 'save', id: highlightId });
     if (TapTap.analytics) TapTap.analytics.trackHighlightCreated(newHighlight);
     window.getSelection().removeAllRanges();
     return highlightId;
@@ -153,7 +153,7 @@ TapTap.highlight = {
     if (highlight) {
       highlight.color = color;
       localStorage.setItem(pageKey, JSON.stringify(highlights));
-      this._updateSharedDom(highlights); // DOM에 데이터 저장
+      this._updateSharedDom(highlights, { kind: 'color', id: id });
     }
   },
 
@@ -192,7 +192,8 @@ TapTap.highlight = {
             tempHighlightEntry.memos = oldMemos; // 메모 복구
         }
         localStorage.setItem(pageKey, JSON.stringify(currentHighlights));
-        this._updateSharedDom(currentHighlights);
+        this._forgetChanges([tempId, id]);
+        this._updateSharedDom(currentHighlights, { kind: 'save', id: id });
         
         // 화면에 메모 캡슐 다시 그리기
         if (oldMemos && oldMemos.length > 0) {
@@ -274,7 +275,7 @@ TapTap.highlight = {
     const removed = highlights.length;
     highlights = highlights.filter(h => h.id !== id);
     localStorage.setItem(pageKey, JSON.stringify(highlights));
-    this._updateSharedDom(highlights);
+    this._updateSharedDom(highlights, { kind: 'remove', id: id });
     if (removed !== highlights.length && TapTap.analytics) TapTap.analytics.trackHighlightDeleted();
   },
   
@@ -288,7 +289,15 @@ TapTap.highlight = {
       this._writeSharedDom(highlights);
       if (!this._hasRestoredOnce) {
         this._hasRestoredOnce = true;
-        if (highlights.length > 0 && TapTap.practicePage?.matches()) this._saveMissingHighlights(highlights);
+        if (highlights.length > 0 && TapTap.practicePage?.matches()) {
+          this._sendSync({
+            pageKey: pageKey,
+            url: window.location.href,
+            title: document.title,
+            imageURL: this._extractThumbnailImage(),
+            onlyIfMissing: true
+          });
+        }
       }
       if (highlights.length === 0) return;
       
@@ -386,34 +395,66 @@ TapTap.highlight = {
     return null;
   },
   
-  _updateSharedDom: function(highlights) {
+  _updateSharedDom: function(highlights, change) {
     this._writeSharedDom(highlights);
 
-    clearTimeout(this._syncTimer);
-    this._syncTimer = setTimeout(() => {
-      this._sendHighlights(highlights, false);
-      if (TapTap.analytics) TapTap.analytics.trackHighlightSynced(highlights.length);
-    }, 300);
-  },
+    const pageKey = this._getPageKey();
+    if (this._pendingSync && this._pendingSync.pageKey !== pageKey) this._flushSync();
 
-  _saveMissingHighlights: function(highlights, attempt = 0) {
-    this._sendHighlights(highlights, true).then((saved) => {
-      if (saved || attempt >= 3) return;
-      setTimeout(() => this._saveMissingHighlights(highlights, attempt + 1), 500 * (attempt + 1));
-    });
-  },
-
-  _sendHighlights: function(highlights, onlyIfMissing) {
-    return browser.runtime.sendMessage({
-      action: 'syncHighlights',
+    this._pendingSync = {
+      pageKey: pageKey,
       url: window.location.href,
       title: document.title,
       imageURL: this._extractThumbnailImage(),
+      changes: (this._pendingSync ? this._pendingSync.changes : []).concat(change)
+    };
+    clearTimeout(this._syncTimer);
+    this._syncTimer = setTimeout(() => this._flushSync(), 300);
+  },
+
+  _forgetChanges: function(ids) {
+    if (!this._pendingSync) return;
+    this._pendingSync.changes = this._pendingSync.changes.filter((change) => !ids.includes(change.id));
+  },
+
+  _flushSync: function() {
+    clearTimeout(this._syncTimer);
+    const sync = this._pendingSync;
+    if (!sync) return;
+    this._pendingSync = null;
+    this._sendSync(sync);
+    if (TapTap.analytics) TapTap.analytics.trackHighlightSynced(this._storedHighlights(sync.pageKey).length);
+  },
+
+  _sendSync: function(sync, attempt = 0) {
+    const highlights = this._storedHighlights(sync.pageKey);
+    browser.runtime.sendMessage({
+      action: 'syncHighlights',
+      url: sync.url,
+      title: sync.title,
+      imageURL: sync.imageURL,
       highlights: highlights,
-      onlyIfMissing: onlyIfMissing
+      changes: sync.changes || [],
+      onlyIfMissing: Boolean(sync.onlyIfMissing)
     })
       .then((response) => Boolean(response && response.success))
-      .catch(() => false);
+      .catch(() => false)
+      .then((saved) => {
+        if (saved) return this._markSynced(sync.pageKey, highlights.map((highlight) => highlight.id));
+        if (attempt < 3) setTimeout(() => this._sendSync(sync, attempt + 1), 500 * (attempt + 1));
+      });
+  },
+
+  _storedHighlights: function(pageKey) {
+    return JSON.parse(localStorage.getItem(pageKey) || '[]');
+  },
+
+  _markSynced: function(pageKey, ids) {
+    const highlights = this._storedHighlights(pageKey);
+    highlights.forEach((highlight) => {
+      if (ids.includes(highlight.id)) highlight.synced = true;
+    });
+    localStorage.setItem(pageKey, JSON.stringify(highlights));
   },
 
   _writeSharedDom: function(highlights) {
