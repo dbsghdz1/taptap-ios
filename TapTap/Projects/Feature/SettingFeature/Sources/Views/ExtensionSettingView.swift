@@ -24,21 +24,10 @@ public struct ExtensionSettingView {
   @Environment(\.scenePhase) private var scenePhase
   @State private var currentPage: Int = 0
   @State private var pip: SimplePiPController?
-  
-  let settingDescription: [String] = [
-    "1.  설정 > Safari에서 확장 프로그램을 선택해주세요",
-    "2.  탭탭 > 확장 프로그램 ‘탭탭'을 선택해주세요",
-    "3.  확장 프로그램을 ‘허용' 해주세요",
-    "4.  모든 웹사이트를 ‘허용' 해주세요"
-  ]
-  
-  let settingImages: [Image] = [
-    DesignSystemAsset.onboardingSafari1.swiftUIImage,
-    DesignSystemAsset.onboardingSafari2.swiftUIImage,
-    DesignSystemAsset.onboardingSafari3.swiftUIImage,
-    DesignSystemAsset.onboardingSafari4.swiftUIImage
-  ]
 
+  private var guide: SafariSettingGuide {
+    SafariSettingGuide(showsFullPath: store.showsFullPath)
+  }
 }
 
 extension ExtensionSettingView: View {
@@ -55,15 +44,15 @@ extension ExtensionSettingView: View {
         .font(.B1_M)
         .foregroundStyle(.caption1)
         TabView(selection: $currentPage) {
-          ForEach(settingDescription.indices, id: \.self) { index in
+          ForEach(guide.steps.indices, id: \.self) { index in
             VStack(spacing: 0) {
-              Text(settingDescription[index])
+              Text(guide.steps[index].text)
                 .font(.B1_SB)
                 .foregroundStyle(.text1)
                 .multilineTextAlignment(.center)
                 .padding(.bottom, 20)
               
-              settingImages[index]
+              guide.steps[index].image
                 .resizable()
                 .scaledToFit()
                 .frame(height: 323)
@@ -76,7 +65,7 @@ extension ExtensionSettingView: View {
         .frame(height: 367)
         .padding(.top, 45)
         
-        OnboardingPageControl(numberOfPages: 4, currentPage: $currentPage)
+        OnboardingPageControl(numberOfPages: guide.steps.count, currentPage: $currentPage)
           .padding(.top, 40)
       }
       .padding(.top)
@@ -88,7 +77,9 @@ extension ExtensionSettingView: View {
           hasGradient: false
         ) {
           store.send(.settingButtonTapped)
-          startPipThenOpenSetting()
+          if !store.opensSettingsDirectly {
+            startPipThenOpenSetting()
+          }
         }
         .buttonStyle(.plain)
         .padding(.horizontal, 20)
@@ -98,6 +89,15 @@ extension ExtensionSettingView: View {
     .toolbar(.hidden)
     .onAppear {
       store.send(.onAppear)
+    }
+    .onChange(of: scenePhase) { _, newValue in
+      if newValue == .active {
+        pip?.stopPiP()
+        store.send(.returnedFromSettings)
+      }
+    }
+    .onChange(of: store.showsFullPath) { _, _ in
+      currentPage = 0
     }
   }
 }

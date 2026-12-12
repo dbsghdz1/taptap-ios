@@ -13,13 +13,21 @@ import Shared
 @Reducer
 public struct OnboardingSafariSettingFeature {
   @Dependency(\.analytics) var analytics
+  @Dependency(\.safariExtensionClient) var safariExtensionClient
 
   @ObservableState
   public struct State: Equatable {
     var isAlert: Bool = false
     var hasOpenedSettings: Bool = false
+    var opensSettingsDirectly: Bool
+    var showsFullPath: Bool
     
-    public init() {}
+    public init() {
+      @Dependency(\.safariExtensionClient) var safariExtensionClient
+      let opensDirectly = safariExtensionClient.opensSettingsDirectly()
+      self.opensSettingsDirectly = opensDirectly
+      self.showsFullPath = !opensDirectly
+    }
   }
   
   public enum Action: Equatable {
@@ -27,7 +35,10 @@ public struct OnboardingSafariSettingFeature {
     case nextButtonTapped
     case alertCancelButtonTapped
     case alertConfirmButtonTapped
+    case settingButtonTapped
     case settingsOpened
+    case returnedFromSettings
+    case extensionStateChecked(Bool?)
     case openOnboardingHighlightMemo
     
     case delegate(Delegate)
@@ -44,9 +55,33 @@ public struct OnboardingSafariSettingFeature {
         analytics.track(UsageEvent.onboardingStepViewed(step: 2, name: "safari_setting"))
         return .none
         
+      case .settingButtonTapped:
+        state.hasOpenedSettings = true
+        return .run { [safariExtensionClient] _ in
+          await safariExtensionClient.openSettings()
+        }
+
       case .settingsOpened:
         state.hasOpenedSettings = true
         return .none
+
+      case .returnedFromSettings:
+        return .run { [safariExtensionClient] send in
+          await send(.extensionStateChecked(safariExtensionClient.isEnabled()))
+        }
+
+      case .extensionStateChecked(let isEnabled):
+        if let isEnabled {
+          analytics.track(UsageEvent.extensionSettingReturned(isEnabled: isEnabled))
+          analytics.setUserProperty(.isExtensionEnabled(isEnabled))
+        }
+        guard isEnabled != false else {
+          state.hasOpenedSettings = false
+          state.showsFullPath = true
+          state.isAlert = true
+          return .none
+        }
+        return .send(.delegate(.route(.onboardingHighlightMemo)))
         
       case .nextButtonTapped:
         if !state.hasOpenedSettings {
