@@ -37,6 +37,10 @@ struct SettingCoordinatorReducer: Reducer {
           state.path.append(.favoriteSetting(.init()))
           return .none
           
+        case .reminderSetting:
+          state.path.append(.reminderSetting(.init()))
+          return .none
+          
         case let .policyDetail(title, text):
           state.path.append(.policyDetail(.init(title: title, text: text)))
           return .none
@@ -59,6 +63,10 @@ struct SettingCoordinatorReducer: Reducer {
         return .none
         
       case .path(.element(id: _, action: .favoriteSetting(.delegate(.route(.back))))):
+        if !state.path.isEmpty { state.path.removeLast() }
+        return .none
+        
+      case .path(.element(id: _, action: .reminderSetting(.delegate(.route(.back))))):
         if !state.path.isEmpty { state.path.removeLast() }
         return .none
         

@@ -41,6 +41,19 @@ public enum UsageEvent: AnalyticsEventConvertible, Equatable, Sendable {
 
   case extensionSettingReturned(isEnabled: Bool)
 
+  case reminderCardViewed
+  case reminderCardAnswered(isAccepted: Bool)
+  case reminderPermissionAnswered(isGranted: Bool)
+  case reminderSent(count: Int)
+  case reminderOpened(kind: String)
+  case reminderSettingChanged(field: ReminderField)
+
+  public enum ReminderField: String, Equatable, Sendable {
+    case onOff = "on_off"
+    case weekday
+    case time
+  }
+
   public enum Screen: String, Equatable, Sendable {
     case onboarding
     case home
@@ -57,6 +70,7 @@ public enum UsageEvent: AnalyticsEventConvertible, Equatable, Sendable {
     case settingFavorite = "setting_favorite"
     case settingOpenSource = "setting_open_source"
     case settingPolicy = "setting_policy"
+    case settingReminder = "setting_reminder"
   }
 
   public var event: AnalyticsEvent {
@@ -161,6 +175,39 @@ public enum UsageEvent: AnalyticsEventConvertible, Equatable, Sendable {
       return AnalyticsEvent(
         name: "extension_setting_return",
         parameters: ["is_enabled": .bool(isEnabled)]
+      )
+
+    case .reminderCardViewed:
+      return AnalyticsEvent(name: "reminder_card_view")
+
+    case .reminderCardAnswered(let isAccepted):
+      return AnalyticsEvent(
+        name: "reminder_card_answer",
+        parameters: ["is_accepted": .bool(isAccepted)]
+      )
+
+    case .reminderPermissionAnswered(let isGranted):
+      return AnalyticsEvent(
+        name: "reminder_permission",
+        parameters: ["is_granted": .bool(isGranted)]
+      )
+
+    case .reminderSent(let count):
+      return AnalyticsEvent(
+        name: "reminder_sent",
+        parameters: ["item_count": .int(count)]
+      )
+
+    case .reminderOpened(let kind):
+      return AnalyticsEvent(
+        name: "reminder_open",
+        parameters: ["reminder_kind": .string(kind)]
+      )
+
+    case .reminderSettingChanged(let field):
+      return AnalyticsEvent(
+        name: "reminder_setting_change",
+        parameters: ["field": .string(field.rawValue)]
       )
     }
   }

@@ -21,6 +21,14 @@ let project = Project.project(
         .core(),
         .analyticsKit()
       ]
+    ),
+    Target.target(
+      name: "\(Module.Shared.rawValue)Tests",
+      product: .unitTests,
+      sources: ["Tests/**"],
+      dependencies: [
+        .target(name: Module.Shared.rawValue)
+      ]
     )
   ]
 )

@@ -52,6 +52,7 @@ extension AppCoordinator {
     case extensionSetting(ExtensionSettingFeature)
     case shareSetting(ShareSettingFeature)
     case favoriteSetting(FavoriteSettingFeature)
+    case reminderSetting(ReminderSettingFeature)
     case policyDetail(PolicyDetailFeature)
     case openSourceList(OpenSourceListFeature)
   }
