@@ -35,7 +35,7 @@ public enum UsageEvent: AnalyticsEventConvertible, Equatable, Sendable {
   case originalEditCompleted
   case categoryMenuTapped(action: String)
 
-  case firstHighlightCardViewed
+  case firstHighlightCardViewed(hasLinks: Bool)
   case firstHighlightCardTapped
   case firstHighlightCardDismissed
 
@@ -143,8 +143,11 @@ public enum UsageEvent: AnalyticsEventConvertible, Equatable, Sendable {
         parameters: ["action": .string(action)]
       )
 
-    case .firstHighlightCardViewed:
-      return AnalyticsEvent(name: "first_highlight_card_view")
+    case .firstHighlightCardViewed(let hasLinks):
+      return AnalyticsEvent(
+        name: "first_highlight_card_view",
+        parameters: ["has_links": .bool(hasLinks)]
+      )
 
     case .firstHighlightCardTapped:
       return AnalyticsEvent(name: "first_highlight_card_tap")

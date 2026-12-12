@@ -5,6 +5,7 @@ import UIKit
 import AnalyticsKit
 import Core
 import DesignSystem
+import Shared
 
 import ComposableArchitecture
 
@@ -32,6 +33,7 @@ struct NbsApp: App {
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
   @Dependency(\.analytics) private var analytics
+  @Dependency(\.userDefaultsClient) private var userDefaultsClient
 
   func application(
     _ application: UIApplication,
@@ -63,6 +65,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 
     if queuedEvents.contains(where: { $0.name == "extension_activated" }) {
       analytics.setUserProperty(.hasActivatedExtension(true))
+    }
+
+    if queuedEvents.contains(where: { $0.properties["surface"] == "safari_extension" }) {
+      userDefaultsClient.saveExtensionActivated()
     }
   }
 }

@@ -68,7 +68,9 @@ final class AnalyticsEventTests: XCTestCase {
   }
 
   func test_첫하이라이트_카드_이벤트_이름() {
-    XCTAssertEqual(UsageEvent.firstHighlightCardViewed.event.name, "first_highlight_card_view")
+    let viewed = UsageEvent.firstHighlightCardViewed(hasLinks: true).event
+    XCTAssertEqual(viewed.name, "first_highlight_card_view")
+    XCTAssertEqual(viewed.parameters["has_links"], .bool(true))
     XCTAssertEqual(UsageEvent.firstHighlightCardTapped.event.name, "first_highlight_card_tap")
     XCTAssertEqual(UsageEvent.firstHighlightCardDismissed.event.name, "first_highlight_card_dismiss")
   }

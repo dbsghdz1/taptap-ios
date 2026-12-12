@@ -22,10 +22,11 @@ public struct ArticleListFeature {
     var showMoreLink: Bool = false
     var showLinkDetail: Bool = false
     var isFirstHighlightCardDismissed = false
+    var isWaitingForExtension = false
     var hasTrackedFirstHighlightCardView = false
 
     var isFirstHighlightCardVisible: Bool {
-      hasLoadedArticles && articles.isEmpty && !isFirstHighlightCardDismissed
+      hasLoadedArticles && !isFirstHighlightCardDismissed && (articles.isEmpty || isWaitingForExtension)
     }
   }
   
@@ -59,7 +60,7 @@ public struct ArticleListFeature {
       case .firstHighlightCardAppeared:
         guard !state.hasTrackedFirstHighlightCardView else { return .none }
         state.hasTrackedFirstHighlightCardView = true
-        analytics.track(UsageEvent.firstHighlightCardViewed)
+        analytics.track(UsageEvent.firstHighlightCardViewed(hasLinks: !state.articles.isEmpty))
         return .none
 
       case .firstHighlightCardTapped:

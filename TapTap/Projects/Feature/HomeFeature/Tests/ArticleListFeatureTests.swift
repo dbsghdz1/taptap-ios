@@ -4,6 +4,7 @@ import XCTest
 import ComposableArchitecture
 
 import AnalyticsKit
+import Core
 @testable import HomeFeature
 
 @MainActor
@@ -17,6 +18,40 @@ final class ArticleListFeatureTests: XCTestCase {
 
     state.isFirstHighlightCardDismissed = true
     XCTAssertFalse(state.isFirstHighlightCardVisible)
+  }
+
+  func test_글이_있으면_확장을_기다리는_새_설치에서만_카드가_보인다() {
+    var state = loadedState()
+    state.articles = [ArticleItem(urlString: "https://example.com", title: "글")]
+    XCTAssertFalse(state.isFirstHighlightCardVisible)
+
+    state.isWaitingForExtension = true
+    XCTAssertTrue(state.isFirstHighlightCardVisible)
+
+    state.isFirstHighlightCardDismissed = true
+    XCTAssertFalse(state.isFirstHighlightCardVisible)
+  }
+
+  func test_글이_있는_홈의_카드_진입은_has_links가_true다() async {
+    let hasLinks = LockIsolated<[AnalyticsValue?]>([])
+    var state = loadedState()
+    state.articles = [ArticleItem(urlString: "https://example.com", title: "글")]
+    state.isWaitingForExtension = true
+    var analytics = AnalyticsClient.testValue
+    analytics.trackEvent = { event in
+      hasLinks.withValue { $0.append(event.parameters["has_links"]) }
+    }
+    let store = TestStore(initialState: state) {
+      ArticleListFeature()
+    } withDependencies: { [analytics] in
+      $0.analytics = analytics
+    }
+
+    await store.send(.firstHighlightCardAppeared) {
+      $0.hasTrackedFirstHighlightCardView = true
+    }
+
+    XCTAssertEqual(hasLinks.value, [.bool(true)])
   }
 
   func test_카드_진입_이벤트는_한_번만_나간다() async {

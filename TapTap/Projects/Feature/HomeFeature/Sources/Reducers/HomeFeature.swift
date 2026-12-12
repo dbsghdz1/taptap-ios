@@ -163,6 +163,8 @@ public struct HomeFeature {
       case let .articlesResponse(linkItems):
         state.articleList.articles = linkItems
         state.articleList.hasLoadedArticles = true
+        state.articleList.isWaitingForExtension = userDefaultsClient.loadNeedsExtensionGuide()
+          && !userDefaultsClient.loadExtensionActivated()
         return .none
         
       case .articlesResponseFailed:
