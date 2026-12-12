@@ -21,6 +21,7 @@ struct PadHomeView: View {
     recentService: DefaultRecentSearchService()
   )
   @State private var addLinkRequest: String?
+  @State private var openArticleRequest: String?
   @State private var presentedGuide: ShellGuide?
   @State private var presentedLayout: Layout?
   @State private var hasPresentedLayout = false
@@ -40,20 +41,22 @@ struct PadHomeView: View {
   var body: some View {
     GeometryReader { geometry in
       let layout: Layout = geometry.size.width >= minimumShellWidth ? .shell : .compact
+      let topPadding = isWindowed(geometry) ? windowControlsHeight : 0
 
       Group {
         switch presentedLayout {
         case .shell:
           shell
+            .safeAreaPadding(.top, topPadding)
         case .compact:
           AppCoordinatorView(store: store)
+            .padding(.top, topPadding)
         case nil:
           Color.background
             .task(id: layout) { present(layout) }
         }
       }
       .onChange(of: layout) { _, _ in presentedLayout = nil }
-      .padding(.top, isWindowed(geometry) ? windowControlsHeight : 0)
     }
     .background(Color.background.ignoresSafeArea())
     .onChange(of: StoreChanges.shared.revision) { _, _ in
@@ -87,7 +90,8 @@ struct PadHomeView: View {
         guides: ShellGuide.allCases,
         onGuideTap: openGuide
       ),
-      addLinkRequest: $addLinkRequest
+      addLinkRequest: $addLinkRequest,
+      openArticleRequest: $openArticleRequest
     )
     .modelContainer(AppGroupContainer.shared)
     .overlay(alignment: .bottom) {
@@ -97,6 +101,10 @@ struct PadHomeView: View {
         .padding(.bottom, 24)
     }
     .homeLifecycle(store: homeStore)
+    .onChange(of: ReminderRouter.shared.request, initial: true) { _, request in
+      guard request != nil, let request = ReminderRouter.shared.take() else { return }
+      openArticleRequest = request.articleID
+    }
     .onAppear {
       ShellEvents.handler = { event in
         event.tracked.forEach { analytics.track($0) }
@@ -142,6 +150,7 @@ private extension ShellGuide {
     case .safariExtension: return "safari_extension_tip"
     case .highlight: return "highlight_tip"
     case .share: return "share_tip"
+    case .reminder: return "reminder"
     }
   }
 }

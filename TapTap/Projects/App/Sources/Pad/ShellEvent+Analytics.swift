@@ -8,6 +8,8 @@ extension ShellEvent {
       return [UsageEvent.screenViewed(screen.analyticsScreen)]
     case .linkOpened(let isFromSearch):
       return [ConversionEvent.linkOpened(source: isFromSearch ? .search : .app)]
+    case .linkOpenedFromReminder:
+      return [ConversionEvent.linkOpened(source: .reminder)]
     case .linkSaved(let hasCategory):
       return [ConversionEvent.linkSaved(source: .app, hasCategory: hasCategory)]
     case .linksDeleted(let count):

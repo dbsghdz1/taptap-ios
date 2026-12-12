@@ -18,6 +18,8 @@ final class HomeFeatureTests: XCTestCase {
       $0.articleList.hasLoadedArticles = true
       $0.articleList.isWaitingForExtension = true
     }
+    await store.receive(.articleList(.checkReminderCard))
+    await store.receive(.articleList(.reminderCardLoaded(nil)))
   }
 
   func test_확장이_동작했으면_카드를_기다리지_않는다() async {
@@ -26,6 +28,8 @@ final class HomeFeatureTests: XCTestCase {
     await store.send(.articlesResponse([])) {
       $0.articleList.hasLoadedArticles = true
     }
+    await store.receive(.articleList(.checkReminderCard))
+    await store.receive(.articleList(.reminderCardLoaded(nil)))
   }
 
   func test_업데이트한_사람은_카드를_기다리지_않는다() async {
@@ -34,6 +38,8 @@ final class HomeFeatureTests: XCTestCase {
     await store.send(.articlesResponse([])) {
       $0.articleList.hasLoadedArticles = true
     }
+    await store.receive(.articleList(.checkReminderCard))
+    await store.receive(.articleList(.reminderCardLoaded(nil)))
   }
 
   func test_확장_신호가_오면_바로_카드를_기다리지_않는다() async {
@@ -63,6 +69,7 @@ final class HomeFeatureTests: XCTestCase {
       HomeFeature()
     } withDependencies: {
       $0.swiftDataClient = SwiftDataClient(context: context)
+      $0.reminderClient.cardSentence = { nil }
       $0.userDefaultsClient.loadFirstHighlightCardDismissed = { false }
       $0.userDefaultsClient.loadNeedsExtensionGuide = { false }
       $0.analytics.trackEvent = { event in events.withValue { $0.append(event.name) } }
@@ -84,6 +91,7 @@ final class HomeFeatureTests: XCTestCase {
     } withDependencies: {
       $0.userDefaultsClient.loadNeedsExtensionGuide = { needsGuide }
       $0.userDefaultsClient.loadExtensionActivated = { isActivated }
+      $0.reminderClient.cardSentence = { nil }
     }
   }
 }

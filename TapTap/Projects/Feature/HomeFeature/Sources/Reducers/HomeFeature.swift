@@ -179,7 +179,7 @@ public struct HomeFeature {
         state.articleList.hasLoadedArticles = true
         state.articleList.isWaitingForExtension = userDefaultsClient.loadNeedsExtensionGuide()
           && !userDefaultsClient.loadExtensionActivated()
-        return .none
+        return .send(.articleList(.checkReminderCard))
         
       case .articlesResponseFailed:
         state.articleList.hasLoadedArticles = true

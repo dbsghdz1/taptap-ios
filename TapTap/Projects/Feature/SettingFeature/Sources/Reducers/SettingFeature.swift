@@ -29,6 +29,7 @@ public struct SettingFeature {
     case highlightTipTapped
     case shareTipTapped
     case favoriteTipTapped
+    case reminderTapped
     case privacyPolicyTapped
     case termsOfServiceTapped
     case openSourceTapped
@@ -69,6 +70,10 @@ public struct SettingFeature {
       case .favoriteTipTapped:
         analytics.track(UsageEvent.settingRowTapped(row: "favorite_tip"))
         return .send(.delegate(.route(.favoriteSetting)))
+        
+      case .reminderTapped:
+        analytics.track(UsageEvent.settingRowTapped(row: "reminder"))
+        return .send(.delegate(.route(.reminderSetting)))
         
       case .privacyPolicyTapped:
         analytics.track(UsageEvent.settingRowTapped(row: "privacy_policy"))
