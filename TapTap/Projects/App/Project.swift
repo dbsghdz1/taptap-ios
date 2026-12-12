@@ -59,7 +59,8 @@ let appTarget = Target.target(
     .originalFeature(),
     .searchFeature(),
     .settingFeature(),
-    .analyticsKit()
+    .analyticsKit(),
+    .shell()
   ]
 )
 
