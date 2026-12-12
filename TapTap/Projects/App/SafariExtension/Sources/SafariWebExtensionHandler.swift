@@ -85,7 +85,11 @@ final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
           if let number = value as? NSNumber { return number.stringValue }
           return nil
         }
-      ExtensionAnalyticsQueue.append(name: event, properties: properties)
+      if event == "extension_activated" {
+        ExtensionAnalyticsQueue.appendOncePerInstall(name: event, properties: properties)
+      } else {
+        ExtensionAnalyticsQueue.append(name: event, properties: properties)
+      }
       self.sendResponse(to: context, with: ["success": true])
 
     default:

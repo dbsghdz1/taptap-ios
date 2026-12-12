@@ -25,18 +25,23 @@ TapTap.practicePage = {
 };
 
 TapTap.activation = {
-  storageKey: 'extensionActivatedTracked',
+  storageKey: 'extensionActivatedSentAt',
+  resendInterval: 24 * 60 * 60 * 1000,
+  retryDelays: [500, 1500, 4000],
 
-  trackOnce: function() {
+  report: function(attempt = 0) {
     try {
       const key = this.storageKey;
       browser.storage.local.get(key)
         .then((stored) => {
-          if (stored && stored[key]) return;
+          const sentAt = stored && stored[key];
+          const isRecent = sentAt && Date.now() - sentAt < this.resendInterval;
+          if (isRecent && !TapTap.practicePage.matches()) return;
           if (!TapTap.analytics || !TapTap.analytics.trackExtensionActivated) return;
           return TapTap.analytics.trackExtensionActivated().then((delivered) => {
-            if (!delivered) return;
-            return browser.storage.local.set({ [key]: true });
+            if (delivered) return browser.storage.local.set({ [key]: Date.now() });
+            const delay = this.retryDelays[attempt];
+            if (delay) setTimeout(() => this.report(attempt + 1), delay);
           });
         })
         .catch(() => {});
@@ -56,7 +61,7 @@ function initializeWhenReady(tryCount = 0) {
   }
  
   TapTap.practicePage.markExtensionOn();
-  TapTap.activation.trackOnce();
+  TapTap.activation.report();
   TapTap.gesture.init();
   TapTap.highlight.init();
   TapTap.tooltip.init();

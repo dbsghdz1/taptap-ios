@@ -285,7 +285,12 @@ TapTap.highlight = {
     try {
       const pageKey = this._getPageKey();
       const highlights = JSON.parse(localStorage.getItem(pageKey) || '[]');
-      this._writeSharedDom(highlights);
+      if (highlights.length > 0 && !this._hasSyncedPracticeHighlights && TapTap.practicePage?.matches()) {
+        this._hasSyncedPracticeHighlights = true;
+        this._updateSharedDom(highlights);
+      } else {
+        this._writeSharedDom(highlights);
+      }
       if (highlights.length === 0) return;
       
       // 1. 모든 가시적 텍스트 노드 수집 및 오프셋 매핑
