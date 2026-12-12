@@ -60,5 +60,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     if queuedEvents.contains(where: { $0.name == "highlight_created" }) {
       analytics.setUserProperty(.hasHighlighted(true))
     }
+
+    if queuedEvents.contains(where: { $0.name == "extension_activated" }) {
+      analytics.setUserProperty(.hasActivatedExtension(true))
+    }
   }
 }
