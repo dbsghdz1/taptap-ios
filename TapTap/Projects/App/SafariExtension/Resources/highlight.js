@@ -285,7 +285,7 @@ TapTap.highlight = {
     try {
       const pageKey = this._getPageKey();
       const highlights = JSON.parse(localStorage.getItem(pageKey) || '[]');
-      this._updateSharedDom(highlights); // DOM에 데이터 저장
+      this._writeSharedDom(highlights);
       if (highlights.length === 0) return;
       
       // 1. 모든 가시적 텍스트 노드 수집 및 오프셋 매핑
@@ -383,28 +383,31 @@ TapTap.highlight = {
   },
   
   _updateSharedDom: function(highlights) {
+    this._writeSharedDom(highlights);
+
+    clearTimeout(this._syncTimer);
+    this._syncTimer = setTimeout(() => {
+      browser.runtime.sendMessage({
+        action: 'syncHighlights',
+        url: window.location.href,
+        title: document.title,
+        imageURL: this._extractThumbnailImage(),
+        highlights: highlights
+      }).catch(() => {});
+      if (TapTap.analytics) TapTap.analytics.trackHighlightSynced(highlights.length);
+    }, 300);
+  },
+
+  _writeSharedDom: function(highlights) {
     let sharedDiv = document.getElementById('taptap-data-for-share');
     if (!sharedDiv) {
+      if (highlights.length === 0) return;
       sharedDiv = document.createElement('div');
       sharedDiv.id = 'taptap-data-for-share';
       sharedDiv.style.display = 'none';
       document.body.appendChild(sharedDiv);
     }
     sharedDiv.textContent = JSON.stringify(highlights);
-
-    if (!('ontouchend' in window)) {
-      clearTimeout(this._syncTimer);
-      this._syncTimer = setTimeout(() => {
-        browser.runtime.sendMessage({
-          action: 'syncHighlights',
-          url: window.location.href,
-          title: document.title,
-          imageURL: this._extractThumbnailImage(),
-          highlights: highlights
-        }).catch(() => {});
-        if (TapTap.analytics) TapTap.analytics.trackHighlightSynced(highlights.length);
-      }, 300);
-    }
   },
 
   _extractThumbnailImage: function() {
