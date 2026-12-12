@@ -88,6 +88,9 @@ extension HomeView: View {
         store.send(.scenePhaseChangedToActive)
       }
     }
+    .onReceive(NotificationCenter.default.publisher(for: .extensionActivated)) { _ in
+      store.send(.extensionActivated)
+    }
     .background(Color.background)
     .toolbar(.hidden)
     .task {

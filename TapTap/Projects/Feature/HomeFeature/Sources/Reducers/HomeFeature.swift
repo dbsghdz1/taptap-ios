@@ -57,6 +57,7 @@ public struct HomeFeature {
     case settingButtonTapped
     case logoButtonTapped
     case refresh
+    case extensionActivated
     case showToast(String)
     case showDeleteAlert(String)
     case hideDeleteAlert
@@ -89,6 +90,7 @@ public struct HomeFeature {
       case .scenePhaseChangedToActive:
         return .merge(
           .send(.fetchArticles),
+          .send(.categoryList(.onAppear)),
           .run { [clipboard] send in
             await send(.clipboardResponded(clipboard.newLink()))
           }
@@ -172,9 +174,14 @@ public struct HomeFeature {
         return .none
         
       case .refresh:
-        return .run { send in
-          await send(.fetchArticles)
-        }
+        return .merge(
+          .send(.fetchArticles),
+          .send(.categoryList(.onAppear))
+        )
+        
+      case .extensionActivated:
+        state.articleList.isWaitingForExtension = false
+        return .none
         
       case .floatingButtonTapped:
         return .send(.delegate(.route(.addLink(nil))))

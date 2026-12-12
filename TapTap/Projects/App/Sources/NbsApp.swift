@@ -69,6 +69,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 
     if queuedEvents.contains(where: { $0.properties["surface"] == "safari_extension" }) {
       userDefaultsClient.saveExtensionActivated()
+      NotificationCenter.default.post(name: .extensionActivated, object: nil)
     }
   }
 }

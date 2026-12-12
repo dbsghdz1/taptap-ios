@@ -29,10 +29,10 @@ extension ClipboardClient: DependencyKey {
         let pasteboard = UIPasteboard.general
         let changeCount = pasteboard.changeCount
         guard checkedChangeCount.value != changeCount else { return nil }
-        checkedChangeCount.setValue(changeCount)
 
-        let patterns = try? await pasteboard.detectedPatterns(for: [\.probableWebURL])
-        guard patterns?.contains(\.probableWebURL) == true else { return nil }
+        guard let patterns = try? await pasteboard.detectedPatterns(for: [\.probableWebURL]) else { return nil }
+        checkedChangeCount.setValue(changeCount)
+        guard patterns.contains(\.probableWebURL) else { return nil }
         return pasteboard.string
       }
     )
