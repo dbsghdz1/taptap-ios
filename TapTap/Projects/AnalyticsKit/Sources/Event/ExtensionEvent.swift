@@ -43,7 +43,7 @@ public struct ExtensionEvent: AnalyticsEventConvertible {
   // 확장 이벤트는 앱 그룹 큐를 문자열로만 건너오므로 여기서 원래 타입으로 되돌린다.
   private static func typedValue(forKey key: String, rawValue: String) -> AnalyticsValue {
     switch key {
-    case "is_edit":
+    case "is_edit", "is_practice":
       return .bool(rawValue == "true")
     case "text_length", "count":
       return Int(rawValue).map(AnalyticsValue.int) ?? .string(rawValue)
