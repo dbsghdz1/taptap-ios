@@ -56,6 +56,9 @@ struct PadHomeView: View {
       .padding(.top, isWindowed(geometry) ? windowControlsHeight : 0)
     }
     .background(Color.background.ignoresSafeArea())
+    .onChange(of: StoreChanges.shared.revision) { _, _ in
+      homeStore.send(.refresh)
+    }
   }
 
   private func present(_ layout: Layout) {
@@ -71,7 +74,9 @@ struct PadHomeView: View {
     guard #available(iOS 26.0, *) else { return false }
     let insets = geometry.safeAreaInsets
     let windowWidth = geometry.size.width + insets.leading + insets.trailing
-    return windowWidth < UIScreen.main.bounds.width - 1
+    let windowHeight = geometry.size.height + insets.top + insets.bottom
+    let screen = UIScreen.main.bounds
+    return windowWidth < screen.width - 1 || windowHeight < screen.height - 1
   }
 
   private var shell: some View {
@@ -110,9 +115,6 @@ struct PadHomeView: View {
           break
         }
       }
-    }
-    .onChange(of: StoreChanges.shared.revision) { _, _ in
-      homeStore.send(.refresh)
     }
     .sheet(item: $presentedGuide) { guide in
       PadGuideView(guide: guide) { presentedGuide = nil }
