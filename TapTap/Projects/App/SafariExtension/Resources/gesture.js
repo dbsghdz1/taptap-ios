@@ -8,13 +8,20 @@
 window.TapTap = window.TapTap || {};
 TapTap.gesture = {
   lastTapTime: 0,
+  lastPointerType: '',
   
   init: function() {
     document.addEventListener('touchend', this.handleTouchEnd.bind(this), false);
+    document.addEventListener('pointerdown', (event) => { this.lastPointerType = event.pointerType; }, true);
+    document.addEventListener('dblclick', this.handleDoubleClick.bind(this), false);
     if (!('ontouchend' in window)) {
-      document.addEventListener('dblclick', this.handleDoubleTap.bind(this), false);
       document.addEventListener('mouseup', this.handleMouseUpSelection.bind(this), false);
     }
+  },
+
+  handleDoubleClick: function(event) {
+    if ('ontouchend' in window && this.lastPointerType !== 'mouse') return;
+    this.handleDoubleTap(event);
   },
 
   handleMouseUpSelection: function(event) {
