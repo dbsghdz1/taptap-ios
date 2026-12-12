@@ -66,7 +66,7 @@ public struct SearchResultFeature {
         state.totalCount = 0
         state.isFetching = true
         
-        return .run { [pageSize = state.pageSize] send in
+        return .run { @MainActor [pageSize = state.pageSize] send in
           do {
             let response = try swiftDataClient.link.searchLinks(query: query, limit: pageSize, offset: 0)
             let descriptor = FetchDescriptor<TapTapSchemaV2.ArticleItem>(predicate: #Predicate { $0.title.localizedStandardContains(query) })
@@ -82,7 +82,7 @@ public struct SearchResultFeature {
         state.isFetching = true
         state.currentPage += 1
         
-        return .run { [query = state.query, page = state.currentPage, pageSize = state.pageSize] send in
+        return .run { @MainActor [query = state.query, page = state.currentPage, pageSize = state.pageSize] send in
           do {
             let response = try swiftDataClient.link.searchLinks(query: query, limit: pageSize, offset: page * pageSize)
             await send(.searchResponse(response: response, totalCount: nil))

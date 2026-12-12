@@ -81,7 +81,7 @@ public struct MyCategoryCollectionFeature {
         
       case .onAppear:
         analytics.track(UsageEvent.screenViewed(.myCategory))
-        return .run { send in
+        return .run { @MainActor send in
           do {
             let links = try swiftDataClient.link.fetchLinks()
             await send(.fetchArticleResponse(links))
@@ -127,7 +127,7 @@ public struct MyCategoryCollectionFeature {
 
         if category.isFavorite {
           analytics.track(UsageEvent.categoryFavoriteToggled(isFavorite: false))
-          return .run { send in
+          return .run { @MainActor send in
             try? swiftDataClient.category.setFavorite(id: categoryID, isFavorite: false)
             await send(.myCategoryGrid(.onAppear))
             await send(.showToast("즐겨찾기를 해제했어요"))
@@ -140,7 +140,7 @@ public struct MyCategoryCollectionFeature {
           return .none
         }
         analytics.track(UsageEvent.categoryFavoriteToggled(isFavorite: true))
-        return .run { send in
+        return .run { @MainActor send in
           try? swiftDataClient.category.setFavorite(id: categoryID, isFavorite: true)
           await send(.myCategoryGrid(.onAppear))
           await send(.showToast("즐겨찾기에 추가했어요"))
@@ -158,7 +158,7 @@ public struct MyCategoryCollectionFeature {
           .filter(\.isFavorite)
           .min(by: { $0.createdAt < $1.createdAt })?
           .id
-        return .run { [analytics] send in
+        return .run { @MainActor [analytics] send in
           if let oldestFavoriteID {
             try? swiftDataClient.category.setFavorite(id: oldestFavoriteID, isFavorite: false)
           }

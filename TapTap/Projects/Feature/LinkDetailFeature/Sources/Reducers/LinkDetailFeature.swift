@@ -90,7 +90,7 @@ public struct LinkDetailFeature {
         state.editedTitle = state.link.title
         state.editedMemo  = state.link.userMemo
         return .merge(
-          .run { [linkID = state.link.id] send in
+          .run { @MainActor [linkID = state.link.id] send in
             do {
               try swiftDataClient.link.updateLinkLastViewed(linkID)
             } catch {
@@ -132,7 +132,7 @@ public struct LinkDetailFeature {
         let id = state.link.id
         let newTitle = state.editedTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !newTitle.isEmpty, newTitle != state.link.title else { return .none }
-        return .run { send in
+        return .run { @MainActor send in
           do {
             try swiftDataClient.link.updateLinkTitle(id, newTitle)
             await send(.saveSucceeded)
@@ -164,7 +164,7 @@ public struct LinkDetailFeature {
         guard next != state.link.userMemo else { return .none }
         let id = state.link.id
         
-        return .run { send in
+        return .run { @MainActor send in
           do {
             try swiftDataClient.link.updateLinkMemo(id, next)
             await send(.saveMemoSucceeded)
@@ -185,7 +185,7 @@ public struct LinkDetailFeature {
         
       case .deleteTapped:
         let id = state.link.id
-        return .run { send in
+        return .run { @MainActor send in
           do {
             try swiftDataClient.link.deleteLinkById(id)
             await send(.deleteSucceeded)

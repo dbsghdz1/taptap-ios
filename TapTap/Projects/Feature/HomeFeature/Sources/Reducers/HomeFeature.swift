@@ -153,7 +153,7 @@ public struct HomeFeature {
         return .none
         
       case .fetchArticles:
-        return .run { send in
+        return .run { @MainActor send in
           do {
             let links = try swiftDataClient.link.fetchLinks(limit: 6)
             await send(.articlesResponse(links))

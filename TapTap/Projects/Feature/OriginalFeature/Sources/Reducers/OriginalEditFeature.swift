@@ -58,7 +58,7 @@ public struct OriginalEditFeature {
         return .send(.delegate(.route(.back)))
         
       case .highlightsDataResponse(let highlights):
-        return .run { [linkID = state.articleItem.id] send in
+        return .run { @MainActor [linkID = state.articleItem.id] send in
           do {
             let highlights = highlights.map { payload in
               HighlightItem(

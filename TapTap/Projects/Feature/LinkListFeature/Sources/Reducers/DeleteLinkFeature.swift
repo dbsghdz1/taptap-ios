@@ -60,7 +60,7 @@ public struct DeleteLinkFeature {
     Reduce { state, action in
       switch action {
       case .onAppear:
-        return .run { [categoryName = state.categoryName] send in
+        return .run { @MainActor [categoryName = state.categoryName] send in
           do {
             let predicate: Foundation.Predicate<ArticleItem>?
             if categoryName == "전체" {
@@ -115,7 +115,7 @@ public struct DeleteLinkFeature {
           return .none
         }
         
-        return .run { send in
+        return .run { @MainActor send in
           do {
             for id in selectedIDs {
               try swiftDataClient.link.deleteLinkById(id)

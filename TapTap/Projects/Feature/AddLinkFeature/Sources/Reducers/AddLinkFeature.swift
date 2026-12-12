@@ -87,7 +87,7 @@ public struct AddLinkFeature {
         if !UserDefaults.standard.bool(forKey: "safariInfo") {
           return .send(.setSheetPresented(true))
         }
-        return .run { send in
+        return .run { @MainActor send in
           do {
             let articles = try swiftDataClient.link.fetchLinks()
             await send(.didFetchArticleItems(articles))
@@ -138,7 +138,7 @@ public struct AddLinkFeature {
           return .none
         }
         
-        return .run { [linkURL = state.linkURL, selectedCategory = state.selectedCategory] send in
+        return .run { @MainActor [linkURL = state.linkURL, selectedCategory = state.selectedCategory] send in
           do {
             let metadata = try await LinkService.shared.extractMetadata(from: url)
             let newLink = ArticleItem(
@@ -192,7 +192,7 @@ public struct AddLinkFeature {
           name: .linkSaved,
           object: savedArticle.category
         )
-        return .run { [analytics] send in
+        return .run { @MainActor [analytics] send in
           let totalCount = (try? swiftDataClient.link.fetchLinksCount(predicate: nil)) ?? -1
           analytics.setUserProperty(.savedLinkCount(totalCount))
           try await Task.sleep(nanoseconds: 2_000_000_000)
