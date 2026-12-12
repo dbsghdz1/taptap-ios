@@ -12,22 +12,11 @@ import DesignSystem
 public struct OnboardingSafariSetting {
   @Binding var currentPage: Int
   let showPage: Bool = true
-  let settingDescription: [String] = [
-    "1.  설정 > Safari에서 확장 프로그램을 선택해주세요",
-    "2.  탭탭 > 확장 프로그램 ‘탭탭'을 선택해주세요",
-    "3.  확장 프로그램을 ‘허용' 해주세요",
-    "4.  모든 웹사이트를 ‘허용' 해주세요"
-  ]
+  let guide: SafariSettingGuide
   
-  let settingImages: [Image] = [
-    DesignSystemAsset.onboardingSafari1.swiftUIImage,
-    DesignSystemAsset.onboardingSafari2.swiftUIImage,
-    DesignSystemAsset.onboardingSafari3.swiftUIImage,
-    DesignSystemAsset.onboardingSafari4.swiftUIImage
-  ]
-  
- public init(currentPage: Binding<Int>) {
+ public init(currentPage: Binding<Int>, showsFullPath: Bool) {
    self._currentPage = currentPage
+   self.guide = SafariSettingGuide(showsFullPath: showsFullPath)
   }
 }
 
@@ -56,10 +45,10 @@ extension OnboardingSafariSetting: View {
         .padding(.top, 8)
       
       HStack {
-        Text("설정 > Safari")
+        Text(guide.highlightedText)
           .font(.B1_SB)
           .foregroundStyle(.caption1)
-        Text("에서 권한 설정을 함께 진행할게요")
+        Text(guide.followingText)
           .font(.C1)
           .foregroundStyle(.caption2)
       }
@@ -67,15 +56,15 @@ extension OnboardingSafariSetting: View {
       .padding(.leading, 20)
       
       TabView(selection: $currentPage) {
-        ForEach(settingDescription.indices, id: \.self) { index in
+        ForEach(guide.steps.indices, id: \.self) { index in
           VStack(spacing: 0) {
-            Text(settingDescription[index])
+            Text(guide.steps[index].text)
               .font(.B1_SB)
               .foregroundStyle(.text1)
               .multilineTextAlignment(.center)
               .padding(.bottom, 20)
             
-            settingImages[index]
+            guide.steps[index].image
               .resizable()
               .scaledToFit()
               .frame(height: 323)
@@ -88,7 +77,7 @@ extension OnboardingSafariSetting: View {
       .frame(height: 367)
       .padding(.top, 55)
       
-      PageControl(numberOfPages: 4, currentPage: $currentPage)
+      PageControl(numberOfPages: guide.steps.count, currentPage: $currentPage)
         .padding(.top, 40)
     }
     .background(Color.background)

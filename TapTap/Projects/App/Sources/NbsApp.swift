@@ -35,6 +35,7 @@ struct NbsApp: App {
     .onChange(of: scenePhase) { _, phase in
       guard phase == .active else { return }
       appDelegate.deliverPendingExtensionEvents(trigger: .foreground)
+      appDelegate.updateExtensionState()
     }
   }
 }
@@ -42,6 +43,7 @@ struct NbsApp: App {
 final class AppDelegate: NSObject, UIApplicationDelegate {
   @Dependency(\.analytics) private var analytics
   @Dependency(\.userDefaultsClient) private var userDefaultsClient
+  @Dependency(\.safariExtensionClient) private var safariExtensionClient
 
   func application(
     _ application: UIApplication,
@@ -51,6 +53,13 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     analytics.setUserProperty(.deviceShell(UIDevice.current.userInterfaceIdiom == .pad ? "pad" : "phone"))
     deliverPendingExtensionEvents(trigger: .appLaunch)
     return true
+  }
+
+  func updateExtensionState() {
+    Task { [analytics, safariExtensionClient] in
+      guard let isEnabled = await safariExtensionClient.isEnabled() else { return }
+      analytics.setUserProperty(.isExtensionEnabled(isEnabled))
+    }
   }
 
   func deliverPendingExtensionEvents(trigger: ExtensionEvent.DeliveryTrigger) {

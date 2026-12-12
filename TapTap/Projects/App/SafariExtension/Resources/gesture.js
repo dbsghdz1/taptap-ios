@@ -78,7 +78,7 @@ TapTap.gesture = {
     const currentTime = new Date().getTime();
     const timeSinceLastTap = currentTime - this.lastTapTime;
 
-    if (timeSinceLastTap < 300 && timeSinceLastTap > 0 && this.isNear(point, this.lastTapPoint, 40)) {
+    if (timeSinceLastTap < 300 && this.isNear(point, this.lastTapPoint, 40)) {
       this.handleDoubleTap(event);
     }
 

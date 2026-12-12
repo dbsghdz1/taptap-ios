@@ -20,6 +20,8 @@ public enum AnalyticsUserProperty: Equatable, Sendable {
 
   case deviceShell(String)
 
+  case isExtensionEnabled(Bool)
+
   var name: String {
     switch self {
     case .hasOnboarded: return "has_onboarded"
@@ -28,6 +30,7 @@ public enum AnalyticsUserProperty: Equatable, Sendable {
     case .hasHighlighted: return "has_highlighted"
     case .hasActivatedExtension: return "has_activated_extension"
     case .deviceShell: return "device_shell"
+    case .isExtensionEnabled: return "extension_enabled"
     }
   }
 
@@ -39,6 +42,7 @@ public enum AnalyticsUserProperty: Equatable, Sendable {
     case .hasHighlighted(let value): return .bool(value)
     case .hasActivatedExtension(let value): return .bool(value)
     case .deviceShell(let shell): return .string(shell)
+    case .isExtensionEnabled(let value): return .bool(value)
     }
   }
 }

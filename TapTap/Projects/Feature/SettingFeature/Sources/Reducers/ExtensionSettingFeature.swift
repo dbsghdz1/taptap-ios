@@ -14,15 +14,26 @@ import Shared
 @Reducer
 public struct ExtensionSettingFeature {
   @Dependency(\.analytics) var analytics
+  @Dependency(\.safariExtensionClient) var safariExtensionClient
   @ObservableState
   public struct State: Equatable {
     var currentPage: Int = 1
-    public init() {}
+    var opensSettingsDirectly: Bool
+    var showsFullPath: Bool
+    var hasOpenedSettings = false
+    public init() {
+      @Dependency(\.safariExtensionClient) var safariExtensionClient
+      let opensDirectly = safariExtensionClient.opensSettingsDirectly()
+      self.opensSettingsDirectly = opensDirectly
+      self.showsFullPath = !opensDirectly
+    }
   }
   
   public enum Action: Equatable {
     case onAppear
     case settingButtonTapped
+    case returnedFromSettings
+    case extensionStateChecked(Bool)
     case backButtonTapped
     case naviPush
     
@@ -44,6 +55,26 @@ public struct ExtensionSettingFeature {
         
       case .settingButtonTapped:
         analytics.track(UsageEvent.settingRowTapped(row: "open_ios_settings"))
+        state.hasOpenedSettings = true
+        guard state.opensSettingsDirectly else { return .none }
+        return .run { [safariExtensionClient] _ in
+          await safariExtensionClient.openSettings()
+        }
+
+      case .returnedFromSettings:
+        guard state.hasOpenedSettings else { return .none }
+        state.hasOpenedSettings = false
+        return .run { [safariExtensionClient] send in
+          guard let isEnabled = await safariExtensionClient.isEnabled() else { return }
+          await send(.extensionStateChecked(isEnabled))
+        }
+
+      case .extensionStateChecked(let isEnabled):
+        analytics.track(UsageEvent.extensionSettingReturned(isEnabled: isEnabled))
+        analytics.setUserProperty(.isExtensionEnabled(isEnabled))
+        if !isEnabled {
+          state.showsFullPath = true
+        }
         return .none
         
       case .naviPush:

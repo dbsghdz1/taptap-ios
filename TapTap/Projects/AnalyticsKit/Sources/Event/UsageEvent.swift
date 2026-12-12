@@ -39,6 +39,8 @@ public enum UsageEvent: AnalyticsEventConvertible, Equatable, Sendable {
   case firstHighlightCardTapped
   case firstHighlightCardDismissed
 
+  case extensionSettingReturned(isEnabled: Bool)
+
   public enum Screen: String, Equatable, Sendable {
     case onboarding
     case home
@@ -154,6 +156,12 @@ public enum UsageEvent: AnalyticsEventConvertible, Equatable, Sendable {
 
     case .firstHighlightCardDismissed:
       return AnalyticsEvent(name: "first_highlight_card_dismiss")
+
+    case .extensionSettingReturned(let isEnabled):
+      return AnalyticsEvent(
+        name: "extension_setting_return",
+        parameters: ["is_enabled": .bool(isEnabled)]
+      )
     }
   }
 }

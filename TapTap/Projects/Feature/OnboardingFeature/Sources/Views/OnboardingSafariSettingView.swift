@@ -28,21 +28,33 @@ public struct OnboardingSafariSettingView {
 extension OnboardingSafariSettingView: View {
   public var body: some View {
     VStack(spacing: 0) {
-      OnboardingSafariSetting(currentPage: $currentPage)
+      OnboardingSafariSetting(currentPage: $currentPage, showsFullPath: store.showsFullPath)
       .padding(.top, 60)
       Spacer()
       HStack(spacing: 8) {
         MainButton2(
           "설정하기",
-          style: .soft,
+          style: store.opensSettingsDirectly ? .deep : .soft,
           hasGradient: false
         ) {
-          startPipThenOpenSetting()
+          if store.opensSettingsDirectly {
+            store.send(.settingButtonTapped)
+          } else {
+            startPipThenOpenSetting()
+          }
         }
         .buttonStyle(.plain)
 
-        MainButton2("다음", isDisabled: currentPage != 3) {
-          store.send(.nextButtonTapped)
+        MainButton2(
+          "다음",
+          style: store.opensSettingsDirectly ? .soft : .deep,
+          isDisabled: false
+        ) {
+          if currentPage < SafariSettingGuide(showsFullPath: store.showsFullPath).steps.count - 1 {
+            withAnimation { currentPage += 1 }
+          } else {
+            store.send(.nextButtonTapped)
+          }
         }
         .buttonStyle(.plain)
       }
@@ -69,8 +81,12 @@ extension OnboardingSafariSettingView: View {
     }
     .onChange(of: scenePhase) { _, newValue in
       if newValue == .active && store.hasOpenedSettings {
-        store.send(.openOnboardingHighlightMemo)
+        pip?.stopPiP()
+        store.send(.returnedFromSettings)
       }
+    }
+    .onChange(of: store.showsFullPath) { _, _ in
+      currentPage = 0
     }
     .onAppear {
       store.send(.onAppear)
