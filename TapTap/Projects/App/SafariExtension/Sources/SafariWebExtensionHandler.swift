@@ -71,7 +71,12 @@ final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
       let title = message["title"] as? String ?? url
       let imageURL = message["imageURL"] as? String
       let drafts = message["highlights"] as? [[String: Any]] ?? []
-      let synced = self.syncHighlights(url: url, title: title, imageURL: imageURL, drafts: drafts)
+      let onlyIfMissing = message["onlyIfMissing"] as? Bool ?? false
+      if onlyIfMissing, ExtensionAnalyticsQueue.hasDeliveredOncePerInstall(name: "extension_activated") {
+        self.sendResponse(to: context, with: ["success": true])
+        return
+      }
+      let synced = self.syncHighlights(url: url, title: title, imageURL: imageURL, drafts: drafts, onlyIfMissing: onlyIfMissing)
       self.sendResponse(to: context, with: ["success": synced])
       
     case "trackAnalytics":
@@ -100,7 +105,7 @@ final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
 
 // MARK: - Communication Method
 private extension SafariWebExtensionHandler {
-  func syncHighlights(url urlString: String, title: String, imageURL: String?, drafts: [[String: Any]]) -> Bool {
+  func syncHighlights(url urlString: String, title: String, imageURL: String?, drafts: [[String: Any]], onlyIfMissing: Bool) -> Bool {
     let container = AppGroupContainer.shared
     let context = ModelContext(container)
 
@@ -108,6 +113,7 @@ private extension SafariWebExtensionHandler {
     let fetchDescriptor = FetchDescriptor<ArticleItem>(predicate: #Predicate { $0.urlString == urlString })
     let article: ArticleItem
     if let existing = try? context.fetch(fetchDescriptor).first {
+      guard !onlyIfMissing else { return true }
       article = existing
       if article.imageURL?.isEmpty != false, let thumbnailURL {
         article.imageURL = thumbnailURL

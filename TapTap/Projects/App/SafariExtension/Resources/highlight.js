@@ -285,11 +285,10 @@ TapTap.highlight = {
     try {
       const pageKey = this._getPageKey();
       const highlights = JSON.parse(localStorage.getItem(pageKey) || '[]');
-      if (highlights.length > 0 && !this._hasSyncedPracticeHighlights && TapTap.practicePage?.matches()) {
-        this._hasSyncedPracticeHighlights = true;
-        this._updateSharedDom(highlights);
-      } else {
-        this._writeSharedDom(highlights);
+      this._writeSharedDom(highlights);
+      if (!this._hasRestoredOnce) {
+        this._hasRestoredOnce = true;
+        if (highlights.length > 0 && TapTap.practicePage?.matches()) this._saveMissingHighlights(highlights);
       }
       if (highlights.length === 0) return;
       
@@ -392,15 +391,29 @@ TapTap.highlight = {
 
     clearTimeout(this._syncTimer);
     this._syncTimer = setTimeout(() => {
-      browser.runtime.sendMessage({
-        action: 'syncHighlights',
-        url: window.location.href,
-        title: document.title,
-        imageURL: this._extractThumbnailImage(),
-        highlights: highlights
-      }).catch(() => {});
+      this._sendHighlights(highlights, false);
       if (TapTap.analytics) TapTap.analytics.trackHighlightSynced(highlights.length);
     }, 300);
+  },
+
+  _saveMissingHighlights: function(highlights, attempt = 0) {
+    this._sendHighlights(highlights, true).then((saved) => {
+      if (saved || attempt >= 3) return;
+      setTimeout(() => this._saveMissingHighlights(highlights, attempt + 1), 500 * (attempt + 1));
+    });
+  },
+
+  _sendHighlights: function(highlights, onlyIfMissing) {
+    return browser.runtime.sendMessage({
+      action: 'syncHighlights',
+      url: window.location.href,
+      title: document.title,
+      imageURL: this._extractThumbnailImage(),
+      highlights: highlights,
+      onlyIfMissing: onlyIfMissing
+    })
+      .then((response) => Boolean(response && response.success))
+      .catch(() => false);
   },
 
   _writeSharedDom: function(highlights) {

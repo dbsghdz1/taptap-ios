@@ -26,7 +26,7 @@ TapTap.practicePage = {
 
 TapTap.activation = {
   storageKey: 'extensionActivatedSentAt',
-  resendInterval: 24 * 60 * 60 * 1000,
+  resendInterval: 60 * 60 * 1000,
   retryDelays: [500, 1500, 4000],
 
   report: function(attempt = 0) {
