@@ -206,15 +206,17 @@ private extension LinkListContainerView {
 
   func syncDetailViewModel() {
     guard let selectedArticle = viewModel.selectedArticle else {
+      detailViewModel?.commitPendingEdits()
       detailViewModel = nil
       return
     }
 
     let persistence = SwiftDataLinkDetailPersistence(modelContext: modelContext)
-    if let detailViewModel, detailViewModel.article.id == selectedArticle.id {
+    if let detailViewModel, detailViewModel.articleID == selectedArticle.id {
       detailViewModel.updateArticle(selectedArticle)
       detailViewModel.updatePersistence(persistence)
     } else {
+      detailViewModel?.commitPendingEdits()
       detailViewModel = LinkDetailViewModel(
         article: selectedArticle,
         persistence: persistence

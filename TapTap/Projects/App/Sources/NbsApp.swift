@@ -15,6 +15,10 @@ struct NbsApp: App {
 
   let store = Store(initialState: AppFeature.State()) {
     AppFeature()
+  } withDependencies: {
+    if UIDevice.current.userInterfaceIdiom == .pad {
+      $0.swiftDataClient = SwiftDataClient(context: AppGroupContainer.shared.mainContext)
+    }
   }
 
   @Environment(\.scenePhase) private var scenePhase

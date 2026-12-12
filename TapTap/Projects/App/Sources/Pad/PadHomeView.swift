@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 import ComposableArchitecture
@@ -21,6 +22,13 @@ struct PadHomeView: View {
   )
   @State private var addLinkRequest: String?
   @State private var presentedGuide: ShellGuide?
+  @State private var presentedLayout: Layout?
+  @State private var hasPresentedLayout = false
+
+  private enum Layout {
+    case shell
+    case compact
+  }
 
   private let minimumShellWidth: CGFloat = 640
   private let windowControlsHeight: CGFloat = 28
@@ -31,19 +39,36 @@ struct PadHomeView: View {
 
   var body: some View {
     GeometryReader { geometry in
+      let layout: Layout = geometry.size.width >= minimumShellWidth ? .shell : .compact
+
       Group {
-        if geometry.size.width >= minimumShellWidth {
+        switch presentedLayout {
+        case .shell:
           shell
-        } else {
+        case .compact:
           AppCoordinatorView(store: store)
+        case nil:
+          Color.background
+            .task(id: layout) { present(layout) }
         }
       }
+      .onChange(of: layout) { _, _ in presentedLayout = nil }
       .padding(.top, isWindowed(geometry) ? windowControlsHeight : 0)
     }
     .background(Color.background.ignoresSafeArea())
   }
 
+  private func present(_ layout: Layout) {
+    if hasPresentedLayout {
+      store.send(.layoutChanged)
+      searchViewModel.clearSearch()
+    }
+    hasPresentedLayout = true
+    presentedLayout = layout
+  }
+
   private func isWindowed(_ geometry: GeometryProxy) -> Bool {
+    guard #available(iOS 26.0, *) else { return false }
     let insets = geometry.safeAreaInsets
     let windowWidth = geometry.size.width + insets.leading + insets.trailing
     return windowWidth < UIScreen.main.bounds.width - 1
@@ -70,9 +95,24 @@ struct PadHomeView: View {
     .onAppear {
       ShellEvents.handler = { event in
         event.tracked.forEach { analytics.track($0) }
-        if case .linkSaved = event { homeStore.send(.refresh) }
-        if case .linksDeleted = event { homeStore.send(.refresh) }
+
+        switch event {
+        case .linkSaved:
+          let links = FetchDescriptor<ArticleItem>()
+          let count = (try? AppGroupContainer.shared.mainContext.fetchCount(links)) ?? -1
+          analytics.setUserProperty(.savedLinkCount(count))
+          homeStore.send(.refresh)
+        case .categoryCreated(let totalCount):
+          analytics.setUserProperty(.categoryCount(totalCount))
+        case .linksDeleted:
+          homeStore.send(.refresh)
+        default:
+          break
+        }
       }
+    }
+    .onChange(of: StoreChanges.shared.revision) { _, _ in
+      homeStore.send(.refresh)
     }
     .sheet(item: $presentedGuide) { guide in
       PadGuideView(guide: guide) { presentedGuide = nil }

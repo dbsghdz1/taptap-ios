@@ -21,6 +21,7 @@ public struct LinkDetailView: View {
   @Bindable private var viewModel: LinkDetailViewModel
   @State private var isMemoPanelPresented: Bool = false
   @State private var deleteTarget: LinkDetailDeleteTarget?
+  @Environment(\.scenePhase) private var scenePhase
 
   public init(viewModel: LinkDetailViewModel) {
     self.viewModel = viewModel
@@ -98,7 +99,24 @@ public struct LinkDetailView: View {
       }
     }
     .background(Color.background)
-    .onAppear { ShellEvents.send(.screenViewed(.linkDetail)) }
+    .onAppear {
+      ShellEvents.send(.screenViewed(.linkDetail))
+      viewModel.refresh()
+    }
+    .onChange(of: viewModel.articleID) { _, _ in
+      ShellEvents.send(.screenViewed(.linkDetail))
+      viewModel.refresh()
+    }
+    .onChange(of: StoreChanges.shared.revision) { _, _ in
+      viewModel.refresh()
+    }
+    .onChange(of: scenePhase) { _, phase in
+      switch phase {
+      case .active: viewModel.refresh()
+      case .background: viewModel.saveMemoIfNeeded()
+      default: break
+      }
+    }
     #if os(iOS)
     .onChange(of: deleteTarget != nil) { _, isPresented in
       guard isPresented else { return }
@@ -106,9 +124,7 @@ public struct LinkDetailView: View {
     }
     #endif
     .onDisappear {
-      if !viewModel.isDeleted {
-        viewModel.saveMemoIfNeeded()
-      }
+      viewModel.commitPendingEdits()
     }
     .animation(.easeInOut(duration: 0.2), value: viewModel.toastMessage)
     .animation(.easeInOut(duration: 0.2), value: viewModel.deleteToastMessage)

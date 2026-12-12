@@ -27,6 +27,7 @@ public struct LinkDetailFeature {
     var isEditingTitle = false
     var editedTitle = ""
     var editedMemo = ""
+    var hasEditedMemo = false
     var isDeleted = false
     var showToast: Bool = false
     
@@ -35,8 +36,8 @@ public struct LinkDetailFeature {
     public init(article: ArticleItem) {
       self.link = article
       self.isEditingTitle = false
-      self.editedTitle = ""
-      self.editedMemo = ""
+      self.editedTitle = article.title
+      self.editedMemo = article.userMemo
       self.isDeleted = false
       self.showToast = false
       self.summary = SummaryFeature.State(article: article)
@@ -89,6 +90,7 @@ public struct LinkDetailFeature {
         analytics.track(UsageEvent.screenViewed(.linkDetail))
         state.editedTitle = state.link.title
         state.editedMemo  = state.link.userMemo
+        state.hasEditedMemo = false
         return .merge(
           .run { @MainActor [linkID = state.link.id] send in
             do {
@@ -151,6 +153,7 @@ public struct LinkDetailFeature {
         
       case let .memoChanged(text):
         state.editedMemo = text
+        state.hasEditedMemo = true
         return .none
         
       case let .memoFocusChanged(hasFocus):
@@ -176,6 +179,7 @@ public struct LinkDetailFeature {
       case .saveMemoSucceeded:
         let hadMemo = (state.link.userMemo ?? "").isEmpty == false
         state.link.userMemo = state.editedMemo.trimmingCharacters(in: .whitespacesAndNewlines)
+        state.hasEditedMemo = false
         analytics.track(ConversionEvent.memoSaved(isEdit: hadMemo))
         return .none
         

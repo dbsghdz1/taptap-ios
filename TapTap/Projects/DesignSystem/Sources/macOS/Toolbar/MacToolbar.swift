@@ -73,6 +73,7 @@ public extension MacToolbar {
       .padding(.leading, searchBarLeadingPadding)
     }
     .padding(.vertical, 20)
+    .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
     .background(
       GeometryReader { geo in
         Color.clear

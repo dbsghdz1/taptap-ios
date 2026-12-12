@@ -11,6 +11,7 @@ import Core
 @MainActor
 public protocol LinkDetailPersistence {
   func save() throws
+  func refresh(articleID: String) -> Bool
   func delete(_ article: ArticleItem)
   func delete(_ highlight: HighlightItem)
 }

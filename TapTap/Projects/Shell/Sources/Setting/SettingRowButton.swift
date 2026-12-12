@@ -33,12 +33,20 @@ struct SettingRowButton: View {
 }
 
 extension SettingRowButton {
+  private var iconRenderingMode: Image.TemplateRenderingMode {
+    #if os(macOS)
+    return .original
+    #else
+    return .template
+    #endif
+  }
+
   var body: some View {
     Button(action: action) {
       HStack {
         Image(icon: icon)
           .resizable()
-          .renderingMode(.template)
+          .renderingMode(iconRenderingMode)
           .scaledToFit()
           .frame(width: 24, height: 24)
           .foregroundStyle(.icon)

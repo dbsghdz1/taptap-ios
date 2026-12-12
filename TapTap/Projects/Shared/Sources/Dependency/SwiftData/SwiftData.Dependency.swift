@@ -18,16 +18,15 @@ public struct SwiftDataClient {
 }
 
 extension SwiftDataClient: DependencyKey {
-  public static let liveValue: Self = {
-    let conainer = AppGroupContainer.shared
-    let context = ModelContext(conainer)
-    
-    return Self(
+  public static let liveValue = Self(context: ModelContext(AppGroupContainer.shared))
+
+  public init(context: ModelContext) {
+    self.init(
       link: LinkRepository(context: context),
       category: CategoryRepository(context: context),
       highlight: HighlightRepository(context: context)
     )
-  }()
+  }
 }
 
 extension DependencyValues {

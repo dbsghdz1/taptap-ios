@@ -1,6 +1,11 @@
+import SwiftData
 import XCTest
 
 import ComposableArchitecture
+
+import AnalyticsKit
+import Core
+import Shared
 
 @testable import HomeFeature
 
@@ -39,6 +44,38 @@ final class HomeFeatureTests: XCTestCase {
     await store.send(.extensionActivated) {
       $0.articleList.isWaitingForExtension = false
     }
+  }
+
+  func test_화면_폭이_바뀌면_들고_있던_글을_비우고_화면_진입을_한_번만_센다() async throws {
+    let schema = Schema(versionedSchema: TapTapSchemaV2.self)
+    let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+    let context = ModelContext(try ModelContainer(for: schema, configurations: [configuration]))
+    let events = LockIsolated<[String]>([])
+    var state = HomeFeature.State()
+    state.articleList.articles = [ArticleItem(urlString: "https://example.com", title: "글")]
+    state.articleList.hasLoadedArticles = true
+    state.prepareForLayoutChange()
+
+    XCTAssertTrue(state.articleList.articles.isEmpty)
+    XCTAssertFalse(state.articleList.hasLoadedArticles)
+
+    let store = TestStore(initialState: state) {
+      HomeFeature()
+    } withDependencies: {
+      $0.swiftDataClient = SwiftDataClient(context: context)
+      $0.userDefaultsClient.loadFirstHighlightCardDismissed = { false }
+      $0.userDefaultsClient.loadNeedsExtensionGuide = { false }
+      $0.analytics.trackEvent = { event in events.withValue { $0.append(event.name) } }
+    }
+    store.exhaustivity = .off
+
+    await store.send(.onAppear) { $0.isReturningFromLayoutChange = false }
+    await store.receive(.articlesResponse([]))
+    XCTAssertEqual(events.value, [])
+
+    await store.send(.onAppear)
+    await store.receive(.articlesResponse([]))
+    XCTAssertEqual(events.value, ["screen_view"])
   }
 
   private func store(needsGuide: Bool, isActivated: Bool) -> TestStoreOf<HomeFeature> {
