@@ -23,7 +23,6 @@ public struct HomeFeature {
   
   @ObservableState
   public struct State: Equatable {
-    var isCheckingClipboard = false
     var articleList = ArticleListFeature.State()
     var categoryList = CategoryListFeature.State()
     var alertBanner: AlertBannerState?
@@ -88,16 +87,14 @@ public struct HomeFeature {
         }
         
       case .scenePhaseChangedToActive:
-        state.isCheckingClipboard = true
         return .merge(
           .send(.fetchArticles),
-          .run { send in
-            await send(.clipboardResponded(clipboard.getString()))
+          .run { [clipboard] send in
+            await send(.clipboardResponded(clipboard.newLink()))
           }
         )
         
       case let .clipboardResponded(copiedText):
-        state.isCheckingClipboard = false
         guard let copiedText,
               let url = URL(string: copiedText),
               let _ = url.host else {
