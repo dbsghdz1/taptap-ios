@@ -4,6 +4,7 @@ import ComposableArchitecture
 
 import AnalyticsKit
 import Core
+import DesignSystem
 import HomeFeature
 import MacSearchFeature
 import Shared
@@ -22,6 +23,7 @@ struct PadHomeView: View {
   @State private var presentedGuide: ShellGuide?
 
   private let minimumShellWidth: CGFloat = 640
+  private let windowControlsHeight: CGFloat = 28
 
   private var homeStore: StoreOf<HomeFeature> {
     store.scope(state: \.home, action: \.home)
@@ -29,13 +31,22 @@ struct PadHomeView: View {
 
   var body: some View {
     GeometryReader { geometry in
-      if geometry.size.width >= minimumShellWidth {
-        shell
-      } else {
-        AppCoordinatorView(store: store)
-          .ignoresSafeArea()
+      Group {
+        if geometry.size.width >= minimumShellWidth {
+          shell
+        } else {
+          AppCoordinatorView(store: store)
+        }
       }
+      .padding(.top, isWindowed(geometry) ? windowControlsHeight : 0)
     }
+    .background(Color.background.ignoresSafeArea())
+  }
+
+  private func isWindowed(_ geometry: GeometryProxy) -> Bool {
+    let insets = geometry.safeAreaInsets
+    let windowWidth = geometry.size.width + insets.leading + insets.trailing
+    return windowWidth < UIScreen.main.bounds.width - 1
   }
 
   private var shell: some View {
