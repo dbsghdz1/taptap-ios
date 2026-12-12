@@ -37,6 +37,7 @@ extension RecentLinkListView {
                 title: item.title,
                 categoryName: item.category?.categoryName ?? "전체",
                 imageURL: item.imageURL ?? "notImage",
+                linkURL: item.urlString,
                 dateString: item.createAt.formattedKoreanDate()
               )
             }

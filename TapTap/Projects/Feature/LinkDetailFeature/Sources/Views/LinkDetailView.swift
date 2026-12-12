@@ -222,13 +222,7 @@ extension LinkDetailView: View {
           .clipped()
           .clipShape(RoundedRectangle(cornerRadius: 6))
       case .failure:
-        DesignSystemAsset.notImage.swiftUIImage
-          .resizable()
-          .aspectRatio(contentMode: .fill)
-          .frame(width: 48, height: 48)
-          .foregroundColor(.gray)
-          .clipped()
-          .clipShape(RoundedRectangle(cornerRadius: 6))
+        LinkImagePlaceholder(linkURL: store.link.urlString, width: 48, height: 48)
       @unknown default:
         EmptyView()
       }

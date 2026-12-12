@@ -55,6 +55,7 @@ extension ArticleListView: View {
                 title: article.title,
                 categoryName: article.category?.categoryName ?? "전체",
                 imageURL: article.imageURL ?? "notImage",
+                linkURL: article.urlString,
                 dateString: article.createAt.formattedKoreanDate()
               )
               .shadow(color: .bgShadow1, radius: 3, x: 0, y: 2)

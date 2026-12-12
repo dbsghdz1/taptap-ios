@@ -28,6 +28,14 @@ let project = Project.project(
       dependencies: [
         .Lottie()
       ]
+    ),
+    Target.target(
+      name: "\(Module.DesignSystem.rawValue)Tests",
+      product: .unitTests,
+      sources: ["Tests/**"],
+      dependencies: [
+        .target(name: Module.DesignSystem.rawValue)
+      ]
     )
   ]
 )
