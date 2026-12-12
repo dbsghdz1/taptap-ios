@@ -59,7 +59,7 @@ TapTap.tooltip = {
     event.preventDefault();
     event.stopPropagation();
 
-    if (!('ontouchend' in window)) {
+    if (TapTap.gesture.usesMouse()) {
       this._suppressClickUntil = Date.now() + 400;
     }
 

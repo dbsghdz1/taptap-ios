@@ -1,15 +1,40 @@
 :root {
     color-scheme: light dark;
+    --text: #2c2c39;
+    --sub: #63636c;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text: #ececed;
+        --sub: #aaaaaf;
+    }
 }
 
 body {
-    width: 100px;
-    padding: 10px;
-
+    min-width: 240px;
+    margin: 0;
+    padding: 24px 20px;
+    color: var(--text);
     font-family: system-ui;
     text-align: center;
 }
 
-@media (prefers-color-scheme: dark) {
-    /* Dark Mode styles go here. */
+img {
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+}
+
+strong {
+    display: block;
+    margin-top: 12px;
+    font-size: 17px;
+}
+
+p {
+    margin: 6px 0 0;
+    color: var(--sub);
+    font-size: 15px;
+    line-height: 1.5;
 }
