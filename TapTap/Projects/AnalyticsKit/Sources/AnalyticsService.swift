@@ -22,27 +22,33 @@ public final class AnalyticsService: Sendable {
     if configuration.isDebugLoggingEnabled {
       providers.append(ConsoleAnalyticsProvider())
     }
-    if configuration.hasFirebaseConfigFile {
-      providers.append(FirebaseAnalyticsProvider())
-    }
-    if configuration.amplitudeAPIKey != nil {
-      providers.append(
-        AmplitudeAnalyticsProvider(
-          apiKey: configuration.amplitudeAPIKey,
-          isVerboseLoggingEnabled: configuration.isDebugLoggingEnabled
+    if configuration.isRemoteDeliveryEnabled {
+      if configuration.hasFirebaseConfigFile {
+        providers.append(FirebaseAnalyticsProvider())
+      }
+      if configuration.amplitudeAPIKey != nil {
+        providers.append(
+          AmplitudeAnalyticsProvider(
+            apiKey: configuration.amplitudeAPIKey,
+            isVerboseLoggingEnabled: configuration.isDebugLoggingEnabled
+          )
         )
-      )
-    }
-    if configuration.mixpanelToken != nil {
-      providers.append(
-        MixpanelAnalyticsProvider(
-          token: configuration.mixpanelToken,
-          isVerboseLoggingEnabled: configuration.isDebugLoggingEnabled
+      }
+      if configuration.mixpanelToken != nil {
+        providers.append(
+          MixpanelAnalyticsProvider(
+            token: configuration.mixpanelToken,
+            isVerboseLoggingEnabled: configuration.isDebugLoggingEnabled
+          )
         )
-      )
+      }
     }
 
     self.providers = providers
+  }
+
+  var providerIdentifiers: [String] {
+    providers.map(\.identifier)
   }
 
   public init(providers: [any AnalyticsProviding]) {
