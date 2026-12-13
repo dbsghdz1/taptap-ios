@@ -55,12 +55,6 @@ extension SettingView: View {
         .fill(.divider1)
         .frame(height: 1)
       
-      reminderContents
-      
-      Rectangle()
-        .fill(.divider1)
-        .frame(height: 1)
-      
       bottomContents
     }
     .padding(.horizontal, 20)
@@ -115,20 +109,6 @@ extension SettingView: View {
         store.send(.favoriteTipTapped)
       }
     }
-  }
-  
-  private var reminderContents: some View {
-    VStack(alignment: .leading, spacing: .zero) {
-      Text("알림")
-        .font(.B2_M)
-        .foregroundStyle(.caption1)
-        .frame(height: 32)
-      
-      InfoListItem(icon: Icon.history, title: "남긴 문장 알림") {
-        store.send(.reminderTapped)
-      }
-    }
-    .padding(.vertical, 12)
   }
   
   private var bottomContents: some View {

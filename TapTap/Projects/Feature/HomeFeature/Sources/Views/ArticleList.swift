@@ -29,11 +29,6 @@ extension ArticleListView: View {
           .padding(.bottom, 16)
       }
 
-      if store.state.isReminderCardVisible {
-        ReminderCard(store: store)
-          .padding(.bottom, 16)
-      }
-
       ScrollViewHeader(
         headerTitle: .recentAddLink,
         buttonTitle: .showMore,

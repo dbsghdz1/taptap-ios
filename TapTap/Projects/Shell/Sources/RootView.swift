@@ -34,7 +34,6 @@ public struct RootView: View {
   @ObservedObject var searchViewModel: SearchViewModel
   private let options: ShellOptions
   @Binding private var addLinkRequest: String?
-  @Binding private var openArticleRequest: String?
   @State private var addLinkURL: String = ""
   @State private var isSearchOverlayPresented: Bool = false
   
@@ -59,13 +58,11 @@ public struct RootView: View {
   public init(
     searchViewModel: SearchViewModel,
     options: ShellOptions = ShellOptions(),
-    addLinkRequest: Binding<String?> = .constant(nil),
-    openArticleRequest: Binding<String?> = .constant(nil)
+    addLinkRequest: Binding<String?> = .constant(nil)
   ) {
     self.searchViewModel = searchViewModel
     self.options = options
     self._addLinkRequest = addLinkRequest
-    self._openArticleRequest = openArticleRequest
   }
 
   private var isSeeAllSelected: Bool {
@@ -301,13 +298,6 @@ public struct RootView: View {
         guard let url else { return }
         addLinkRequest = nil
         showAddLink(url: url)
-      }
-      .onChange(of: openArticleRequest, initial: true) { _, articleID in
-        guard let articleID else { return }
-        openArticleRequest = nil
-        guard let article = articles.first(where: { $0.id == articleID }) else { return }
-        ShellEvents.send(.linkOpenedFromReminder)
-        showArticleDetail(article)
       }
       .onChange(of: isSearchOverlayPresented) { _, isPresented in
         if isPresented { ShellEvents.send(.screenViewed(.search)) }
@@ -614,13 +604,9 @@ public struct RootView: View {
   }
 
   private func openArticleDetail(_ article: ArticleItem) {
-    ShellEvents.send(.linkOpened(isFromSearch: true))
-    showArticleDetail(article)
-  }
-
-  private func showArticleDetail(_ article: ArticleItem) {
     article.lastViewedDate = Date()
     try? modelContext.save()
+    ShellEvents.send(.linkOpened(isFromSearch: true))
 
     selectedDetail = .linkList
     isSearchOverlayPresented = false

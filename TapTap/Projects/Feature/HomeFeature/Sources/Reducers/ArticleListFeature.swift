@@ -25,18 +25,6 @@ public struct ArticleListFeature {
     var isWaitingForExtension = false
     var hasTrackedFirstHighlightCardView = false
 
-    var reminderCard: ReminderCard?
-    var hasTrackedReminderCardView = false
-
-    public enum ReminderCard: Equatable {
-      case question(sentence: String)
-      case scheduled(dateText: String)
-    }
-
-    var isReminderCardVisible: Bool {
-      reminderCard != nil && hasLoadedArticles && !isFirstHighlightCardVisible
-    }
-
     var isFirstHighlightCardVisible: Bool {
       hasLoadedArticles && !isFirstHighlightCardDismissed && (articles.isEmpty || isWaitingForExtension)
     }
@@ -48,12 +36,6 @@ public struct ArticleListFeature {
     case firstHighlightCardAppeared
     case firstHighlightCardTapped
     case firstHighlightCardCloseTapped
-    case checkReminderCard
-    case reminderCardLoaded(String?)
-    case reminderCardAppeared
-    case reminderCardAnswered(Bool)
-    case reminderPermissionAnswered(isGranted: Bool, dateText: String?)
-    case reminderCardClosed
     
     case delegate(Delegate)
     public enum Delegate: Equatable {
@@ -64,7 +46,6 @@ public struct ArticleListFeature {
   @Dependency(\.analytics) var analytics
   @Dependency(\.openURL) var openURL
   @Dependency(\.userDefaultsClient) var userDefaultsClient
-  @Dependency(\.reminderClient) var reminderClient
 
   public var body: some ReducerOf<Self> {
     Reduce { state, action in
@@ -100,47 +81,6 @@ public struct ArticleListFeature {
         userDefaultsClient.saveFirstHighlightCardDismissed()
         return .none
         
-      case .checkReminderCard:
-        if case .scheduled = state.reminderCard { return .none }
-        return .run { [reminderClient] send in
-          await send(.reminderCardLoaded(reminderClient.cardSentence()))
-        }
-
-      case .reminderCardLoaded(let sentence):
-        state.reminderCard = sentence.map { .question(sentence: $0) }
-        return .none
-
-      case .reminderCardAppeared:
-        guard !state.hasTrackedReminderCardView, case .question = state.reminderCard else { return .none }
-        state.hasTrackedReminderCardView = true
-        analytics.track(UsageEvent.reminderCardViewed)
-        return .none
-
-      case .reminderCardAnswered(let isAccepted):
-        analytics.track(UsageEvent.reminderCardAnswered(isAccepted: isAccepted))
-        guard isAccepted else {
-          state.reminderCard = nil
-          return .run { [reminderClient] _ in await reminderClient.decline() }
-        }
-        return .run { [reminderClient] send in
-          let isGranted = await reminderClient.enable()
-          let date = await reminderClient.status().nextDate
-          await send(.reminderPermissionAnswered(
-            isGranted: isGranted,
-            dateText: date.map { ReminderDateText.dayAndTime($0) }
-          ))
-        }
-
-      case let .reminderPermissionAnswered(isGranted, dateText):
-        analytics.track(UsageEvent.reminderPermissionAnswered(isGranted: isGranted))
-        analytics.setUserProperty(.hasReminder(isGranted))
-        state.reminderCard = isGranted ? dateText.map { .scheduled(dateText: $0) } : nil
-        return .none
-
-      case .reminderCardClosed:
-        state.reminderCard = nil
-        return .none
-
       case .delegate:
         return .none
       }

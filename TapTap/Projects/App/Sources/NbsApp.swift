@@ -1,7 +1,6 @@
 import SwiftUI
 import SwiftData
 import UIKit
-import UserNotifications
 
 import AnalyticsKit
 import Core
@@ -34,7 +33,6 @@ struct NbsApp: App {
         .ignoresSafeArea(edges: isPad ? [] : .all)
     }
     .onChange(of: scenePhase) { _, phase in
-      if phase != .inactive { appDelegate.refreshReminders() }
       guard phase == .active else { return }
       appDelegate.deliverPendingExtensionEvents(trigger: .foreground)
       appDelegate.updateExtensionState()
@@ -46,35 +44,15 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
   @Dependency(\.analytics) private var analytics
   @Dependency(\.userDefaultsClient) private var userDefaultsClient
   @Dependency(\.safariExtensionClient) private var safariExtensionClient
-  @Dependency(\.reminderClient) private var reminderClient
 
   func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
-    UNUserNotificationCenter.current().delegate = self
     analytics.start()
     analytics.setUserProperty(.deviceShell(UIDevice.current.userInterfaceIdiom == .pad ? "pad" : "phone"))
     deliverPendingExtensionEvents(trigger: .appLaunch)
     return true
-  }
-
-  func refreshReminders() {
-    let application = UIApplication.shared
-    var backgroundTask = UIBackgroundTaskIdentifier.invalid
-    backgroundTask = application.beginBackgroundTask {
-      application.endBackgroundTask(backgroundTask)
-      backgroundTask = .invalid
-    }
-
-    Task { @MainActor [analytics, reminderClient] in
-      let sentCount = await reminderClient.refresh()
-      if sentCount > 0 {
-        analytics.track(UsageEvent.reminderSent(count: sentCount))
-      }
-      application.endBackgroundTask(backgroundTask)
-      backgroundTask = .invalid
-    }
   }
 
   func updateExtensionState() {
@@ -110,28 +88,5 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
       userDefaultsClient.saveExtensionActivated()
       NotificationCenter.default.post(name: .extensionActivated, object: nil)
     }
-  }
-}
-
-extension AppDelegate: UNUserNotificationCenterDelegate {
-  func userNotificationCenter(
-    _ center: UNUserNotificationCenter,
-    didReceive response: UNNotificationResponse,
-    withCompletionHandler completionHandler: @escaping () -> Void
-  ) {
-    if response.actionIdentifier == UNNotificationDefaultActionIdentifier,
-       let request = ReminderRequest(userInfo: response.notification.request.content.userInfo) {
-      analytics.track(UsageEvent.reminderOpened(kind: request.kind.rawValue))
-      Task { @MainActor in ReminderRouter.shared.request = request }
-    }
-    completionHandler()
-  }
-
-  func userNotificationCenter(
-    _ center: UNUserNotificationCenter,
-    willPresent notification: UNNotification,
-    withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
-  ) {
-    completionHandler([])
   }
 }
