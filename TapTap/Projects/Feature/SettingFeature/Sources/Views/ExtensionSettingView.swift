@@ -19,11 +19,11 @@ public struct ExtensionSettingView {
     self.store = store
   }
   
-  @State private var videoChecked: Bool = false
   @Environment(\.colorScheme) private var colorScheme
   @Environment(\.scenePhase) private var scenePhase
   @State private var currentPage: Int = 0
   @State private var pip: SimplePiPController?
+  @State private var isOpeningSettings = false
 
   private var guide: SafariSettingGuide {
     SafariSettingGuide(showsFullPath: store.showsFullPath)
@@ -76,10 +76,7 @@ extension ExtensionSettingView: View {
           style: .deep,
           hasGradient: false
         ) {
-          store.send(.settingButtonTapped)
-          if !store.opensSettingsDirectly {
-            startPipThenOpenSetting()
-          }
+          playGuideVideoThenOpenSettings()
         }
         .buttonStyle(.plain)
         .padding(.horizontal, 20)
@@ -93,6 +90,7 @@ extension ExtensionSettingView: View {
     .onChange(of: scenePhase) { _, newValue in
       if newValue == .active {
         pip?.stopPiP()
+        pip = nil
         store.send(.returnedFromSettings)
       }
     }
@@ -103,33 +101,33 @@ extension ExtensionSettingView: View {
 }
 
 extension ExtensionSettingView {
-  private func startPipThenOpenSetting() {
-    let videoName = (colorScheme == .dark) ? "safariSettingDark" : "safariSettingLight"
-    videoChecked = true
-    guard
-      let url = Bundle.main.url(forResource: videoName, withExtension: "MP4")
-    else {
-      print("video not found: \(videoName)")
-      return
-    }
-    
-    if pip == nil {
-      pip = SimplePiPController(url: url)
-    } else {
-      
-    }
-    
-    pip?.play()
-    
-    DispatchQueue.main.asyncAfter(deadline: .now()) {
-      self.pip?.startPiP()
-      
-      DispatchQueue.main.asyncAfter(deadline: .now()) {
-        if let url = URL(string: "App-prefs:SAFARI") {
-          UIApplication.shared.open(url)
-        }
+  @MainActor
+  private func playGuideVideoThenOpenSettings() {
+    guard !isOpeningSettings else { return }
+    isOpeningSettings = true
+
+    Task {
+      await playGuideVideo()
+      store.send(.settingButtonTapped)
+      if !store.opensSettingsDirectly {
+        openSettings()
       }
+      isOpeningSettings = false
     }
+  }
+
+  @MainActor
+  private func playGuideVideo() async {
+    guard pip == nil, let url = guide.videoURL(for: colorScheme) else { return }
+
+    let pip = SimplePiPController(url: url)
+    self.pip = pip
+    await pip.playInPiP()
+  }
+
+  private func openSettings() {
+    guard let url = URL(string: "App-prefs:SAFARI") else { return }
+    UIApplication.shared.open(url)
   }
 }
 

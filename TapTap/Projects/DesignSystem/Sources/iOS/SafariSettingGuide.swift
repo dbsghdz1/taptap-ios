@@ -9,6 +9,7 @@ public struct SafariSettingGuide {
   public let highlightedText: String
   public let followingText: String
   public let steps: [Step]
+  private let videoPrefix: String
 
   public init(showsFullPath: Bool) {
     let path = [
@@ -22,8 +23,13 @@ public struct SafariSettingGuide {
 
     highlightedText = showsFullPath ? "설정 > Safari" : "설정하기"
     followingText = showsFullPath ? "에서 권한 설정을 함께 진행할게요" : "버튼을 누르면 탭탭 설정이 바로 열려요"
+    videoPrefix = showsFullPath ? "safariSetting" : "safariPermission"
     steps = (showsFullPath ? path + permissions : permissions).enumerated().map { index, step in
       Step(text: "\(index + 1).  \(step.text)", image: step.image)
     }
+  }
+
+  public func videoURL(for colorScheme: ColorScheme) -> URL? {
+    Bundle.main.url(forResource: videoPrefix + (colorScheme == .dark ? "Dark" : "Light"), withExtension: "MP4")
   }
 }
