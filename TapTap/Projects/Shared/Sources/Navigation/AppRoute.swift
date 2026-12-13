@@ -20,7 +20,6 @@ public enum AppRoute: Equatable {
   case extensionSetting
   case shareSetting
   case favoriteSetting
-  case reminderSetting
   case policyDetail(title: String, text: String)
   case openSourceList
   

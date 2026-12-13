@@ -15,8 +15,6 @@ struct PadGuideView: View {
       PadExtensionGuideView(onClose: onClose)
     case .share:
       PadShareGuideView(onClose: onClose)
-    case .reminder:
-      PadReminderSettingView(onClose: onClose)
     case .highlight:
       EmptyView()
     }
@@ -42,28 +40,6 @@ private struct PadExtensionGuideView: View {
 
   var body: some View {
     ExtensionSettingView(store: store)
-  }
-}
-
-private struct PadReminderSettingView: View {
-  @State private var store: StoreOf<ReminderSettingFeature>
-
-  init(onClose: @escaping () -> Void) {
-    _store = State(
-      initialValue: Store(initialState: ReminderSettingFeature.State()) {
-        CombineReducers {
-          ReminderSettingFeature()
-          Reduce { _, action in
-            guard action == .delegate(.route(.back)) else { return .none }
-            return .run { @MainActor _ in onClose() }
-          }
-        }
-      }
-    )
-  }
-
-  var body: some View {
-    ReminderSettingView(store: store)
   }
 }
 

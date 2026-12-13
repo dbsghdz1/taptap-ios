@@ -13,12 +13,7 @@ public struct HomeGuideCard: View {
   }
 
   public var body: some View {
-    let listStore = store.scope(state: \.articleList, action: \.articleList)
-    if listStore.isFirstHighlightCardVisible {
-      FirstHighlightCard(store: listStore)
-    } else {
-      ReminderCard(store: listStore)
-    }
+    FirstHighlightCard(store: store.scope(state: \.articleList, action: \.articleList))
   }
 }
 
@@ -51,7 +46,7 @@ public struct HomeLinkBanner: View {
 }
 
 public extension HomeFeature.State {
-  var isGuideCardVisible: Bool { articleList.isFirstHighlightCardVisible || articleList.isReminderCardVisible }
+  var isGuideCardVisible: Bool { articleList.isFirstHighlightCardVisible }
 }
 
 private struct HomeLifecycle: ViewModifier {

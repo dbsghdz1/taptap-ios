@@ -17,7 +17,6 @@ import OnboardingFeature
 import OriginalFeature
 import SearchFeature
 import SettingFeature
-import Shared
 
 public struct AppCoordinatorView: View {
   let store: StoreOf<AppCoordinator>
@@ -83,17 +82,11 @@ public struct AppCoordinatorView: View {
         ShareSettingView(store: store)
       case let .favoriteSetting(store):
         FavoriteSettingView(store: store)
-      case let .reminderSetting(store):
-        ReminderSettingView(store: store)
       case let .policyDetail(store):
         PolicyDetailView(store: store)
       case let .openSourceList(store):
         OpenSourceListView(store: store)
       }
-    }
-    .onChange(of: ReminderRouter.shared.request, initial: true) { _, request in
-      guard request != nil, let request = ReminderRouter.shared.take() else { return }
-      store.send(.openReminder(articleID: request.articleID))
     }
   }
 }

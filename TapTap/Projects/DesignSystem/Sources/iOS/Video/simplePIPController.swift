@@ -10,6 +10,7 @@ import AVFoundation
 import AVKit
 import Combine
 
+@MainActor
 public final class SimplePiPController: NSObject, ObservableObject {
   public let url: URL
   
@@ -20,6 +21,8 @@ public final class SimplePiPController: NSObject, ObservableObject {
   
   @Published public var pipSupported = false
   @Published public var pipActive = false
+  private var pipStarted = false
+  private var pipFailed = false
   
   public init(url: URL) {
     self.url = url
@@ -90,6 +93,22 @@ extension SimplePiPController {
     }
   }
   
+  public func playInPiP() async {
+    guard pipSupported, let pip = pipController else { return }
+    player.play()
+
+    await wait { pip.isPictureInPicturePossible }
+    guard pip.isPictureInPicturePossible else { return }
+    pip.startPictureInPicture()
+    await wait { self.pipStarted || self.pipFailed }
+  }
+
+  private func wait(until condition: () -> Bool) async {
+    for _ in 0..<30 where !condition() {
+      try? await Task.sleep(for: .milliseconds(50))
+    }
+  }
+
   public func stopPiP() {
     pipController?.stopPictureInPicture()
     pipWindow = nil // 윈도우 정리
@@ -97,13 +116,26 @@ extension SimplePiPController {
 }
 
 // MARK: - Delegate
-extension SimplePiPController: AVPictureInPictureControllerDelegate {
+extension SimplePiPController: @preconcurrency AVPictureInPictureControllerDelegate {
   public func pictureInPictureControllerWillStartPictureInPicture(_ controller: AVPictureInPictureController) {
     pipActive = true
   }
   
+  public func pictureInPictureControllerDidStartPictureInPicture(_ controller: AVPictureInPictureController) {
+    pipStarted = true
+  }
+
+  public func pictureInPictureController(
+    _ controller: AVPictureInPictureController,
+    failedToStartPictureInPictureWithError error: Error
+  ) {
+    pipActive = false
+    pipFailed = true
+  }
+
   public func pictureInPictureControllerDidStopPictureInPicture(_ controller: AVPictureInPictureController) {
     pipActive = false
+    pipStarted = false
     player.pause()
     player.seek(to: .zero)
   }

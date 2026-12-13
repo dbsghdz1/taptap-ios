@@ -9,7 +9,6 @@ import ComposableArchitecture
 
 import AddLinkFeature
 import AnalyticsKit
-import Core
 import HomeFeature
 import LinkDetailFeature
 import SettingFeature
@@ -33,8 +32,6 @@ public struct AppCoordinator {
     case path(StackActionOf<Path>)
     case home(HomeFeature.Action)
     case layoutChanged
-    case openReminder(articleID: String)
-    case reminderArticleLoaded(ArticleItem?)
   }
   
   public var body: some ReducerOf<Self> {
@@ -58,18 +55,6 @@ public struct AppCoordinator {
             }
           }
         }
-
-      case .openReminder(let articleID):
-        return .run { @MainActor send in
-          let article = try? swiftDataClient.link.fetchLink(id: articleID)
-          send(.reminderArticleLoaded(article))
-        }
-
-      case .reminderArticleLoaded(let article):
-        guard let article else { return .none }
-        analytics.track(ConversionEvent.linkOpened(source: .reminder))
-        state.path.append(.linkDetail(.init(article: article)))
-        return .none
 
       case .home(.delegate(.route(.setting))):
         state.path.append(.setting(.init()))
