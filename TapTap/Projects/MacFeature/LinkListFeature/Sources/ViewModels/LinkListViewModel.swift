@@ -505,12 +505,13 @@ public final class LinkListViewModel {
       return
     }
 
+    let targetIDs = targetArticles.map(\.id)
     targetArticles.forEach { article in
       persistence?.delete(article)
     }
 
     saveChanges {
-      ShellEvents.send(.linksDeleted(count: targetArticles.count))
+      ShellEvents.send(.linksDeleted(ids: targetIDs))
       pendingDeletedArticles.removeAll()
       hiddenArticleIDs.removeAll()
       applyFilters()

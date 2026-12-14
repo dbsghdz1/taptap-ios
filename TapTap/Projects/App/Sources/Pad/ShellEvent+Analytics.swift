@@ -10,8 +10,8 @@ extension ShellEvent {
       return [ConversionEvent.linkOpened(source: isFromSearch ? .search : .app)]
     case .linkSaved(let hasCategory):
       return [ConversionEvent.linkSaved(source: .app, hasCategory: hasCategory)]
-    case .linksDeleted(let count):
-      return [ConversionEvent.linkDeleted(count: count)]
+    case .linksDeleted(let ids):
+      return [ConversionEvent.linkDeleted(count: ids.count)]
     case .linksMoved(let count):
       return [ConversionEvent.linkMovedToCategory(count: count)]
     case .categoryCreated(let totalCount):

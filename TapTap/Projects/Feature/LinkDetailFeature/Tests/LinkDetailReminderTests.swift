@@ -167,6 +167,27 @@ final class LinkDetailReminderTests: XCTestCase {
     XCTAssertEqual(opened.value, 1)
   }
 
+  func test_글을_지우면_그_글의_알림도_취소한다() async throws {
+    let cancelled = LockIsolated<[[String]]>([])
+    let articleID = article.id
+    let store = TestStore(initialState: LinkDetailFeature.State(article: article)) {
+      LinkDetailFeature()
+    } withDependencies: {
+      $0.swiftDataClient = SwiftDataClient(context: context)
+      $0.articleReminder.cancel = { articleIDs in
+        cancelled.withValue { $0.append(articleIDs) }
+      }
+    }
+
+    await store.send(.deleteTapped)
+    await store.receive(.deleteSucceeded) {
+      $0.isDeleted = true
+    }
+
+    XCTAssertEqual(cancelled.value, [[articleID]])
+    XCTAssertTrue(try context.fetch(FetchDescriptor<ArticleItem>()).isEmpty)
+  }
+
   private func pickerState() -> LinkDetailFeature.State {
     var state = LinkDetailFeature.State(article: article)
     state.isReminderPickerPresented = true

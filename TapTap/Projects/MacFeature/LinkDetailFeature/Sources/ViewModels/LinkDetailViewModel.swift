@@ -112,10 +112,11 @@ public final class LinkDetailViewModel {
     }
 
     do {
+      let articleID = article.id
       persistence.delete(article)
       try persistence.save()
       isDeleted = true
-      ShellEvents.send(.linksDeleted(count: 1))
+      ShellEvents.send(.linksDeleted(ids: [articleID]))
     } catch {
       showToast("삭제하지 못했어요")
       print("delete link failed: \(error)")

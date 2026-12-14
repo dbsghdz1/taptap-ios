@@ -117,7 +117,8 @@ struct PadHomeView: View {
           homeStore.send(.refresh)
         case .categoryCreated(let totalCount):
           analytics.setUserProperty(.categoryCount(totalCount))
-        case .linksDeleted:
+        case .linksDeleted(let ids):
+          ArticleReminder.cancel(articleIDs: ids)
           homeStore.send(.refresh)
         default:
           break

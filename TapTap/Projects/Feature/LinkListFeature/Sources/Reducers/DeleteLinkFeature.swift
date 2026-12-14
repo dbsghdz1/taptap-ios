@@ -18,6 +18,7 @@ import Shared
 public struct DeleteLinkFeature {
   @Dependency(\.swiftDataClient) var swiftDataClient
   @Dependency(\.analytics) var analytics
+  @Dependency(\.articleReminder) var articleReminder
   
   @ObservableState
   public struct State: Equatable {
@@ -119,6 +120,7 @@ public struct DeleteLinkFeature {
           do {
             for id in selectedIDs {
               try swiftDataClient.link.deleteLinkById(id)
+              await articleReminder.cancel([id])
             }
             
             NotificationCenter.default.post(

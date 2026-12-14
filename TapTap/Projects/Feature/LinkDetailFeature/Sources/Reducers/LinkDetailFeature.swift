@@ -209,6 +209,7 @@ public struct LinkDetailFeature {
         return .run { @MainActor send in
           do {
             try swiftDataClient.link.deleteLinkById(id)
+            await articleReminder.cancel([id])
             await send(.deleteSucceeded)
           } catch {
             await send(.deleteFailed(error.localizedDescription))
