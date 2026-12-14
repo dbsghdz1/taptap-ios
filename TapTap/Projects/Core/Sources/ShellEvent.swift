@@ -10,6 +10,7 @@ public enum ShellEvent: Equatable {
 
   case screenViewed(Screen)
   case linkOpened(isFromSearch: Bool)
+  case linkOpenedFromReminder
   case linkSaved(hasCategory: Bool)
   case linksDeleted(ids: [String])
   case linksMoved(count: Int)

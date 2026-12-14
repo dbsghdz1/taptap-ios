@@ -94,4 +94,63 @@ final class AnalyticsEventTests: XCTestCase {
     XCTAssertEqual(event.parameters["occurred_at"], .string("1970-01-01T00:00:00Z"))
     XCTAssertEqual(event.parameters["delivered_by"], .string("foreground"))
   }
+
+  func test_글_알림_이벤트_이름이_고정되어_있다() {
+    XCTAssertEqual(
+      ArticleReminderEvent.pickerViewed(surface: .linkDetail).event.name,
+      "article_reminder_picker_view"
+    )
+    XCTAssertEqual(
+      ArticleReminderEvent.permissionAnswered(surface: .linkDetail, isGranted: true).event.name,
+      "article_reminder_permission"
+    )
+    XCTAssertEqual(
+      ArticleReminderEvent.set(surface: .linkDetail, option: .custom, leadHours: 1, isChange: false).event.name,
+      "article_reminder_set"
+    )
+    XCTAssertEqual(ArticleReminderEvent.cancelled(surface: .linkDetail).event.name, "article_reminder_cancel")
+    XCTAssertEqual(ArticleReminderEvent.opened.event.name, "article_reminder_open")
+  }
+
+  func test_글_알림_이벤트는_표에_있는_속성만_싣는다() {
+    XCTAssertEqual(
+      ArticleReminderEvent.pickerViewed(surface: .shareExtension).event.parameters,
+      ["surface": .string("share_extension")]
+    )
+    XCTAssertEqual(
+      ArticleReminderEvent.permissionAnswered(surface: .linkDetail, isGranted: false).event.parameters,
+      ["surface": .string("link_detail"), "is_granted": .bool(false)]
+    )
+    XCTAssertEqual(
+      ArticleReminderEvent.set(
+        surface: .linkDetail,
+        option: .tomorrowEvening,
+        leadHours: 27,
+        isChange: true
+      ).event.parameters,
+      [
+        "surface": .string("link_detail"),
+        "option": .string("tomorrow_evening"),
+        "lead_hours": .int(27),
+        "is_change": .bool(true)
+      ]
+    )
+    XCTAssertEqual(
+      ArticleReminderEvent.set(surface: .linkDetail, option: .custom, leadHours: 1, isChange: false)
+        .event.parameters["option"],
+      .string("custom")
+    )
+    XCTAssertEqual(
+      ArticleReminderEvent.cancelled(surface: .linkDetail).event.parameters,
+      ["surface": .string("link_detail")]
+    )
+    XCTAssertEqual(ArticleReminderEvent.opened.event.parameters, [:])
+  }
+
+  func test_알림으로_연_글은_link_source가_reminder다() {
+    XCTAssertEqual(
+      ConversionEvent.linkOpened(source: .reminder).event.parameters,
+      ["link_source": .string("reminder")]
+    )
+  }
 }

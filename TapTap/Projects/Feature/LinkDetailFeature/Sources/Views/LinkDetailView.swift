@@ -236,7 +236,7 @@ extension LinkDetailView: View {
         isDenied: store.isReminderDenied,
         showsSettingsButton: true,
         isPickingDate: $isPickingReminderDate,
-        onPick: { date, _ in store.send(.reminderPicked(date)) },
+        onPick: { date, option in store.send(.reminderPicked(date: date, option: option)) },
         onClear: { store.send(.reminderClearTapped) },
         onOpenSettings: { store.send(.reminderSettingsTapped) }
       )

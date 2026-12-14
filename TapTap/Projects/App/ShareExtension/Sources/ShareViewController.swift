@@ -377,7 +377,13 @@ private extension ShareViewController {
     let title = linkItem.title
 
     Task {
-      _ = await ArticleReminder.schedule(articleID: articleID, title: title, date: reminder.date)
+      let isChange = await ArticleReminder.scheduledDate(articleID: articleID) != nil
+      guard await ArticleReminder.schedule(articleID: articleID, title: title, date: reminder.date) else { return }
+      ShareReminderEvent.set(
+        option: reminder.option,
+        leadHours: ArticleReminderTime.leadHours(from: Date(), to: reminder.date),
+        isChange: isChange
+      )
     }
   }
 
@@ -403,6 +409,34 @@ private extension ShareViewController {
     } catch {
       self.closeExtension(clearDrafts: false)
     }
+  }
+}
+
+enum ShareReminderEvent {
+  static func pickerViewed() {
+    send(name: "article_reminder_picker_view")
+  }
+
+  static func permissionAnswered(isGranted: Bool) {
+    send(name: "article_reminder_permission", properties: ["is_granted": isGranted ? "true" : "false"])
+  }
+
+  static func set(option: ArticleReminderOption, leadHours: Int, isChange: Bool) {
+    send(
+      name: "article_reminder_set",
+      properties: [
+        "option": option.rawValue,
+        "lead_hours": String(leadHours),
+        "is_change": isChange ? "true" : "false"
+      ]
+    )
+  }
+
+  private static func send(name: String, properties: [String: String] = [:]) {
+    var properties = properties
+    properties["surface"] = "share_extension"
+    ExtensionAnalyticsQueue.append(name: name, properties: properties)
+    ExtensionEventUploader.shared.flush()
   }
 }
 

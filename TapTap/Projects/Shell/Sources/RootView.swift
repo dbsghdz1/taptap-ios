@@ -306,6 +306,7 @@ public struct RootView: View {
         guard let articleID else { return }
         openArticleRequest = nil
         guard let article = articles.first(where: { $0.id == articleID }) else { return }
+        ShellEvents.send(.linkOpenedFromReminder)
         showArticleDetail(article)
       }
       .onChange(of: isSearchOverlayPresented) { _, isPresented in

@@ -35,6 +35,9 @@ struct ShareReminderPickerView: View {
     .padding(.top, 8)
     .navigationBarBackButtonHidden()
     .clipShape(RoundedRectangle(cornerRadius: 16))
+    .onAppear {
+      ShareReminderEvent.pickerViewed()
+    }
     .task {
       isDenied = await ArticleReminder.isDenied()
     }
@@ -66,6 +69,9 @@ struct ShareReminderPickerView: View {
   private func pick(_ date: Date, _ option: ArticleReminderOption) {
     Task {
       let authorization = await ArticleReminder.authorize()
+      if authorization.didPrompt {
+        ShareReminderEvent.permissionAnswered(isGranted: authorization.isGranted)
+      }
 
       guard authorization.isGranted else {
         isDenied = true

@@ -37,6 +37,7 @@ public enum ConversionEvent: AnalyticsEventConvertible, Equatable, Sendable {
     case safariExtension = "safari_extension"
     case search
     case widget
+    case reminder
     case unknown
   }
 

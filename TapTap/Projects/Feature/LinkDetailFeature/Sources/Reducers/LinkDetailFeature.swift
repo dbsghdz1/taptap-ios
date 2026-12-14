@@ -19,6 +19,7 @@ public struct LinkDetailFeature {
   @Dependency(\.swiftDataClient) var swiftDataClient
   @Dependency(\.analytics) var analytics
   @Dependency(\.articleReminder) var articleReminder
+  @Dependency(\.date.now) var now
 
   private enum CancelID { case editNotification }
   
@@ -81,10 +82,12 @@ public struct LinkDetailFeature {
     case reminderStatusLoaded(date: Date?, isDenied: Bool)
     case reminderRowTapped
     case reminderPickerDismissed
-    case reminderPicked(Date)
+    case reminderPicked(date: Date, option: ArticleReminderOption)
+    case reminderPermissionAnswered(isGranted: Bool)
     case reminderAuthorizationDenied
-    case reminderScheduled(Date)
+    case reminderScheduled(date: Date, option: ArticleReminderOption, isChange: Bool)
     case reminderClearTapped
+    case reminderCancelled
     case reminderSettingsTapped
     
     case summary(SummaryFeature.Action)
@@ -263,37 +266,63 @@ public struct LinkDetailFeature {
         
       case .reminderRowTapped:
         state.isReminderPickerPresented = true
+        analytics.track(ArticleReminderEvent.pickerViewed(surface: .linkDetail))
         return reminderStatus(articleID: state.link.id)
         
       case .reminderPickerDismissed:
         state.isReminderPickerPresented = false
         return .none
         
-      case .reminderPicked(let date):
+      case let .reminderPicked(date, option):
         return .run { [articleID = state.link.id, title = state.link.title] send in
-          guard await articleReminder.authorize().isGranted else {
+          let authorization = await articleReminder.authorize()
+          if authorization.didPrompt {
+            await send(.reminderPermissionAnswered(isGranted: authorization.isGranted))
+          }
+          guard authorization.isGranted else {
             await send(.reminderAuthorizationDenied)
             return
           }
+          let isChange = await articleReminder.scheduledDate(articleID) != nil
           guard await articleReminder.schedule(articleID, title, date) else { return }
-          await send(.reminderScheduled(date))
+          await send(.reminderScheduled(date: date, option: option, isChange: isChange))
         }
+        
+      case .reminderPermissionAnswered(let isGranted):
+        analytics.track(ArticleReminderEvent.permissionAnswered(surface: .linkDetail, isGranted: isGranted))
+        return .none
         
       case .reminderAuthorizationDenied:
         state.isReminderDenied = true
         return .none
         
-      case .reminderScheduled(let date):
+      case let .reminderScheduled(date, option, isChange):
         state.reminderDate = date
         state.isReminderPickerPresented = false
+        analytics.track(
+          ArticleReminderEvent.set(
+            surface: .linkDetail,
+            option: option.analyticsOption,
+            leadHours: ArticleReminderTime.leadHours(from: now, to: date),
+            isChange: isChange
+          )
+        )
         return .none
         
       case .reminderClearTapped:
         state.reminderDate = nil
         state.isReminderPickerPresented = false
-        return .run { [articleID = state.link.id] _ in
+        return .run { [articleID = state.link.id] send in
+          let wasScheduled = await articleReminder.scheduledDate(articleID) != nil
           await articleReminder.cancel([articleID])
+          if wasScheduled {
+            await send(.reminderCancelled)
+          }
         }
+        
+      case .reminderCancelled:
+        analytics.track(ArticleReminderEvent.cancelled(surface: .linkDetail))
+        return .none
         
       case .reminderSettingsTapped:
         return .run { _ in
@@ -316,6 +345,15 @@ public struct LinkDetailFeature {
       async let date = articleReminder.scheduledDate(articleID)
       async let isDenied = articleReminder.isDenied()
       await send(.reminderStatusLoaded(date: await date, isDenied: await isDenied))
+    }
+  }
+}
+
+private extension ArticleReminderOption {
+  var analyticsOption: ArticleReminderEvent.Option {
+    switch self {
+    case .tomorrowEvening: return .tomorrowEvening
+    case .custom: return .custom
     }
   }
 }
