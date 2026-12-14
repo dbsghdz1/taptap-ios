@@ -69,7 +69,9 @@ xcodebuild -workspace TapTap.xcworkspace -scheme AnalyticsKit -destination 'plat
 - 전환 이벤트(`ConversionEvent`)는 동작이 실제로 성공한 뒤에 보낸다. 탭 시점에 보내면 실패한 시도가 전환으로 세어진다.
 - 온보딩 단계 이벤트는 화면 진입(`.onAppear`) 시점에 보낸다. 단계를 더하거나 순서를 바꾸면 `step_index`와 `step_name`도 같이 고친다.
 - 이벤트 속성에는 코드에 정해진 값(화면, 단계, 종류)과 개수, 길이만 싣는다. 검색어, 페이지 주소, 본문은 싣지 않는다.
-- Safari 확장과 공유 시트의 이벤트는 `ExtensionAnalyticsQueue`(App Group, 최근 200건)에 쌓였다가, iOS 앱이 시작하거나 포그라운드로 올 때 `AppDelegate.deliverPendingExtensionEvents`가 보낸다. 맥 앱은 큐를 비우지 않는다. 확장 이벤트에 Bool이나 숫자 속성을 더하면 `ExtensionEvent.typedValue`에도 넣는다.
+- Safari 확장과 공유 시트의 이벤트는 두 길로 나간다. Amplitude에는 확장이 `ExtensionEventUploader`(App Group의 `AnalyticsOutbox/`, 최근 500건)로 바로 보낸다. GA4와 Mixpanel에는 `ExtensionAnalyticsQueue`(App Group, 최근 200건)에 쌓였다가 iOS 앱이 시작하거나 포그라운드로 올 때 `AppDelegate.deliverPendingExtensionEvents`가 보낸다. 바로 보낸 항목(`isSentDirectly`)은 앱이 Amplitude를 건너뛴다. 맥 앱은 큐를 비우지 않고 바로 보내지도 않는다.
+- 확장 이벤트에 Bool이나 숫자 속성을 더하면 `Core`의 `ExtensionEventTyping`에도 넣는다. 사용자 속성을 같이 바꿔야 하는 이벤트는 `ExtensionEventRequest.userProperties`에 넣는다.
+- Debug 빌드의 확장은 앱을 `-analyticsRemoteDelivery YES`로 실행한 뒤에만 바로 보낸다. 앱이 이 설정을 App Group에 적기 때문이고, 인자 없이 앱을 한 번 실행하면 다시 꺼진다. 확인이 끝나면 꺼 둔다.
 
 ## Safari 확장
 
