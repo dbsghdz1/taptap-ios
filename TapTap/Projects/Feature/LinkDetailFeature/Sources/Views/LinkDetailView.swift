@@ -15,6 +15,7 @@ import OriginalFeature
 
 public struct LinkDetailView {
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.scenePhase) private var scenePhase
   @Bindable var store: StoreOf<LinkDetailFeature>
   
   public init(store: StoreOf<LinkDetailFeature>) {
@@ -25,6 +26,7 @@ public struct LinkDetailView {
   @FocusState private var titleFocused: Bool
   @State private var showAlertDialog = false
   @State private var startWebViewLoading = false
+  @State private var isPickingReminderDate = false
 }
 
 extension LinkDetailView: View {
@@ -53,6 +55,26 @@ extension LinkDetailView: View {
       }
       .onChange(of: store.isDeleted) { _, deleted in
         if deleted { dismiss() }
+      }
+      .onChange(of: scenePhase) { _, phase in
+        if phase == .active { store.send(.reminderStatusRequested) }
+      }
+      .task(id: store.reminderDate) {
+        guard let date = store.reminderDate else { return }
+        do {
+          try await Task.sleep(for: .seconds(max(0, date.timeIntervalSinceNow) + 1))
+          store.send(.reminderStatusRequested)
+        } catch {}
+      }
+      .sheet(
+        isPresented: Binding(
+          get: { store.isReminderPickerPresented },
+          set: { isPresented in
+            if !isPresented { store.send(.reminderPickerDismissed) }
+          }
+        )
+      ) {
+        reminderSheet
       }
       
       if showAlertDialog {
@@ -162,8 +184,64 @@ extension LinkDetailView: View {
       VStack(alignment: .leading, spacing: 12) {
         ArticleInfoItem(icon: Icon.calendar, text: store.link.createAt.formattedKoreanDate())
         ArticleInfoItem(icon: Icon.tag, text: store.link.category?.categoryName ?? "전체")
+        reminderInfoRow
       }
     }
+  }
+  
+  private var reminderInfoRow: some View {
+    Button {
+      isPickingReminderDate = false
+      store.send(.reminderRowTapped)
+    } label: {
+      HStack(spacing: 8) {
+        Image(systemName: store.reminderDate == nil ? "bell" : "bell.fill")
+          .font(.system(size: 18, weight: .medium))
+          .frame(width: 24, height: 24)
+          .foregroundStyle(.bl4)
+        
+        Text(reminderRowText)
+          .font(.B1_M)
+          .foregroundStyle(store.reminderDate == nil ? Color.caption1 : Color.bl6)
+        
+        Image(systemName: "chevron.right")
+          .font(.system(size: 12, weight: .semibold))
+          .foregroundStyle(.caption2)
+      }
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+  }
+  
+  private var reminderRowText: String {
+    guard let date = store.reminderDate else { return "알림 받기" }
+    return "\(ArticleReminderTime.text(for: date, now: Date())) 알림"
+  }
+  
+  private var reminderSheetHeight: CGFloat {
+    var height: CGFloat = 220
+    if store.isReminderDenied { height += 104 }
+    if isPickingReminderDate { height += 124 }
+    if store.reminderDate != nil { height += 56 }
+    return height
+  }
+  
+  private var reminderSheet: some View {
+    VStack(spacing: 0) {
+      SheetHeader(title: "언제 알려 드릴까요?") {
+        store.send(.reminderPickerDismissed)
+      }
+      ReminderPicker(
+        current: store.reminderDate,
+        isDenied: store.isReminderDenied,
+        showsSettingsButton: true,
+        isPickingDate: $isPickingReminderDate,
+        onPick: { date, _ in store.send(.reminderPicked(date)) },
+        onClear: { store.send(.reminderClearTapped) },
+        onOpenSettings: { store.send(.reminderSettingsTapped) }
+      )
+    }
+    .presentationDetents([.height(reminderSheetHeight)])
   }
   
   /// 링크 원문 보기

@@ -18,6 +18,7 @@ import Shared
 public struct LinkDetailFeature {
   @Dependency(\.swiftDataClient) var swiftDataClient
   @Dependency(\.analytics) var analytics
+  @Dependency(\.articleReminder) var articleReminder
 
   private enum CancelID { case editNotification }
   
@@ -30,6 +31,9 @@ public struct LinkDetailFeature {
     var hasEditedMemo = false
     var isDeleted = false
     var showToast: Bool = false
+    var reminderDate: Date?
+    var isReminderPickerPresented = false
+    var isReminderDenied = false
     
     var summary: SummaryFeature.State
     
@@ -71,6 +75,16 @@ public struct LinkDetailFeature {
     case showToast
     case dismissToast
     
+    case reminderStatusRequested
+    case reminderStatusLoaded(date: Date?, isDenied: Bool)
+    case reminderRowTapped
+    case reminderPickerDismissed
+    case reminderPicked(Date)
+    case reminderAuthorizationDenied
+    case reminderScheduled(Date)
+    case reminderClearTapped
+    case reminderSettingsTapped
+    
     case summary(SummaryFeature.Action)
     
     case delegate(Delegate)
@@ -106,7 +120,8 @@ public struct LinkDetailFeature {
               await send(.editCompletedNotification)
             }
           }
-            .cancellable(id: CancelID.editNotification)
+            .cancellable(id: CancelID.editNotification),
+          reminderStatus(articleID: state.link.id)
         )
         
       case .editButtonTapped:
@@ -235,6 +250,53 @@ public struct LinkDetailFeature {
         state.showToast = false
         return .none
         
+      case .reminderStatusRequested:
+        return reminderStatus(articleID: state.link.id)
+        
+      case let .reminderStatusLoaded(date, isDenied):
+        state.reminderDate = date
+        state.isReminderDenied = isDenied
+        return .none
+        
+      case .reminderRowTapped:
+        state.isReminderPickerPresented = true
+        return reminderStatus(articleID: state.link.id)
+        
+      case .reminderPickerDismissed:
+        state.isReminderPickerPresented = false
+        return .none
+        
+      case .reminderPicked(let date):
+        return .run { [articleID = state.link.id, title = state.link.title] send in
+          guard await articleReminder.authorize().isGranted else {
+            await send(.reminderAuthorizationDenied)
+            return
+          }
+          guard await articleReminder.schedule(articleID, title, date) else { return }
+          await send(.reminderScheduled(date))
+        }
+        
+      case .reminderAuthorizationDenied:
+        state.isReminderDenied = true
+        return .none
+        
+      case .reminderScheduled(let date):
+        state.reminderDate = date
+        state.isReminderPickerPresented = false
+        return .none
+        
+      case .reminderClearTapped:
+        state.reminderDate = nil
+        state.isReminderPickerPresented = false
+        return .run { [articleID = state.link.id] _ in
+          await articleReminder.cancel([articleID])
+        }
+        
+      case .reminderSettingsTapped:
+        return .run { _ in
+          await articleReminder.openSettings()
+        }
+        
       case .summary:
         return .none
         
@@ -245,4 +307,12 @@ public struct LinkDetailFeature {
   }
   
   public init() {}
+  
+  private func reminderStatus(articleID: String) -> Effect<Action> {
+    .run { send in
+      async let date = articleReminder.scheduledDate(articleID)
+      async let isDenied = articleReminder.isDenied()
+      await send(.reminderStatusLoaded(date: await date, isDenied: await isDenied))
+    }
+  }
 }
