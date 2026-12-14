@@ -14,42 +14,35 @@ public struct ExtensionEvent: AnalyticsEventConvertible {
   }
 
   private let name: String
-  private let properties: [String: String]
+  private let parameters: [String: AnalyticsValue]
   private let occurredAt: Date
   private let deliveredBy: DeliveryTrigger
+  private let isSentDirectly: Bool
 
   public init(
     name: String,
-    properties: [String: String],
+    parameters: [String: AnalyticsValue],
     occurredAt: Date,
-    deliveredBy: DeliveryTrigger
+    deliveredBy: DeliveryTrigger,
+    isSentDirectly: Bool = false
   ) {
     self.name = name
-    self.properties = properties
+    self.parameters = parameters
     self.occurredAt = occurredAt
     self.deliveredBy = deliveredBy
+    self.isSentDirectly = isSentDirectly
+  }
+
+  var excludedProviders: Set<String> {
+    isSentDirectly ? [AmplitudeAnalyticsProvider.providerIdentifier] : []
   }
 
   public var event: AnalyticsEvent {
-    var parameters = properties.reduce(into: [String: AnalyticsValue]()) { result, property in
-      result[property.key] = Self.typedValue(forKey: property.key, rawValue: property.value)
-    }
+    var parameters = self.parameters
     parameters["occurred_at"] = .string(Self.formatter.string(from: occurredAt))
     parameters["delivered_by"] = .string(deliveredBy.rawValue)
 
     return AnalyticsEvent(name: name, parameters: parameters)
-  }
-
-  // 확장 이벤트는 앱 그룹 큐를 문자열로만 건너오므로 여기서 원래 타입으로 되돌린다.
-  private static func typedValue(forKey key: String, rawValue: String) -> AnalyticsValue {
-    switch key {
-    case "is_edit", "is_practice":
-      return .bool(rawValue == "true")
-    case "text_length", "count":
-      return Int(rawValue).map(AnalyticsValue.int) ?? .string(rawValue)
-    default:
-      return .string(rawValue)
-    }
   }
 
   private static let formatter: ISO8601DateFormatter = {

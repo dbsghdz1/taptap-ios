@@ -64,8 +64,14 @@ public final class AnalyticsService: Sendable {
     }
   }
 
-  public func track(_ event: AnalyticsEvent) {
-    providers.forEach { $0.track(event) }
+  public func track(_ event: AnalyticsEvent, excluding excludedProviders: Set<String> = []) {
+    providers
+      .filter { !excludedProviders.contains($0.identifier) }
+      .forEach { $0.track(event) }
+  }
+
+  public func deviceIdentifier(ofProvider identifier: String) -> String? {
+    providers.first { $0.identifier == identifier }?.deviceIdentifier
   }
 
   public func setUserProperty(_ property: AnalyticsUserProperty) {

@@ -80,15 +80,18 @@ final class AnalyticsEventTests: XCTestCase {
     XCTAssertEqual(AnalyticsUserProperty.hasActivatedExtension(true).value, .bool(true))
   }
 
-  func test_확장이벤트의_is_practice는_Bool로_바뀐다() {
+  func test_확장이벤트는_받은_속성에_생긴_시각과_전달_경로를_붙인다() {
     let event = ExtensionEvent(
       name: "highlight_created",
-      properties: ["is_practice": "true", "surface": "safari_extension"],
+      parameters: ["is_practice": .bool(true), "surface": .string("safari_extension")],
       occurredAt: Date(timeIntervalSince1970: 0),
       deliveredBy: .foreground
     ).event
 
+    XCTAssertEqual(event.name, "highlight_created")
     XCTAssertEqual(event.parameters["is_practice"], .bool(true))
     XCTAssertEqual(event.parameters["surface"], .string("safari_extension"))
+    XCTAssertEqual(event.parameters["occurred_at"], .string("1970-01-01T00:00:00Z"))
+    XCTAssertEqual(event.parameters["delivered_by"], .string("foreground"))
   }
 }

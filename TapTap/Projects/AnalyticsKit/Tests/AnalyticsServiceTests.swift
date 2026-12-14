@@ -21,6 +21,84 @@ final class AnalyticsServiceTests: XCTestCase {
     XCTAssertEqual(second.trackedNames, ["onboarding_complete"])
   }
 
+  func test_빼라고_한_프로바이더에는_이벤트가_가지_않는다() {
+    let amplitude = RecordingProvider(identifier: AmplitudeAnalyticsProvider.providerIdentifier)
+    let mixpanel = RecordingProvider(identifier: "Mixpanel")
+    let service = AnalyticsService(providers: [amplitude, mixpanel])
+
+    service.track(
+      ConversionEvent.onboardingCompleted.event,
+      excluding: [AmplitudeAnalyticsProvider.providerIdentifier]
+    )
+
+    XCTAssertEqual(amplitude.trackedNames, [])
+    XCTAssertEqual(mixpanel.trackedNames, ["onboarding_complete"])
+  }
+
+  func test_뺄_프로바이더가_없으면_모두에게_간다() {
+    let amplitude = RecordingProvider(identifier: AmplitudeAnalyticsProvider.providerIdentifier)
+    let mixpanel = RecordingProvider(identifier: "Mixpanel")
+    let service = AnalyticsService(providers: [amplitude, mixpanel])
+
+    service.track(ConversionEvent.onboardingCompleted.event, excluding: [])
+
+    XCTAssertEqual(amplitude.trackedNames, ["onboarding_complete"])
+    XCTAssertEqual(mixpanel.trackedNames, ["onboarding_complete"])
+  }
+
+  func test_프로바이더의_기기_식별자를_이름으로_꺼낸다() {
+    let amplitude = RecordingProvider(identifier: "Amplitude", deviceIdentifier: "DEVICE-1")
+    let mixpanel = RecordingProvider(identifier: "Mixpanel")
+    let service = AnalyticsService(providers: [mixpanel, amplitude])
+
+    XCTAssertEqual(service.deviceIdentifier(ofProvider: "Amplitude"), "DEVICE-1")
+    XCTAssertNil(service.deviceIdentifier(ofProvider: "Mixpanel"))
+    XCTAssertNil(service.deviceIdentifier(ofProvider: "GA4"))
+  }
+
+  func test_Amplitude는_키가_없으면_기기_식별자도_없다() {
+    XCTAssertNil(AmplitudeAnalyticsProvider(apiKey: nil).deviceIdentifier)
+  }
+
+  func test_바로_보낸_확장_이벤트는_Amplitude만_건너뛴다() {
+    let ga4 = RecordingProvider(identifier: "GA4")
+    let amplitude = RecordingProvider(identifier: "Amplitude")
+    let mixpanel = RecordingProvider(identifier: "Mixpanel")
+    let client = AnalyticsClient.live(service: AnalyticsService(providers: [ga4, amplitude, mixpanel]))
+
+    client.track(extensionEvent(isSentDirectly: true))
+
+    XCTAssertEqual(ga4.trackedNames, ["highlight_created"])
+    XCTAssertEqual(amplitude.trackedNames, [])
+    XCTAssertEqual(mixpanel.trackedNames, ["highlight_created"])
+  }
+
+  func test_바로_보내지_않은_확장_이벤트는_세_곳_모두로_간다() {
+    let ga4 = RecordingProvider(identifier: "GA4")
+    let amplitude = RecordingProvider(identifier: "Amplitude")
+    let mixpanel = RecordingProvider(identifier: "Mixpanel")
+    let client = AnalyticsClient.live(service: AnalyticsService(providers: [ga4, amplitude, mixpanel]))
+
+    client.track(extensionEvent(isSentDirectly: false))
+
+    XCTAssertEqual(ga4.trackedNames, ["highlight_created"])
+    XCTAssertEqual(amplitude.trackedNames, ["highlight_created"])
+    XCTAssertEqual(mixpanel.trackedNames, ["highlight_created"])
+  }
+
+  func test_클라이언트는_프로바이더의_기기_식별자를_돌려준다() {
+    let amplitude = RecordingProvider(identifier: "Amplitude", deviceIdentifier: "DEVICE-1")
+    let client = AnalyticsClient.live(service: AnalyticsService(providers: [amplitude]))
+
+    XCTAssertEqual(client.deviceIdentifier("Amplitude"), "DEVICE-1")
+    XCTAssertNil(client.deviceIdentifier("Mixpanel"))
+  }
+
+  func test_실제_Amplitude_프로바이더의_이름은_빼는_이름과_같다() {
+    XCTAssertEqual(AmplitudeAnalyticsProvider(apiKey: nil).identifier, "Amplitude")
+    XCTAssertEqual(AmplitudeAnalyticsProvider.providerIdentifier, "Amplitude")
+  }
+
   func test_프로바이더가_없어도_아무_일도_일어나지_않는다() {
     let service = AnalyticsService(providers: [])
 
@@ -99,14 +177,26 @@ final class AnalyticsServiceTests: XCTestCase {
   }
 }
 
+private func extensionEvent(isSentDirectly: Bool) -> ExtensionEvent {
+  ExtensionEvent(
+    name: "highlight_created",
+    parameters: ["surface": .string("safari_extension")],
+    occurredAt: Date(timeIntervalSince1970: 0),
+    deliveredBy: .appLaunch,
+    isSentDirectly: isSentDirectly
+  )
+}
+
 private final class RecordingProvider: AnalyticsProviding, @unchecked Sendable {
   let identifier: String
+  let deviceIdentifier: String?
 
   private(set) var trackedNames: [String] = []
   private(set) var properties: [AnalyticsUserProperty] = []
 
-  init(identifier: String) {
+  init(identifier: String, deviceIdentifier: String? = nil) {
     self.identifier = identifier
+    self.deviceIdentifier = deviceIdentifier
   }
 
   func start() -> Bool { true }
