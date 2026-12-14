@@ -9,6 +9,7 @@ import Foundation
 
 public protocol AnalyticsProviding: Sendable {
   var identifier: String { get }
+  var deviceIdentifier: String? { get }
 
   @discardableResult
   func start() -> Bool
@@ -18,4 +19,8 @@ public protocol AnalyticsProviding: Sendable {
   func setUserID(_ userID: String?)
 
   func setCollectionEnabled(_ isEnabled: Bool)
+}
+
+public extension AnalyticsProviding {
+  var deviceIdentifier: String? { nil }
 }

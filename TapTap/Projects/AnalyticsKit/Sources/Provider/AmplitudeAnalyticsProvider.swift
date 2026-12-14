@@ -11,7 +11,9 @@ import os
 import AmplitudeSwift
 
 public final class AmplitudeAnalyticsProvider: AnalyticsProviding {
-  public let identifier = "Amplitude"
+  public static let providerIdentifier = "Amplitude"
+
+  public let identifier = AmplitudeAnalyticsProvider.providerIdentifier
 
   private let logger = Logger(subsystem: "TapTap", category: "AnalyticsKit.Amplitude")
 
@@ -30,6 +32,10 @@ public final class AmplitudeAnalyticsProvider: AnalyticsProviding {
         autocapture: [.sessions, .appLifecycles]
       )
     )
+  }
+
+  public var deviceIdentifier: String? {
+    client?.getDeviceId()
   }
 
   @discardableResult

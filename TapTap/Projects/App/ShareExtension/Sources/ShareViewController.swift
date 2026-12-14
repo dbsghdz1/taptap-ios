@@ -348,6 +348,7 @@ private extension ShareViewController {
           "highlight_count": String(self.draftHighlights?.count ?? 0)
         ]
       )
+      ExtensionEventUploader.shared.flush()
       DispatchQueue.main.async {
         self.isSaveComplete = true
         self.configureHostingController()
@@ -378,6 +379,7 @@ private extension ShareViewController {
         name: "share_category_picked",
         properties: ["link_source": "share_extension"]
       )
+      ExtensionEventUploader.shared.flush()
       self.closeExtension(clearDrafts: true)
     } catch {
       self.closeExtension(clearDrafts: false)

@@ -51,8 +51,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
   ) -> Bool {
     analytics.start()
     analytics.setUserProperty(.deviceShell(UIDevice.current.userInterfaceIdiom == .pad ? "pad" : "phone"))
+    shareAnalyticsStateWithExtensions()
     deliverPendingExtensionEvents(trigger: .appLaunch)
     return true
+  }
+
+  private func shareAnalyticsStateWithExtensions() {
+    ExtensionEventUploader.setDebugRemoteDeliveryEnabled(AnalyticsConfiguration.fromMainBundle().isRemoteDeliveryEnabled)
+    ExtensionEventUploader.saveDeviceID(analytics.deviceIdentifier(AmplitudeAnalyticsProvider.providerIdentifier))
   }
 
   func updateExtensionState() {
@@ -69,9 +75,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
       analytics.track(
         ExtensionEvent(
           name: queued.name,
-          properties: queued.properties,
+          parameters: queued.typedProperties.mapValues(\.analyticsValue),
           occurredAt: queued.occurredAt,
-          deliveredBy: trigger
+          deliveredBy: trigger,
+          isSentDirectly: queued.isSentDirectly
         )
       )
     }
@@ -87,6 +94,18 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     if queuedEvents.contains(where: { $0.properties["surface"] == "safari_extension" }) {
       userDefaultsClient.saveExtensionActivated()
       NotificationCenter.default.post(name: .extensionActivated, object: nil)
+    }
+
+    ExtensionEventUploader.shared.flush(timeout: 30)
+  }
+}
+
+private extension ExtensionEventValue {
+  var analyticsValue: AnalyticsValue {
+    switch self {
+    case .string(let value): return .string(value)
+    case .int(let value): return .int(value)
+    case .bool(let value): return .bool(value)
     }
   }
 }

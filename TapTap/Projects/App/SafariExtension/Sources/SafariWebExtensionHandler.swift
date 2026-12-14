@@ -103,7 +103,14 @@ final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
       } else {
         ExtensionAnalyticsQueue.append(name: event, properties: properties)
       }
+      #if os(iOS)
+      nonisolated(unsafe) let request = context
+      ExtensionEventUploader.shared.flush {
+        self.sendResponse(to: request, with: ["success": true])
+      }
+      #else
       self.sendResponse(to: context, with: ["success": true])
+      #endif
 
     default:
       self.sendResponse(to: context, with: ["error": "Unknown action"])
