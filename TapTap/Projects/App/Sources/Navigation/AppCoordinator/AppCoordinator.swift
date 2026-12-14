@@ -68,7 +68,12 @@ public struct AppCoordinator {
       case .reminderArticleLoaded(let article):
         guard let article else { return .none }
         analytics.track(ArticleReminderEvent.opened)
-        if case .linkDetail(let detail)? = state.path.last, detail.linkID == article.id {
+        let openDetailID = state.path.ids.last { id in
+          guard case .linkDetail(let detail)? = state.path[id: id] else { return false }
+          return detail.linkID == article.id
+        }
+        if let openDetailID {
+          state.path.pop(to: openDetailID)
           return .none
         }
         analytics.track(ConversionEvent.linkOpened(source: .reminder))
