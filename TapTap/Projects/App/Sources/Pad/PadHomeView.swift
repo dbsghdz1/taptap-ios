@@ -21,6 +21,7 @@ struct PadHomeView: View {
     recentService: DefaultRecentSearchService()
   )
   @State private var addLinkRequest: String?
+  @State private var openArticleRequest: String?
   @State private var presentedGuide: ShellGuide?
   @State private var presentedLayout: Layout?
   @State private var hasPresentedLayout = false
@@ -89,7 +90,8 @@ struct PadHomeView: View {
         guides: ShellGuide.allCases,
         onGuideTap: openGuide
       ),
-      addLinkRequest: $addLinkRequest
+      addLinkRequest: $addLinkRequest,
+      openArticleRequest: $openArticleRequest
     )
     .modelContainer(AppGroupContainer.shared)
     .overlay(alignment: .bottom) {
@@ -99,6 +101,10 @@ struct PadHomeView: View {
         .padding(.bottom, 24)
     }
     .homeLifecycle(store: homeStore)
+    .onChange(of: ArticleReminderRouter.shared.articleID, initial: true) { _, articleID in
+      guard articleID != nil, let articleID = ArticleReminderRouter.shared.take() else { return }
+      openArticleRequest = articleID
+    }
     .onAppear {
       ShellEvents.handler = { event in
         event.tracked.forEach { analytics.track($0) }

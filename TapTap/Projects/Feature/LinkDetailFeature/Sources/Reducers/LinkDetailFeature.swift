@@ -37,6 +37,8 @@ public struct LinkDetailFeature {
     
     var summary: SummaryFeature.State
     
+    public var linkID: String { link.id }
+    
     public init(article: ArticleItem) {
       self.link = article
       self.isEditingTitle = false
