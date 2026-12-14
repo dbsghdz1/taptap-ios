@@ -25,6 +25,7 @@ final class ShareViewController: UIViewController {
   private var draftHighlights: [[String: Any]]? = []
   private var currentLinkItem: ArticleItem?
   private var categoryToSave: CategoryItem? = nil
+  private var reminderToSchedule: ShareReminder?
   private var saveActionTriggered: Bool = false
   private var isURLExisting: Bool = false
   private var isSaveComplete: Bool = false
@@ -56,12 +57,19 @@ private extension ShareViewController {
     if isSaveComplete {
       newRootView = AnyView(SaveLottieView())
     } else {
-      let originalRootView = RootWrapperView(container: container, isURLExisting: isURLExisting) { [weak self] selectedCategory in
-        guard let self = self else { return }
-        self.categoryToSave = selectedCategory
-        self.saveActionTriggered = true
-        self.saveAllData()
-      }
+      let originalRootView = RootWrapperView(
+        container: container,
+        isURLExisting: isURLExisting,
+        saveAction: { [weak self] selectedCategory in
+          guard let self = self else { return }
+          self.categoryToSave = selectedCategory
+          self.saveActionTriggered = true
+          self.saveAllData()
+        },
+        onReminderChange: { [weak self] reminder in
+          self?.reminderToSchedule = reminder
+        }
+      )
       newRootView = AnyView(originalRootView)
     }
     
@@ -340,6 +348,7 @@ private extension ShareViewController {
     
     do {
       try context.save()
+      scheduleReminder(for: linkItem)
       ExtensionAnalyticsQueue.append(
         name: "link_save",
         properties: [
@@ -362,6 +371,16 @@ private extension ShareViewController {
     }
   }
   
+  func scheduleReminder(for linkItem: ArticleItem) {
+    guard let reminder = reminderToSchedule else { return }
+    let articleID = linkItem.id
+    let title = linkItem.title
+
+    Task {
+      _ = await ArticleReminder.schedule(articleID: articleID, title: title, date: reminder.date)
+    }
+  }
+
   func updateLinkItem(with category: CategoryItem) {
     guard let linkItem = self.currentLinkItem else {
       self.closeExtension(clearDrafts: false)

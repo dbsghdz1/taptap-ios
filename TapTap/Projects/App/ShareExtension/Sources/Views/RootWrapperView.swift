@@ -15,13 +15,14 @@ struct RootWrapperView: View {
   let container: ModelContainer
   let isURLExisting: Bool
   let saveAction: (CategoryItem?) -> Void
+  let onReminderChange: (ShareReminder?) -> Void
   
   var body: some View {
     ZStack(alignment: .topLeading) {
       if isURLExisting {
         ReadyExistSheetView()
       } else {
-        ShareBottomSheetView(saveAction: saveAction)
+        ShareBottomSheetView(saveAction: saveAction, onReminderChange: onReminderChange)
       }
     }
     .clipShape(RoundedRectangle(cornerRadius: 16))
