@@ -38,7 +38,7 @@ final class LinkDetailReminderTests: XCTestCase {
     }
 
     await store.send(.reminderStatusRequested)
-    await store.receive(.reminderStatusLoaded(date: date, isDenied: true)) {
+    await store.receive(.reminderStatusLoaded(date: date, isDenied: true, revision: 0)) {
       $0.reminderDate = self.date
       $0.isReminderDenied = true
     }
@@ -57,7 +57,7 @@ final class LinkDetailReminderTests: XCTestCase {
     }
 
     await store.send(.reminderStatusRequested)
-    await store.receive(.reminderStatusLoaded(date: nil, isDenied: false)) {
+    await store.receive(.reminderStatusLoaded(date: nil, isDenied: false, revision: 0)) {
       $0.reminderDate = nil
     }
   }
@@ -75,7 +75,7 @@ final class LinkDetailReminderTests: XCTestCase {
     await store.send(.reminderRowTapped) {
       $0.isReminderPickerPresented = true
     }
-    await store.receive(.reminderStatusLoaded(date: nil, isDenied: false))
+    await store.receive(.reminderStatusLoaded(date: nil, isDenied: false, revision: 0))
 
     XCTAssertEqual(tracked.value, [
       AnalyticsEvent(name: "article_reminder_picker_view", parameters: ["surface": .string("link_detail")])
@@ -116,6 +116,7 @@ final class LinkDetailReminderTests: XCTestCase {
     await store.send(.reminderPicked(date: date, option: .tomorrowEvening))
     await store.receive(.reminderScheduled(date: date, option: .tomorrowEvening, isChange: false)) {
       $0.reminderDate = self.date
+      $0.reminderRevision = 1
       $0.isReminderPickerPresented = false
     }
 
@@ -150,6 +151,7 @@ final class LinkDetailReminderTests: XCTestCase {
     await store.send(.reminderPicked(date: date, option: .custom))
     await store.receive(.reminderScheduled(date: date, option: .custom, isChange: true)) {
       $0.reminderDate = self.date
+      $0.reminderRevision = 1
       $0.isReminderPickerPresented = false
     }
 
@@ -174,6 +176,7 @@ final class LinkDetailReminderTests: XCTestCase {
     await store.receive(.reminderPermissionAnswered(isGranted: true))
     await store.receive(.reminderScheduled(date: date, option: .custom, isChange: false)) {
       $0.reminderDate = self.date
+      $0.reminderRevision = 1
       $0.isReminderPickerPresented = false
     }
 
@@ -255,6 +258,7 @@ final class LinkDetailReminderTests: XCTestCase {
 
     await store.send(.reminderClearTapped) {
       $0.reminderDate = nil
+      $0.reminderRevision = 1
       $0.isReminderPickerPresented = false
     }
     await store.receive(.reminderCancelled)
@@ -282,12 +286,54 @@ final class LinkDetailReminderTests: XCTestCase {
 
     await store.send(.reminderClearTapped) {
       $0.reminderDate = nil
+      $0.reminderRevision = 1
       $0.isReminderPickerPresented = false
     }
     await store.finish()
 
     XCTAssertEqual(cancelled.value, [[article.id]])
     XCTAssertEqual(tracked.value, [])
+  }
+
+  func test_맞춘_뒤에_도착한_예전_읽기_결과는_알림_시각을_지우지_않는다() async {
+    let store = TestStore(initialState: pickerState()) {
+      LinkDetailFeature()
+    } withDependencies: { [now] in
+      $0.analytics = recordingAnalytics(LockIsolated([]))
+      $0.date.now = now
+    }
+
+    await store.send(.reminderScheduled(date: date, option: .custom, isChange: false)) {
+      $0.reminderDate = self.date
+      $0.reminderRevision = 1
+      $0.isReminderPickerPresented = false
+    }
+    await store.send(.reminderStatusLoaded(date: nil, isDenied: true, revision: 0)) {
+      $0.isReminderDenied = true
+    }
+    await store.send(.reminderStatusLoaded(date: nil, isDenied: false, revision: 1)) {
+      $0.reminderDate = nil
+      $0.isReminderDenied = false
+    }
+  }
+
+  func test_끈_뒤에_도착한_예전_읽기_결과는_알림_시각을_되살리지_않는다() async {
+    var state = pickerState()
+    state.reminderDate = date
+    let store = TestStore(initialState: state) {
+      LinkDetailFeature()
+    } withDependencies: {
+      $0.articleReminder.scheduledDate = { _ in nil }
+      $0.articleReminder.cancel = { _ in }
+    }
+
+    await store.send(.reminderClearTapped) {
+      $0.reminderDate = nil
+      $0.reminderRevision = 1
+      $0.isReminderPickerPresented = false
+    }
+    await store.finish()
+    await store.send(.reminderStatusLoaded(date: date, isDenied: false, revision: 0))
   }
 
   func test_설정_열기를_누르면_알림_설정을_연다() async {

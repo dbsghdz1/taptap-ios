@@ -35,6 +35,7 @@ public struct LinkDetailFeature {
     var reminderDate: Date?
     var isReminderPickerPresented = false
     var isReminderDenied = false
+    var reminderRevision = 0
     
     var summary: SummaryFeature.State
     
@@ -79,7 +80,7 @@ public struct LinkDetailFeature {
     case dismissToast
     
     case reminderStatusRequested
-    case reminderStatusLoaded(date: Date?, isDenied: Bool)
+    case reminderStatusLoaded(date: Date?, isDenied: Bool, revision: Int)
     case reminderRowTapped
     case reminderPickerDismissed
     case reminderPicked(date: Date, option: ArticleReminderOption)
@@ -126,7 +127,7 @@ public struct LinkDetailFeature {
             }
           }
             .cancellable(id: CancelID.editNotification),
-          reminderStatus(articleID: state.link.id)
+          reminderStatus(articleID: state.link.id, revision: state.reminderRevision)
         )
         
       case .editButtonTapped:
@@ -257,17 +258,19 @@ public struct LinkDetailFeature {
         return .none
         
       case .reminderStatusRequested:
-        return reminderStatus(articleID: state.link.id)
+        return reminderStatus(articleID: state.link.id, revision: state.reminderRevision)
         
-      case let .reminderStatusLoaded(date, isDenied):
-        state.reminderDate = date
+      case let .reminderStatusLoaded(date, isDenied, revision):
         state.isReminderDenied = isDenied
+        if revision == state.reminderRevision {
+          state.reminderDate = date
+        }
         return .none
         
       case .reminderRowTapped:
         state.isReminderPickerPresented = true
         analytics.track(ArticleReminderEvent.pickerViewed(surface: .linkDetail))
-        return reminderStatus(articleID: state.link.id)
+        return reminderStatus(articleID: state.link.id, revision: state.reminderRevision)
         
       case .reminderPickerDismissed:
         state.isReminderPickerPresented = false
@@ -298,6 +301,7 @@ public struct LinkDetailFeature {
         
       case let .reminderScheduled(date, option, isChange):
         state.reminderDate = date
+        state.reminderRevision += 1
         state.isReminderPickerPresented = false
         analytics.track(
           ArticleReminderEvent.set(
@@ -311,6 +315,7 @@ public struct LinkDetailFeature {
         
       case .reminderClearTapped:
         state.reminderDate = nil
+        state.reminderRevision += 1
         state.isReminderPickerPresented = false
         return .run { [articleID = state.link.id] send in
           let wasScheduled = await articleReminder.scheduledDate(articleID) != nil
@@ -340,11 +345,11 @@ public struct LinkDetailFeature {
   
   public init() {}
   
-  private func reminderStatus(articleID: String) -> Effect<Action> {
+  private func reminderStatus(articleID: String, revision: Int) -> Effect<Action> {
     .run { send in
       async let date = articleReminder.scheduledDate(articleID)
       async let isDenied = articleReminder.isDenied()
-      await send(.reminderStatusLoaded(date: await date, isDenied: await isDenied))
+      await send(.reminderStatusLoaded(date: await date, isDenied: await isDenied, revision: revision))
     }
   }
 }
