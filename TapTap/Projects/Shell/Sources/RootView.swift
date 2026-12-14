@@ -305,7 +305,8 @@ public struct RootView: View {
       .onChange(of: openArticleRequest, initial: true) { _, articleID in
         guard let articleID else { return }
         openArticleRequest = nil
-        guard let article = articles.first(where: { $0.id == articleID }) else { return }
+        let descriptor = FetchDescriptor<ArticleItem>(predicate: #Predicate { $0.id == articleID })
+        guard let article = try? modelContext.fetch(descriptor).first else { return }
         ShellEvents.send(.linkOpenedFromReminder)
         showArticleDetail(article)
       }
