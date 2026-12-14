@@ -134,6 +134,30 @@ final class LinkDetailReminderTests: XCTestCase {
     ])
   }
 
+  func test_제목이_빈_글은_사이트_주소를_제목으로_예약한다() async throws {
+    article.title = ""
+    try context.save()
+    let scheduled = LockIsolated<[String]>([])
+    let store = TestStore(initialState: pickerState()) {
+      LinkDetailFeature()
+    } withDependencies: { [now] in
+      $0.analytics = recordingAnalytics(LockIsolated([]))
+      $0.date.now = now
+      $0.articleReminder.authorize = { ArticleReminder.Authorization(isGranted: true, didPrompt: false) }
+      $0.articleReminder.scheduledDate = { _ in nil }
+      $0.articleReminder.schedule = { _, title, _ in
+        scheduled.setValue([title])
+        return true
+      }
+    }
+    store.exhaustivity = .off
+
+    await store.send(.reminderPicked(date: date, option: .custom))
+    await store.receive(.reminderScheduled(date: date, option: .custom, isChange: false))
+
+    XCTAssertEqual(scheduled.value, ["example.com"])
+  }
+
   func test_이미_맞춘_알림을_바꾸면_is_change가_true다() async {
     let tracked = LockIsolated<[AnalyticsEvent]>([])
     var state = pickerState()

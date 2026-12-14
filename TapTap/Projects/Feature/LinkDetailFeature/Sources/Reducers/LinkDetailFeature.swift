@@ -277,7 +277,8 @@ public struct LinkDetailFeature {
         return .none
         
       case let .reminderPicked(date, option):
-        return .run { [articleID = state.link.id, title = state.link.title] send in
+        let title = ArticleReminder.title(for: state.link.title, urlString: state.link.urlString)
+        return .run { [articleID = state.link.id] send in
           let authorization = await articleReminder.authorize()
           if authorization.didPrompt {
             await send(.reminderPermissionAnswered(isGranted: authorization.isGranted))

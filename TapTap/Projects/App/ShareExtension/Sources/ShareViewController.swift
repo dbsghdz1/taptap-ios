@@ -374,7 +374,7 @@ private extension ShareViewController {
   func scheduleReminder(for linkItem: ArticleItem) {
     guard let reminder = reminderToSchedule else { return }
     let articleID = linkItem.id
-    let title = linkItem.title
+    let title = ArticleReminder.title(for: linkItem.title, urlString: linkItem.urlString)
 
     Task {
       let isChange = await ArticleReminder.scheduledDate(articleID: articleID) != nil

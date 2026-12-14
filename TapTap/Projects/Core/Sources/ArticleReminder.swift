@@ -25,6 +25,12 @@ public enum ArticleReminder {
     userInfo["articleID"] as? String
   }
 
+  public static func title(for title: String, urlString: String) -> String {
+    let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard trimmed.isEmpty else { return trimmed }
+    return URL(string: urlString)?.host ?? urlString
+  }
+
   public static func isDenied() async -> Bool {
     await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied
   }
