@@ -71,8 +71,10 @@ public enum ArticleReminder {
 
   public static func cancel(articleIDs: [String]) {
     guard !articleIDs.isEmpty else { return }
-    UNUserNotificationCenter.current()
-      .removePendingNotificationRequests(withIdentifiers: articleIDs.map(identifier(for:)))
+    let identifiers = articleIDs.map(identifier(for:))
+    let center = UNUserNotificationCenter.current()
+    center.removePendingNotificationRequests(withIdentifiers: identifiers)
+    center.removeDeliveredNotifications(withIdentifiers: identifiers)
   }
 
   public static func scheduledDate(articleID: String) async -> Date? {
