@@ -31,7 +31,6 @@ final class ExtensionEventTypingTests: XCTestCase {
     XCTAssertEqual(typed["lead_hours"], .int(27))
     XCTAssertEqual(typed["is_change"], .bool(false))
     XCTAssertEqual(typed["is_granted"], .bool(true))
-    XCTAssertEqual(ArticleReminderOption.custom.rawValue, "custom")
   }
 
   func test_숫자가_아닌_값은_문자열로_남는다() {

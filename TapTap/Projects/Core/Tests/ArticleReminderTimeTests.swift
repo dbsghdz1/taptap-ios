@@ -15,6 +15,19 @@ final class ArticleReminderTimeTests: XCTestCase {
     )!
   }
 
+  func test_양력이_아닌_달력에서도_초만_버리고_같은_분으로_돌아온다() {
+    let moment = date(2026, 12, 19, 20, 15, 42)
+    let expected = date(2026, 12, 19, 20, 15)
+    let identifiers: [Calendar.Identifier] = [.japanese, .buddhist, .republicOfChina, .islamicUmmAlQura, .hebrew]
+
+    for identifier in identifiers {
+      var other = Calendar(identifier: identifier)
+      other.timeZone = calendar.timeZone
+
+      XCTAssertEqual(ArticleReminderTime.fireDate(for: moment, calendar: other), expected, "\(identifier)")
+    }
+  }
+
   func test_내일_저녁_8시는_다음_날_20시다() {
     XCTAssertEqual(
       ArticleReminderTime.tomorrowEvening(from: date(2026, 12, 14, 23, 10, 42), calendar: calendar),
