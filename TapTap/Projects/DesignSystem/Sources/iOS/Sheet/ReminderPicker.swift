@@ -78,20 +78,12 @@ extension ReminderPicker {
   }
 
   private var dateRow: some View {
-    HStack {
+    HStack(spacing: 8) {
       Text("알림 받을 때")
         .font(.B2_SB)
         .foregroundStyle(.caption1)
-      Spacer()
-      DatePicker(
-        "",
-        selection: $customDate,
-        in: earliestDate()...,
-        displayedComponents: [.date, .hourAndMinute]
-      )
-      .datePickerStyle(.compact)
-      .labelsHidden()
-      .environment(\.locale, Locale(identifier: "ko_KR"))
+        .fixedSize()
+      ReminderDateField(date: $customDate, minimumDate: earliestDate())
     }
     .padding(.horizontal, 4)
     .padding(.top, 4)
@@ -160,6 +152,50 @@ extension ReminderPicker {
       return
     }
     onPickCustom(customDate)
+  }
+}
+
+private struct ReminderDateField: UIViewRepresentable {
+  @Binding var date: Date
+  let minimumDate: Date
+
+  func makeCoordinator() -> Coordinator {
+    Coordinator(date: $date)
+  }
+
+  func makeUIView(context: Context) -> UIDatePicker {
+    let picker = UIDatePicker()
+    picker.preferredDatePickerStyle = .compact
+    picker.datePickerMode = .dateAndTime
+    picker.locale = Locale(identifier: "ko_KR")
+    picker.contentHorizontalAlignment = .trailing
+    picker.addTarget(context.coordinator, action: #selector(Coordinator.dateChanged(_:)), for: .valueChanged)
+    return picker
+  }
+
+  func updateUIView(_ picker: UIDatePicker, context: Context) {
+    context.coordinator.date = $date
+    picker.minimumDate = minimumDate
+    if picker.date != date {
+      picker.date = date
+    }
+  }
+
+  func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIDatePicker, context: Context) -> CGSize? {
+    let fitting = uiView.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize)
+    return CGSize(width: proposal.width ?? fitting.width, height: fitting.height)
+  }
+
+  final class Coordinator: NSObject {
+    var date: Binding<Date>
+
+    init(date: Binding<Date>) {
+      self.date = date
+    }
+
+    @objc func dateChanged(_ picker: UIDatePicker) {
+      date.wrappedValue = picker.date
+    }
   }
 }
 #endif
