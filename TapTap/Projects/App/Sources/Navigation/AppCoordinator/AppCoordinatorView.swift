@@ -89,8 +89,7 @@ public struct AppCoordinatorView: View {
         OpenSourceListView(store: store)
       }
     }
-    .onChange(of: ArticleReminderRouter.shared.articleID, initial: true) { _, articleID in
-      guard articleID != nil, let articleID = ArticleReminderRouter.shared.take() else { return }
+    .onArticleReminderRequest { articleID in
       store.send(.openReminder(articleID: articleID))
     }
   }

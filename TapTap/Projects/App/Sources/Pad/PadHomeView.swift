@@ -101,10 +101,7 @@ struct PadHomeView: View {
         .padding(.bottom, 24)
     }
     .homeLifecycle(store: homeStore)
-    .onChange(of: ArticleReminderRouter.shared.articleID, initial: true) { _, articleID in
-      guard articleID != nil, let articleID = ArticleReminderRouter.shared.take() else { return }
-      openArticleRequest = articleID
-    }
+    .onArticleReminderRequest { openArticleRequest = $0 }
     .onAppear {
       ShellEvents.handler = { event in
         event.tracked.forEach { analytics.track($0) }

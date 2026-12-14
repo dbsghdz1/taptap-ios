@@ -110,7 +110,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
   ) {
     if response.actionIdentifier == UNNotificationDefaultActionIdentifier,
        let articleID = ArticleReminder.articleID(from: response.notification.request.content.userInfo) {
-      Task { @MainActor in ArticleReminderRouter.shared.articleID = articleID }
+      Task { @MainActor in ArticleReminderRouter.shared.request(articleID: articleID) }
     }
     completionHandler()
   }
