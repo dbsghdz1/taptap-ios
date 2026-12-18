@@ -95,18 +95,20 @@ extension SettingView: View {
         store.send(.highlightTipTapped)
       }
       
-      SettingTipCard(
-        icon: DesignSystemAsset.settingShare.swiftUIImage,
-        title: String(localized: "Share to TapTap")
-      ) {
-        store.send(.shareTipTapped)
-      }
-      
-      SettingTipCard(
-        icon: DesignSystemAsset.settingFavorite.swiftUIImage,
-        title: String(localized: "Set up favorites")
-      ) {
-        store.send(.favoriteTipTapped)
+      if Constants.showsKoreanGuideVideos {
+        SettingTipCard(
+          icon: DesignSystemAsset.settingShare.swiftUIImage,
+          title: String(localized: "Share to TapTap")
+        ) {
+          store.send(.shareTipTapped)
+        }
+
+        SettingTipCard(
+          icon: DesignSystemAsset.settingFavorite.swiftUIImage,
+          title: String(localized: "Set up favorites")
+        ) {
+          store.send(.favoriteTipTapped)
+        }
       }
     }
   }

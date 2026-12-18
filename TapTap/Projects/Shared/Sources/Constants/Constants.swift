@@ -8,6 +8,15 @@
 import Foundation
 
 public struct Constants {
+  public static var showsKoreanGuideVideos: Bool {
+    supportsKoreanGuideVideos(Bundle.main.preferredLocalizations.first)
+  }
+
+  static func supportsKoreanGuideVideos(_ language: String?) -> Bool {
+    guard let language else { return false }
+    return language == "ko" || language == "ko-KR"
+  }
+
   public static var appVersion: String {
     let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
     return "\(version)"

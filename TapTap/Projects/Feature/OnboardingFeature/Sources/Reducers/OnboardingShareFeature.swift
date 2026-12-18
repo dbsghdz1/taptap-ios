@@ -41,7 +41,8 @@ public struct OnboardingShareFeature {
         return .send(.delegate(.route(.back)))
         
       case .nextButtonTapped:
-        return .send(.delegate(.route(.onboardingShareGuide)))
+        let destination: AppRoute = Constants.showsKoreanGuideVideos ? .onboardingShareGuide : .onboardingFinish
+        return .send(.delegate(.route(destination)))
         
       case .skipButtonTapped:
         analytics.track(UsageEvent.onboardingSkipped(step: 5))

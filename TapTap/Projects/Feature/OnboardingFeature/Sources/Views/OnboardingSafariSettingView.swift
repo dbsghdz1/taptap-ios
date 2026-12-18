@@ -10,6 +10,7 @@ import SwiftUI
 import ComposableArchitecture
 
 import DesignSystem
+import Shared
 
 public struct OnboardingSafariSettingView {
   @Bindable var store: StoreOf<OnboardingSafariSettingFeature>
@@ -99,7 +100,9 @@ extension OnboardingSafariSettingView {
     isOpeningSettings = true
 
     Task {
-      await playGuideVideo()
+      if Constants.showsKoreanGuideVideos {
+        await playGuideVideo()
+      }
       if store.opensSettingsDirectly {
         store.send(.settingButtonTapped)
       } else {

@@ -87,7 +87,7 @@ struct PadHomeView: View {
       searchViewModel: searchViewModel,
       options: ShellOptions(
         listHeader: homeStore.state.isGuideCardVisible ? AnyView(HomeGuideCard(store: homeStore)) : nil,
-        guides: ShellGuide.allCases,
+        guides: ShellGuide.allCases.filter { $0 != .share || Constants.showsKoreanGuideVideos },
         onGuideTap: openGuide
       ),
       addLinkRequest: $addLinkRequest,

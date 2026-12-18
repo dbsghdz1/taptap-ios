@@ -11,6 +11,7 @@ import SwiftUI
 import ComposableArchitecture
 
 import DesignSystem
+import Shared
 
 public struct ExtensionSettingView {
   @Bindable var store: StoreOf<ExtensionSettingFeature>
@@ -107,7 +108,9 @@ extension ExtensionSettingView {
     isOpeningSettings = true
 
     Task {
-      await playGuideVideo()
+      if Constants.showsKoreanGuideVideos {
+        await playGuideVideo()
+      }
       store.send(.settingButtonTapped)
       if !store.opensSettingsDirectly {
         openSettings()
