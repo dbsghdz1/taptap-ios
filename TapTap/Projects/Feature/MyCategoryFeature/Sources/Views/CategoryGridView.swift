@@ -37,13 +37,13 @@ extension CategoryGridView: View {
             } label: {
               ZStack(alignment: .bottomTrailing) {
                 VStack(alignment: .leading, spacing: 4) {
-                  Text(category.categoryName)
+                  Text(category.categoryName == "전체" ? String(localized: "All") : category.categoryName)
                     .font(.B1_SB)
                     .foregroundStyle(.text1)
                     .multilineTextAlignment(.leading)
                     .lineLimit(2)
                   if category.categoryName != "전체" {
-                    Text("\((category.links ?? []).count)개")
+                    Text(String(format: String(localized: "count.value"), String(describing: (category.links ?? []).count)))
                       .font(.B2_M)
                       .foregroundStyle(.caption1)
                   }

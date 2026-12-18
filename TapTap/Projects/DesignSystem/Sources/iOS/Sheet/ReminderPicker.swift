@@ -48,8 +48,8 @@ extension ReminderPicker {
         if isDenied {
           deniedNotice
         }
-        option(title: "내일 저녁 8시", detail: tomorrowEveningText, action: onPickTomorrowEvening)
-        option(title: "날짜 직접 고르기", detail: nil) {
+        option(title: String(localized: "Tomorrow at 8 PM"), detail: tomorrowEveningText, action: onPickTomorrowEvening)
+        option(title: String(localized: "Choose date and time"), detail: nil) {
           isPickingDate.toggle()
         }
         if isPickingDate {
@@ -61,12 +61,12 @@ extension ReminderPicker {
       Spacer(minLength: 8)
 
       if isPickingDate {
-        MainButton("이때 알림 받기", isDisabled: isDenied, action: confirmCustomDate)
+        MainButton(String(localized: "Set reminder"), isDisabled: isDenied, action: confirmCustomDate)
           .padding(.bottom, hasSelection ? 0 : 16)
       }
       if hasSelection {
         Button(action: onClear) {
-          Text("알림 끄기")
+          Text(String(localized: "Turn off reminder"))
             .font(.B1_SB)
             .foregroundStyle(.danger)
             .frame(maxWidth: .infinity)
@@ -79,7 +79,7 @@ extension ReminderPicker {
 
   private var dateRow: some View {
     HStack(spacing: 8) {
-      Text("알림 받을 때")
+      Text(String(localized: "Remind me"))
         .font(.B2_SB)
         .foregroundStyle(.caption1)
         .fixedSize()
@@ -95,14 +95,14 @@ extension ReminderPicker {
         Image(systemName: "bell.slash.fill")
           .font(.system(size: 15, weight: .semibold))
           .foregroundStyle(.danger)
-        Text("알림이 꺼져 있어요. 설정에서 TapTap 알림을 켜면 받을 수 있어요.")
+        Text(String(localized: "Turn on notifications for TapTap in Settings to get reminders."))
           .font(.B2_M)
           .foregroundStyle(.text1)
           .fixedSize(horizontal: false, vertical: true)
       }
       if showsSettingsButton {
         Button(action: onOpenSettings) {
-          Text("설정 열기")
+          Text(String(localized: "Open Settings"))
             .font(.B2_SB)
             .foregroundStyle(.bl6)
         }
@@ -167,7 +167,7 @@ private struct ReminderDateField: UIViewRepresentable {
     let picker = UIDatePicker()
     picker.preferredDatePickerStyle = .compact
     picker.datePickerMode = .dateAndTime
-    picker.locale = Locale(identifier: "ko_KR")
+    picker.locale = .current
     picker.contentHorizontalAlignment = .trailing
     picker.addTarget(context.coordinator, action: #selector(Coordinator.dateChanged(_:)), for: .valueChanged)
     return picker

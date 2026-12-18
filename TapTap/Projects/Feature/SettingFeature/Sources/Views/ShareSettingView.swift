@@ -29,13 +29,13 @@ extension ShareSettingView {
       Color.background.ignoresSafeArea()
       VStack(spacing: 16) {
         TopAppBarDefaultRightIconx(
-          title: "Safari에서 공유하기"
+          title: String(localized: "Share from Safari")
         ) {
           store.send(.backButtonTapped)
         }
         
         VStack(spacing: 30) {
-          Text("Safari에서 공유해 저장하는 과정을\n영상을 통해 확인해보세요")
+          Text(String(localized: "Watch how to save a link from Safari."))
             .font(.B1_M)
             .foregroundStyle(.caption1)
             .multilineTextAlignment(.center)
@@ -85,7 +85,7 @@ extension ShareSettingView {
               )
               .padding(.bottom, 130)
             } else {
-              Text("동영상을 불러올 수 없어요")
+              Text(String(localized: "Couldn’t load the video"))
                 .font(.B1_M)
                 .foregroundStyle(.caption1)
             }

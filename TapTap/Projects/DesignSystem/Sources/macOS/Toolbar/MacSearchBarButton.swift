@@ -28,7 +28,7 @@ public struct MacSearchBarButton: View {
           .frame(width: 24, height: 24)
           .foregroundStyle(.iconGray)
 
-        Text(text.isEmpty ? "링크 제목으로 찾기" : text)
+        Text(text.isEmpty ? String(localized: "Search by title") : text)
           .font(.B1_SB)
           .foregroundStyle(text.isEmpty ? .caption3 : .text1)
 

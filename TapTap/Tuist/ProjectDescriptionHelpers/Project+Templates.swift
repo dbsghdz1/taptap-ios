@@ -26,6 +26,8 @@ extension Project {
     Project(
       name: name,
       options: .options(
+        defaultKnownRegions: ["en", "ko", "ja", "es", "zh-Hans", "zh-Hant", "Base"],
+        developmentRegion: "en",
         textSettings: .textSettings(
           indentWidth: 2,
           tabWidth: 2,

@@ -35,7 +35,7 @@ extension OnboardingTitleImage: View {
   public var body: some View {
     VStack(spacing: 0) {
       HStack(spacing: 8) {
-        Text(title.rawValue)
+        Text(NSLocalizedString(title.rawValue, comment: ""))
           .font(.H2)
           .foregroundStyle(.text1)
         if showPage {
@@ -48,7 +48,7 @@ extension OnboardingTitleImage: View {
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(.leading, 20)
       
-      Text(description.rawValue)
+      Text(NSLocalizedString(description.rawValue, comment: ""))
         .font(.C1)
         .foregroundStyle(.caption2)
         .frame(maxWidth: .infinity, alignment: .leading)

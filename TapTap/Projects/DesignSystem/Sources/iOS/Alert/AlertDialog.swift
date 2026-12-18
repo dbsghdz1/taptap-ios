@@ -24,17 +24,17 @@ public struct AlertDialog: View {
   /// 오른쪽 주요 액션 버튼 타입
   public enum ButtonType {
     case confirm(
-      title: String = "확인",
+      title: String = String(localized: "OK"),
       action: (() -> Void)? = nil
     )
     
     case delete(
-      title: String = "삭제",
+      title: String = String(localized: "Delete"),
       action: (() -> Void)? = nil
     )
     
     case move(
-      title: String = "나가기",
+      title: String = String(localized: "Leave"),
       action: (() -> Void)? = nil
     )
   }
@@ -50,7 +50,7 @@ public struct AlertDialog: View {
   public init(
     title: String,
     subtitle: String? = nil,
-    cancelTitle: String = "취소",
+    cancelTitle: String = String(localized: "Cancel"),
     onCancel: (() -> Void)? = nil,
     buttonType: ButtonType
   ) {
@@ -160,27 +160,27 @@ public extension AlertDialog {
       AlertDialog(
         title: "Title",
         subtitle: "subtitle",
-        onCancel: { print("취소") },
+        onCancel: { print(String(localized: "Cancel")) },
         buttonType: .confirm { print("") }
       )
       
       AlertDialog(
         title: "Title",
         subtitle: "subtitle",
-        onCancel: { print("취소") },
+        onCancel: { print(String(localized: "Cancel")) },
         buttonType: .delete { print("") }
       )
       
       AlertDialog(
         title: "Title",
         subtitle: "subtitle",
-        onCancel: { print("취소") },
+        onCancel: { print(String(localized: "Cancel")) },
         buttonType: .move { print("") }
       )
       
       AlertDialog(
         title: "Title",
-        onCancel: { print("취소") },
+        onCancel: { print(String(localized: "Cancel")) },
         buttonType: .delete { print("") }
       )
     }

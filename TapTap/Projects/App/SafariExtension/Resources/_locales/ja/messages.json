@@ -1,0 +1,29 @@
+{
+  "extension_name": {
+    "message": "TapTap"
+  },
+  "extension_description": {
+    "message": "Safariで読みながらハイライトやメモを残せます。"
+  },
+  "enabled": {
+    "message": "TapTapはオンです"
+  },
+  "hint": {
+    "message": "気になる文をダブルタップしてみましょう。"
+  },
+  "deleteNote": {
+    "message": "このハイライトを削除しますか？"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "placeholder": {
+    "message": "大切なことや考えを入力"
+  },
+  "warning": {
+    "message": "関連するメモも削除され、元に戻せません。"
+  }
+}

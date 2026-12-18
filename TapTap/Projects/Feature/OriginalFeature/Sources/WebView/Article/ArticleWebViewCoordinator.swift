@@ -1,3 +1,4 @@
+import Foundation
 //
 //  ArticleWebViewCoordinator.swift
 //  OriginalFeature
@@ -71,7 +72,7 @@ public final class ArticleWebViewCoordinator: NSObject, WKNavigationDelegate {
     DispatchQueue.main.async { [weak self] in
       guard let self else { return }
       self.parent.progress = 1.0
-      self.parent.onLoadEvent(.failed(message: "페이지를 불러올 수 없습니다."))
+      self.parent.onLoadEvent(.failed(message: String(localized: "Couldn’t load this page.")))
     }
   }
 }

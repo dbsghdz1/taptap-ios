@@ -130,7 +130,7 @@ public struct MyCategoryCollectionFeature {
           return .run { @MainActor send in
             try? swiftDataClient.category.setFavorite(id: categoryID, isFavorite: false)
             await send(.myCategoryGrid(.onAppear))
-            await send(.showToast("즐겨찾기를 해제했어요"))
+            await send(.showToast(String(localized: "Removed from favorites")))
           }
         }
 
@@ -143,7 +143,7 @@ public struct MyCategoryCollectionFeature {
         return .run { @MainActor send in
           try? swiftDataClient.category.setFavorite(id: categoryID, isFavorite: true)
           await send(.myCategoryGrid(.onAppear))
-          await send(.showToast("즐겨찾기에 추가했어요"))
+          await send(.showToast(String(localized: "Added to favorites")))
         }
 
       case .favoriteFullAlertCancelled:
@@ -165,7 +165,7 @@ public struct MyCategoryCollectionFeature {
           try? swiftDataClient.category.setFavorite(id: newID, isFavorite: true)
           analytics.track(UsageEvent.categoryFavoriteToggled(isFavorite: true))
           await send(.myCategoryGrid(.onAppear))
-          await send(.showToast("즐겨찾기에 추가했어요"))
+          await send(.showToast(String(localized: "Added to favorites")))
         }
       
       case let .fetchArticleResponse(articles):

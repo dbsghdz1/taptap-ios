@@ -25,7 +25,7 @@ extension MyCategoryCollectionView: View {
     ZStack {
       VStack(spacing: 0) {
         TopAppBarDefaultNoSearch(
-          title: "내 카테고리 모음",
+          title: String(localized: "My categories"),
           onTapBackButton: { store.send(.backButtonTapped) },
           onTapSettingButton: { store.send(.settingButtonTapped) }
         )
@@ -42,7 +42,7 @@ extension MyCategoryCollectionView: View {
               .foregroundStyle(.text1)
               .frame(maxWidth: .infinity, alignment: .leading)
             Spacer()
-            Text("\(store.allLinksCount)개")
+            Text(String(format: String(localized: "count.value"), String(describing: store.allLinksCount)))
               .font(.B1_M)
               .foregroundStyle(.caption1)
             Image(icon: Icon.chevronRight)
@@ -104,10 +104,10 @@ extension MyCategoryCollectionView: View {
         ZStack {
           Color.dim.ignoresSafeArea()
           AlertDialog(
-            title: "즐겨찾기 개수가 꽉 찼어요!",
-            subtitle: "이 카테고리를 즐겨찾기에 추가할까요?\n즐겨찾기는 최대 6개까지 추가할 수 있으며, 이 카테고리를 고정하면 가장 오래된 카테고리가 해제돼요",
+            title: String(localized: "Favorites are full"),
+            subtitle: String(localized: "Add this category? You can have six favorites. This will replace the oldest one."),
             onCancel: { store.send(.favoriteFullAlertCancelled) },
-            buttonType: .confirm(title: "추가", action: {
+            buttonType: .confirm(title: String(localized: "Add"), action: {
               store.send(.favoriteFullAlertConfirmed)
             })
           )
@@ -126,14 +126,14 @@ extension MyCategoryCollectionView: View {
         queue: .main
       ) { notification in
         let count = (notification.object as? [String: Int])?["deletedCount"] ?? 0
-        store.send(.showToast("\(count)개의 카테고리를 삭제했어요"))
+        store.send(.showToast(String(format: String(localized: "Categories deleted: %@"), String(describing: count))))
       }
       NotificationCenter.default.addObserver(
         forName: .categoryAdded,
         object: nil,
         queue: .main
       ) { _ in
-        store.send(.showToast("카테고리를 추가했어요"))
+        store.send(.showToast(String(localized: "Category added")))
       }
     }
     .overlay(alignment: .bottom) {

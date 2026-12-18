@@ -141,9 +141,9 @@ private extension LinkListView {
 
       MacPopup(
         normalImage: DesignSystemAsset.openWindow.swiftUIImage,
-        normalTitle: "링크 이동하기",
+        normalTitle: String(localized: "Move links"),
         dangerImage: DesignSystemAsset.trash.swiftUIImage,
-        dangerTitle: "링크 삭제하기",
+        dangerTitle: String(localized: "Delete link"),
         onNormalTap: {
           editMenuArticleID = nil
           onMoveTap(article)

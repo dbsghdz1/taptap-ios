@@ -100,7 +100,8 @@ final class ArticleReminderTimeTests: XCTestCase {
       ArticleReminderTime.text(
         for: date(2026, 12, 19, 20, 0),
         now: date(2026, 12, 14, 23, 0),
-        calendar: calendar
+        calendar: calendar,
+        locale: Locale(identifier: "ko_KR")
       ),
       "12월 19일(토) 오후 8시"
     )
@@ -111,7 +112,8 @@ final class ArticleReminderTimeTests: XCTestCase {
       ArticleReminderTime.text(
         for: date(2026, 12, 19, 20, 30),
         now: date(2026, 12, 14, 23, 0),
-        calendar: calendar
+        calendar: calendar,
+        locale: Locale(identifier: "ko_KR")
       ),
       "12월 19일(토) 오후 8:30"
     )
@@ -122,7 +124,8 @@ final class ArticleReminderTimeTests: XCTestCase {
       ArticleReminderTime.text(
         for: date(2027, 1, 3, 9, 0),
         now: date(2026, 12, 14, 23, 0),
-        calendar: calendar
+        calendar: calendar,
+        locale: Locale(identifier: "ko_KR")
       ),
       "2027년 1월 3일(일) 오전 9시"
     )

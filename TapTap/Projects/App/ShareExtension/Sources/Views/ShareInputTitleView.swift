@@ -44,7 +44,7 @@ extension ShareInputTitleView {
           .padding(.bottom, 8)
         inputTitleView
         Spacer()
-        MainButton("다음", isDisabled: isNextButtonDisabled) {
+        MainButton(String(localized: "Next"), isDisabled: isNextButtonDisabled) {
           nextButtonTapped()
         }
         .padding(.bottom, 16)
@@ -75,7 +75,7 @@ extension ShareInputTitleView {
         .padding(10)
         Spacer()
       }
-      Text("새 카테고리")
+      Text(String(localized: "New category"))
         .font(.H4_SB)
         .foregroundStyle(.text1)
       Spacer()
@@ -87,13 +87,13 @@ extension ShareInputTitleView {
   
   private var inputTitleView: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("카테고리명")
+      Text(String(localized: "Category name"))
         .font(.B2_SB)
         .foregroundStyle(.caption1)
       
       VStack(spacing: 4) {
         HStack(spacing: 8) {
-          TextField("카테고리명을 입력해주세요", text: $title)
+          TextField(String(localized: "Enter a category name"), text: $title)
             .focused($isTitleFieldFocused)
             .onChange(of: title) { _, newValue in
               if newValue.count > 14 {
@@ -103,7 +103,7 @@ extension ShareInputTitleView {
             .toolbar {
               ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("완료") {isTitleFieldFocused = false
+                Button(String(localized: "Done")) {isTitleFieldFocused = false
                 }
               }
             }
@@ -131,7 +131,7 @@ extension ShareInputTitleView {
       }
       
       if isDuplicate {
-        Text("이미 존재하는 카테고리명입니다.")
+        Text(String(localized: "This category already exists"))
           .font(.C3)
           .foregroundStyle(.danger)
           .padding(.leading, 6)

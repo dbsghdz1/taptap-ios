@@ -79,7 +79,7 @@ extension ArticleCard {
       
       Spacer()
       
-      Text(categoryName ?? "전체")
+      Text(categoryName ?? String(localized: "All"))
         .font(.B2_M)
         .foregroundStyle(.caption1)
         .padding(.vertical, 2)

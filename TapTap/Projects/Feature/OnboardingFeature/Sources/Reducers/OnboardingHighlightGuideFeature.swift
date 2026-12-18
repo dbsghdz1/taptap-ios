@@ -17,7 +17,7 @@ public struct OnboardingHighlightGuideFeature {
   @ObservableState
   public struct State: Equatable {
     var animationPhase: AnimationPhase = .onAppear
-    var headerTitle: String = "문장 하이라이트"
+    var headerTitle: String = String(localized: "Highlight a sentence")
     var pageCount: Int = 0
     var dragHandImageName: String = "OneFingerScroll"
     var dragProgress: CGFloat = 1.0
@@ -231,7 +231,7 @@ public struct OnboardingHighlightGuideFeature {
         
       case .tapHighlightGuideEvent:
         state.animationPhase = .tapHighlightEvent
-        state.headerTitle = "메모 입력하기"
+        state.headerTitle = String(localized: "Write a note")
         state.pageCount = 1
         state.visibleTapHighlightFirstTip = true
         return .none

@@ -57,7 +57,7 @@ struct ShareReminderPickerView: View {
         .padding(10)
         Spacer()
       }
-      Text("언제 알려 드릴까요?")
+      Text(String(localized: "When should we remind you?"))
         .font(.H4_SB)
         .foregroundStyle(.text1)
     }

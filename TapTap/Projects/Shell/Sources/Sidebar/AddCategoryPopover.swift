@@ -11,7 +11,7 @@ import AppKit
 import DesignSystem
 
 struct AddCategoryPopover: View {
-  var title: String = "카테고리 추가하기"
+  var title: String = String(localized: "Add category")
   @Binding var categoryName: String
   @Binding var selectedIconNumber: Int
   let isDuplicateName: Bool
@@ -71,7 +71,7 @@ struct AddCategoryPopover: View {
           .macHoverBackground(cornerRadius: 8, style: .continuous, normal: .clear, hovered: .n30)
       }
       .buttonStyle(.plain)
-      .accessibilityLabel("닫기")
+      .accessibilityLabel(String(localized: "Close"))
     }
     .padding(.leading, 20)
     .padding(.trailing, 10)
@@ -87,13 +87,13 @@ struct AddCategoryPopover: View {
   
   private var nameField: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("카테고리명")
+      Text(String(localized: "Category name"))
         .font(.B2_SB)
         .foregroundStyle(Color.caption1)
         .padding(.horizontal, 4)
       
       HStack(spacing: 8) {
-        TextField("카테고리명을 입력해주세요", text: $categoryName)
+        TextField(String(localized: "Enter a category name"), text: $categoryName)
           .textFieldStyle(.plain)
           .font(.B1_M)
           .foregroundStyle(Color.text1)
@@ -122,7 +122,7 @@ struct AddCategoryPopover: View {
       }
       
       if isDuplicateName {
-        Text("이미 존재하는 카테고리예요")
+        Text(String(localized: "This category already exists"))
           .font(.C2)
           .foregroundStyle(Color.danger)
           .padding(.horizontal, 4)
@@ -133,7 +133,7 @@ struct AddCategoryPopover: View {
   
   private var iconPicker: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("카테고리 아이콘")
+      Text(String(localized: "Category icon"))
         .font(.B2_SB)
         .foregroundStyle(Color.caption1)
         .padding(.horizontal, 4)
@@ -181,7 +181,7 @@ struct AddCategoryPopover: View {
       Spacer()
       
       Button(action: onSave) {
-        Text("확인")
+        Text(String(localized: "OK"))
           .font(.H4_SB)
           .foregroundStyle(canSave ? Color.textw : Color.caption2)
           .padding(.horizontal, 22)
@@ -291,7 +291,7 @@ private struct AddCategoryIconButton: View {
     }
     .buttonStyle(.plain)
     .shadow(color: Color.bgShadow3, radius: 3.54, x: 0, y: 0)
-    .accessibilityLabel("카테고리 아이콘 \(iconNumber)")
+    .accessibilityLabel(String(format: String(localized: "Category icon %@"), String(describing: iconNumber)))
   }
   
   private var backgroundColor: Color {

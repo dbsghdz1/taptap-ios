@@ -1,0 +1,29 @@
+{
+  "extension_name": {
+    "message": "TapTap"
+  },
+  "extension_description": {
+    "message": "在 Safari 中邊讀邊畫重點和做筆記。"
+  },
+  "enabled": {
+    "message": "TapTap 已開啟"
+  },
+  "hint": {
+    "message": "點兩下喜歡的句子。"
+  },
+  "deleteNote": {
+    "message": "刪除此重點？"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "remove": {
+    "message": "刪除"
+  },
+  "placeholder": {
+    "message": "記下重點或想法"
+  },
+  "warning": {
+    "message": "相關筆記也會一併刪除，且無法復原。"
+  }
+}

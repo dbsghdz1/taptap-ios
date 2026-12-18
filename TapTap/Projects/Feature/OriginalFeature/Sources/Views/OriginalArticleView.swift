@@ -87,12 +87,12 @@ extension OriginalArticleView {
           .font(.B1_SB)
           .foregroundStyle(.text1)
         
-        Text("네트워크 상태를 확인한 뒤 다시 시도해 주세요.")
+        Text(String(localized: "Check your connection and try again."))
           .font(.B2_M)
           .foregroundStyle(.caption3)
       }
       
-      MainButton("다시 시도") {
+      MainButton(String(localized: "Try again")) {
         progress = 0.0
         webViewLoadErrorMessage = nil
         webViewRetryID = UUID()

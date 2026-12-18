@@ -83,11 +83,11 @@ extension LinkDetailView: View {
           .onTapGesture { showAlertDialog = false }
         
         AlertDialog(
-          title: "해당 링크를 삭제할까요?",
-          subtitle: "삭제한 링크는 복구할 수 없어요",
-          cancelTitle: "취소",
+          title: String(localized: "Delete this link?"),
+          subtitle: String(localized: "Deleted links can’t be recovered."),
+          cancelTitle: String(localized: "Cancel"),
           onCancel: { showAlertDialog = false },
-          buttonType: .delete(title: "삭제") {
+          buttonType: .delete(title: String(localized: "Delete")) {
             showAlertDialog = false
             store.send(.deleteTapped)
           }
@@ -99,7 +99,7 @@ extension LinkDetailView: View {
         if(store.showToast) {
           AlertIconBanner(
             icon: Image(icon: Icon.badgeCheck),
-            title: "링크를 수정했어요",
+            title: String(localized: "Link updated"),
             iconColor: .badgeColor
           )
           .zIndex(1)
@@ -138,7 +138,7 @@ extension LinkDetailView: View {
         // 편집중 일때
         if store.isEditingTitle || titleFocused {
           TextField(
-            "제목",
+            String(localized: "Title"),
             text: Binding(
               get: { store.editedTitle },
               set: { store.send(.titleChanged($0)) }
@@ -183,7 +183,7 @@ extension LinkDetailView: View {
       // 정보 섹션
       VStack(alignment: .leading, spacing: 12) {
         ArticleInfoItem(icon: Icon.calendar, text: store.link.createAt.formattedKoreanDate())
-        ArticleInfoItem(icon: Icon.tag, text: store.link.category?.categoryName ?? "전체")
+        ArticleInfoItem(icon: Icon.tag, text: store.link.category?.categoryName ?? String(localized: "All"))
         reminderInfoRow
       }
     }
@@ -214,8 +214,8 @@ extension LinkDetailView: View {
   }
   
   private var reminderRowText: String {
-    guard let date = store.reminderDate else { return "알림 받기" }
-    return "\(ArticleReminderTime.text(for: date, now: Date())) 알림"
+    guard let date = store.reminderDate else { return String(localized: "Set reminder") }
+    return String(format: String(localized: "Reminder: %@"), String(describing: ArticleReminderTime.text(for: date, now: Date())))
   }
   
   private var reminderSheetHeight: CGFloat {
@@ -228,7 +228,7 @@ extension LinkDetailView: View {
   
   private var reminderSheet: some View {
     VStack(spacing: 0) {
-      SheetHeader(title: "언제 알려 드릴까요?") {
+      SheetHeader(title: String(localized: "When should we remind you?")) {
         store.send(.reminderPickerDismissed)
       }
       ReminderPicker(
@@ -253,7 +253,7 @@ extension LinkDetailView: View {
         articleImage
         
         VStack(alignment: .leading, spacing: 4) {
-          Text("원문 보기 및 수정하기")
+          Text(String(localized: "View original and edit"))
             .font(.B1_M)
             .foregroundStyle(.text1)
             .lineLimit(1)

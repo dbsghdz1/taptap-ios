@@ -24,7 +24,7 @@ extension EditCategoryView: View {
   public var body: some View {
     VStack(spacing: 0) {
       TopAppBarDefaultRightIconx(
-        title: "카테고리 수정하기",
+        title: String(localized: "Edit category"),
         onTapBackButton: { store.send(.backButtonTapped) }
       )
       CategoryGridView(
@@ -35,7 +35,7 @@ extension EditCategoryView: View {
       )
       .padding(.bottom, 10)
       MainButton(
-        "수정하기",
+        String(localized: "Edit"),
         isDisabled: store.selectedCategory == nil,
         hasGradient: true
       ) {
@@ -50,7 +50,7 @@ extension EditCategoryView: View {
         object: nil,
         queue: .main
       ) { _ in
-        store.send(.showToast("카테고리를 수정했어요"))
+        store.send(.showToast(String(localized: "Category updated")))
       }
     }
     .overlay(alignment: .bottom) {

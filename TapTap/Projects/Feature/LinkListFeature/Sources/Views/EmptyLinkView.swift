@@ -18,7 +18,7 @@ struct EmptyLinkView: View {
         .aspectRatio(contentMode: .fit)
         .frame(width: 120, height: 120)
       
-      Text("아직 저장한 링크가 없어요")
+      Text(String(localized: "No saved links yet"))
         .font(.B1_M)
         .foregroundStyle(.caption3)
       

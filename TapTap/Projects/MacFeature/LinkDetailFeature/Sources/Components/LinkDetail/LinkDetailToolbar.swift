@@ -26,7 +26,7 @@ struct LinkDetailToolbar: View {
       
       LinkDetailToolbarButton(horizontalPadding: 14, action: onOpenOriginalLink) {
         Label {
-          Text("링크 원문보기")
+          Text(String(localized: "View original"))
             .font(.B1_M)
             .foregroundStyle(.text1)
         } icon: {

@@ -1,3 +1,4 @@
+import Foundation
 //
 //  LinkDetailDeleteTarget.swift
 //  MacLinkDetailFeature
@@ -14,22 +15,22 @@ enum LinkDetailDeleteTarget: Equatable {
   var alertTitle: String {
     switch self {
     case .article:
-      return "이 링크를 삭제할까요?"
+      return String(localized: "Delete this link?")
     case .highlight:
-      return "해당 하이라이트를 삭제할까요?"
+      return String(localized: "Delete this highlight?")
     case .comment:
-      return "해당 메모를 삭제할까요?"
+      return String(localized: "Delete this note?")
     }
   }
 
   var alertMessage: String {
     switch self {
     case .article:
-      return "삭제한 링크는 복구할 수 없어요"
+      return String(localized: "Deleted links can’t be recovered.")
     case .highlight:
-      return "메모도 함께 삭제되며, 삭제한 하이라이트는 복구할 수 없어요"
+      return String(localized: "This also deletes its notes. You can’t undo this.")
     case .comment:
-      return "삭제된 메모는 복구할 수 없어요"
+      return String(localized: "Deleted notes can’t be recovered.")
     }
   }
 }

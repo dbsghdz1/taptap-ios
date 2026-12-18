@@ -52,7 +52,7 @@ extension ArticleListView: View {
             } label: {
               ArticleCard(
                 title: article.title,
-                categoryName: article.category?.categoryName ?? "전체",
+                categoryName: article.category?.categoryName ?? String(localized: "All"),
                 imageURL: article.imageURL ?? "notImage",
                 linkURL: article.urlString,
                 dateString: article.createAt.formattedKoreanDate()

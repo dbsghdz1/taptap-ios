@@ -37,7 +37,7 @@ extension ReadyExistSheetView {
         .frame(height: 109)
         .padding(.bottom, 19)
 
-        MainButton("앱으로 바로가기") {
+        MainButton(String(localized: "Open TapTap")) {
           NotificationCenter.default.post(name: .openAppAndCloseExtension, object: nil)
         }
         .buttonStyle(.plain)
@@ -49,7 +49,7 @@ extension ReadyExistSheetView {
   }
   
   private var headerView: some View {
-    Text("저장된 링크는 앱에서 수정이 가능해요")
+    Text(String(localized: "Edit saved links in the app"))
       .font(.B1_SB)
       .foregroundStyle(.text1)
       .frame(height: 34)

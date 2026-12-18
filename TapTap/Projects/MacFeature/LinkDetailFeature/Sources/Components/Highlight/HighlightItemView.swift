@@ -32,11 +32,11 @@ struct HighlightItemView: View {
       newCommentEditor
     }
     .contextMenu {
-      Button("메모 추가하기") {
+      Button(String(localized: "Add note")) {
         onAddComment(highlight)
       }
 
-      Button("삭제하기", role: .destructive) {
+      Button(String(localized: "Delete"), role: .destructive) {
         onDeleteHighlight(highlight.id)
       }
     }

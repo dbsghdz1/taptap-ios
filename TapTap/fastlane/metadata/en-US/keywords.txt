@@ -1,0 +1,1 @@
+highlight,web highlighter,underline,save quotes,clips,bookmark,read later,Safari,reading list,notes

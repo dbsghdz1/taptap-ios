@@ -31,12 +31,12 @@ public extension SearchView {
       
       VStack(spacing: 20) {
         HStack(spacing: 0) {
-          Text("'\(viewModel.query)' 관련 결과 ")
+          Text(String(format: String(localized: "Results for “%@”:"), String(describing: viewModel.query)))
           
           Text("\(viewModel.filteredResults.count)")
             .foregroundStyle(.bl6)
           
-          Text("개")
+          Text(String(localized: "count.unit"))
           
           Spacer()
           

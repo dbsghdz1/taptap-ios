@@ -55,7 +55,7 @@ public struct LinkMovePopover: View {
 private extension LinkMovePopover {
   var header: some View {
     HStack(spacing: 0) {
-      Text("카테고리 이동하기")
+      Text(String(localized: "Change category"))
         .font(.B1_SB)
         .foregroundStyle(.text1)
       
@@ -85,7 +85,7 @@ private extension LinkMovePopover {
     ScrollView(showsIndicators: false) {
       VStack(spacing: 0) {
         categoryRow(
-          title: "전체",
+          title: String(localized: "All"),
           icon: Image(icon: Icon.linkMac).renderingMode(.template),
           isSelected: selectedCategory == nil
         ) {
@@ -117,7 +117,7 @@ private extension LinkMovePopover {
         onSelect(selectedCategory)
         onDismiss()
       } label: {
-        Text("확인")
+        Text(String(localized: "OK"))
           .font(.B1_SB)
           .foregroundStyle(.textw)
           .frame(width: 68, height: 46)

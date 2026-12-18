@@ -35,7 +35,7 @@ public struct SelectBottomSheet: View {
     selectButtonTapped: @escaping () -> Void,
     dismissButtonTapped: @escaping () -> Void,
     selectedCategory: String?,
-    buttonTitle: String = "선택하기"
+    buttonTitle: String = String(localized: "Select")
   ) {
     self.sheetTitle = sheetTitle
     self.items = items
@@ -74,7 +74,7 @@ extension SelectBottomSheet {
           LazyVStack {
             ForEach(items) { item in
               SelectBottomSheetItem(
-                title: item.title,
+                title: item.title == "전체" ? String(localized: "All") : item.title,
                 isSelected: item.title == selectedCategory,
                 action: { categoryButtonTapped(item.title) }
               )
@@ -101,7 +101,7 @@ extension SelectBottomSheet {
 
 #Preview {
   SelectBottomSheet(
-    sheetTitle: "카테고리 필터",
+    sheetTitle: String(localized: "Filter by category"),
     items: [
       .init(id: UUID(), title: "1"),
       .init(id: UUID(), title: "2"),
@@ -111,7 +111,7 @@ extension SelectBottomSheet {
     selectButtonTapped: {},
     dismissButtonTapped: {},
     selectedCategory: "2",
-    buttonTitle: "이동하기"
+    buttonTitle: String(localized: "Move")
   )
 }
 #endif

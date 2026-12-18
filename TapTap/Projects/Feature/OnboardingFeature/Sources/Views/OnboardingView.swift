@@ -33,7 +33,7 @@ extension OnboardingView: View {
       
       Spacer()
       
-      MainButton("시작하기", hasGradient: true) {
+      MainButton(String(localized: "Get started"), hasGradient: true) {
         store.send(.startButtonTapped)
       }
       .buttonStyle(.plain)

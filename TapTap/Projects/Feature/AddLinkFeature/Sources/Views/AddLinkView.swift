@@ -26,15 +26,15 @@ extension AddLinkView: View {
   public var body: some View {
     ZStack(alignment: .topLeading) {
       VStack(spacing: 8) {
-        TopAppBarDefaultRightIconx(title: "링크 추가하기") {
+        TopAppBarDefaultRightIconx(title: String(localized: "Add link")) {
           store.send(.backGestureSwiped)
         }
         
         JNTextFieldLink(
           text: $store.linkURL.sending(\.setLinkURL),
           style: $store.textFieldStyle.sending(\.setTextFieldStyle),
-          placeholder: "링크를 입력해주세요",
-          header: "추가할 링크",
+          placeholder: String(localized: "Enter a valid link"),
+          header: String(localized: "Link to add"),
           isValidURL: $isValidURL
         )
         .focused($isFocused)
@@ -107,11 +107,11 @@ extension AddLinkView: View {
         ZStack {
           Color.dim.ignoresSafeArea()
           AlertDialog(
-            title: "링크 추가를 중단할까요?",
-            subtitle: "페이지를 나가면 링크가 저장되지 않아요",
-            cancelTitle: "취소",
+            title: String(localized: "Stop adding this link?"),
+            subtitle: String(localized: "If you leave, this link won’t be saved."),
+            cancelTitle: String(localized: "Cancel"),
             onCancel: { store.send(.confirmAlertDismissed) },
-            buttonType: .move(title: "나가기") {
+            buttonType: .move(title: String(localized: "Leave")) {
               store.send(.confirmAlertConfirmButtonTapped)
             }
           )
@@ -121,8 +121,8 @@ extension AddLinkView: View {
     .overlay(alignment: .bottom) {
       if store.showToast {
         AlertBanner(
-          text: "이미 저장된 링크예요",
-          style: .action(title: "보러가기") {
+          text: String(localized: "Link already saved"),
+          style: .action(title: String(localized: "View")) {
             store.send(.showArticleButtonTapped)
           })
           .padding(.horizontal, 20)

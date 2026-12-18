@@ -1,0 +1,29 @@
+{
+  "extension_name": {
+    "message": "탭탭"
+  },
+  "extension_description": {
+    "message": "Safari에서 글을 읽으며 바로 하이라이트와 메모를 남겨보세요"
+  },
+  "enabled": {
+    "message": "탭탭이 켜져 있어요"
+  },
+  "hint": {
+    "message": "글을 읽다가 마음에 드는 문장을 두 번 탭해 보세요."
+  },
+  "deleteNote": {
+    "message": "이 하이라이트를 삭제할까요?"
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "remove": {
+    "message": "삭제"
+  },
+  "placeholder": {
+    "message": "중요한 내용이나 생각을 입력해보세요"
+  },
+  "warning": {
+    "message": "딸린 메모도 함께 삭제되며 복구할 수 없어요."
+  }
+}

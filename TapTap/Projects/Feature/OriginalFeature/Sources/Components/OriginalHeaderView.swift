@@ -38,7 +38,7 @@ struct OriginalHeaderView: View {
 extension OriginalHeaderView {
   var body: some View {
     ZStack {
-      Text(headerType == .edit ? "수정 모드" : "원문 보기 모드")
+      Text(headerType == .edit ? String(localized: "Edit mode") : String(localized: "Reading mode"))
         .font(.H4_SB)
         .foregroundStyle(.text1)
       HStack {
@@ -62,7 +62,7 @@ extension OriginalHeaderView {
             onEditTapped?()
           }
         } label: {
-          Text(headerType == .edit ? "완료" : "수정하기")
+          Text(headerType == .edit ? String(localized: "Done") : String(localized: "Edit"))
             .font(.B2_SB)
             .foregroundStyle(.textw)
             .padding(.horizontal, 16)

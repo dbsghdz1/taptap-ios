@@ -29,8 +29,8 @@ extension FirstParnassusView: View {
           .foregroundStyle(.n40)
         
         Group {
-          Text("스크롤을 멈추고 눈에 들어온 한 문장을 표시하는, 그")
-          Text("작은 행동이 정보를 지식으로 바꾸는 시작점이 됩니다.")
+          Text(String(localized: "Pause to highlight a sentence that catches your eye."))
+          Text(String(localized: "That’s how information becomes knowledge."))
         }
         .font(.B1_M_HL)
         .foregroundStyle(.text1)

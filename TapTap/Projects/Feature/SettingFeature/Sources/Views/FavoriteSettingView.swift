@@ -28,12 +28,12 @@ extension FavoriteSettingView {
     ZStack {
       Color.background.ignoresSafeArea()
       VStack(spacing: 16) {
-        TopAppBarDefaultRightIconx(title: "즐겨찾기 설정하기") {
+        TopAppBarDefaultRightIconx(title: String(localized: "Set up favorites")) {
           store.send(.backButtonTapped)
         }
         
         VStack(spacing: 30) {
-          Text("탭탭을 즐겨찾기 설정하여\n더 쉽게 공유할 수 있어요!")
+          Text(String(localized: "Add TapTap to favorites for easier sharing."))
             .font(.B1_M)
             .foregroundStyle(.caption1)
             .multilineTextAlignment(.center)
@@ -62,7 +62,7 @@ extension FavoriteSettingView {
               }
               .padding(14)
             } else {
-              Text("동영상을 불러올 수 없어요")
+              Text(String(localized: "Couldn’t load the video"))
                 .font(.B1_M)
                 .foregroundStyle(.caption1)
             }

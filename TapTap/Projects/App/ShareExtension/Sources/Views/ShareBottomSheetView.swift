@@ -34,7 +34,7 @@ extension ShareBottomSheetView {
           Spacer()
           ReminderRowLink
             .padding(.bottom, 12)
-          MainButton("저장") {
+          MainButton(String(localized: "Save")) {
             saveAction(selectedCategory)
           }
           .padding(.bottom, 16)
@@ -51,7 +51,7 @@ extension ShareBottomSheetView {
   
   private var HeaderView: some View {
     HStack {
-      Text("카테고리 선택해주세요")
+      Text(String(localized: "Choose a category"))
         .font(.B1_SB)
         .foregroundStyle(.text1)
       Spacer()
@@ -67,7 +67,7 @@ extension ShareBottomSheetView {
               .foregroundStyle(.bl6)
               .padding(.leading, 10)
             
-            Text("새 카테고리")
+            Text(String(localized: "New category"))
               .font(.B2_SB)
               .foregroundStyle(.bl6)
               .padding(.trailing, 16)
@@ -98,7 +98,7 @@ extension ShareBottomSheetView {
     ScrollView(.horizontal, showsIndicators: false) {
       LazyHStack(spacing: 16) {
         CategoryButton(
-          title: "전체",
+          title: String(localized: "All"),
           icon: "primaryCategoryIcon16",
           isOn: Binding(
             get: { self.selectedCategory == nil},

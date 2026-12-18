@@ -150,7 +150,7 @@ private extension AddLinkView {
     let normalizedURLString = normalizedURLString(from: linkURL)
     
     guard isValidURLString(normalizedURLString), let url = URL(string: normalizedURLString) else {
-      showStatus("올바른 링크를 입력해주세요", isError: true)
+      showStatus(String(localized: "Enter a valid link"), isError: true)
       return
     }
     
@@ -183,7 +183,7 @@ private extension AddLinkView {
       isDuplicateLinkToastPresented = false
       onSave(article)
     } catch {
-      showStatus("링크를 불러올 수 없어요", isError: true)
+      showStatus(String(localized: "Couldn’t load the link"), isError: true)
     }
   }
   

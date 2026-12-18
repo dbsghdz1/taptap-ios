@@ -10,8 +10,8 @@ import Foundation
 extension Date {
   private static let koreanDateFormatter: DateFormatter = {
     let formatter = DateFormatter()
-    formatter.dateFormat = "yyyy년 MM월 dd일"
-    formatter.locale = Locale(identifier: "ko_KR")
+    formatter.setLocalizedDateFormatFromTemplate("yMMMd")
+    formatter.locale = .current
     return formatter
   }()
   

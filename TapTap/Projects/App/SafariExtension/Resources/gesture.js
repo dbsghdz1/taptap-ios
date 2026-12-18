@@ -122,7 +122,7 @@ TapTap.gesture = {
 
         if (hasMemos) {
           TapTap.customAlert.show(
-            "삭제한 메모는 복구할 수 없어요",
+            browser.i18n.getMessage('warning'),
             () => {
               deleteHighlightAndMemos();
             }

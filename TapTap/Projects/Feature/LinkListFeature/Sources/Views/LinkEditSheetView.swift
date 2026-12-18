@@ -16,16 +16,16 @@ struct LinkEditSheetView: View {
   
   var body: some View {
     VStack(spacing: 10) {
-      SheetHeader(title: "링크 편집") {
+      SheetHeader(title: String(localized: "Edit links")) {
         store.send(.dismissButtonTapped)
       }
       
       VStack(spacing: 24) {
-        ActionSheetButton(icon: Icon.moveThin, title: "이동하기") {
+        ActionSheetButton(icon: Icon.moveThin, title: String(localized: "Move")) {
           store.send(.moveButtonTapped)
         }
         
-        ActionSheetButton(icon: Icon.trash, title: "삭제하기", style: .danger) {
+        ActionSheetButton(icon: Icon.trash, title: String(localized: "Delete"), style: .danger) {
           store.send(.deleteButtonTapped)
         }
       }

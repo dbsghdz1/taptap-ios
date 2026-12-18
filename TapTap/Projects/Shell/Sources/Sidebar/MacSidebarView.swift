@@ -177,7 +177,7 @@ public struct MacSidebarView: View {
           let rect = proxy[anchor]
 
           SidebarCategoryMorePopup(
-            favoriteTitle: category.isFavorite ? "즐겨찾기에서 제거하기" : "즐겨찾기에 추가하기",
+            favoriteTitle: category.isFavorite ? String(localized: "Remove from favorites") : String(localized: "Add to favorites.즐겨찾기에 추가하기"),
             onToggleFavorite: {
               presentedMenuCategoryID = nil
               onToggleCategoryFavorite(categoryID)

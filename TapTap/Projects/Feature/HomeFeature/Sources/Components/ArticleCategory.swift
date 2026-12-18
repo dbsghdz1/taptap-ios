@@ -16,7 +16,7 @@ public struct ArticleCategory: Identifiable, Hashable {
   }
   
   public static let mock: [ArticleCategory] = [
-    .init(name: "전체"),
+    .init(name: String(localized: "All")),
     .init(name: "정치"),
     .init(name: "경제"),
     .init(name: "사회"),

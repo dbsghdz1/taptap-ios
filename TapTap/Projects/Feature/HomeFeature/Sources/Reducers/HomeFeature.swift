@@ -120,7 +120,7 @@ public struct HomeFeature {
         }
         
         state.alertBanner = .init(
-          text: "복사한 링크 바로 추가하기",
+          text: String(localized: "Add copied link"),
           message: copiedText
         )
         state.copiedLink = copiedText

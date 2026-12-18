@@ -74,11 +74,11 @@ struct AppFeature {
       case .updateCheckResult(let result):
         if result {
           state.alert = AlertState {
-            TextState("업데이트 필요")
+            TextState(String(localized: "Update required"))
           } actions: {
-            ButtonState(action: .openAppStore) { TextState("업데이트하기") }
+            ButtonState(action: .openAppStore) { TextState(String(localized: "Update")) }
           } message: {
-            TextState("새로운 버전이 있습니다.\n업데이트 후 다시 이용해주세요.")
+            TextState(String(localized: "Update to the latest version to continue."))
           }
           return .none
         } else {

@@ -47,7 +47,7 @@ extension Article: ArticleDisplayable {
 extension DateFormatter {
   public static let articleDateFormatter: DateFormatter = {
     let formatter = DateFormatter()
-    formatter.dateFormat = "yyyy년 M월 d일"
+    formatter.setLocalizedDateFormatFromTemplate("yMMMd")
     return formatter
   }()
 }

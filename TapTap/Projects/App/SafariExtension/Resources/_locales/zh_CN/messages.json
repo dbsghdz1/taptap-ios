@@ -1,0 +1,29 @@
+{
+  "extension_name": {
+    "message": "TapTap"
+  },
+  "extension_description": {
+    "message": "在 Safari 中边读边标注和记笔记。"
+  },
+  "enabled": {
+    "message": "TapTap 已开启"
+  },
+  "hint": {
+    "message": "轻点两下喜欢的句子。"
+  },
+  "deleteNote": {
+    "message": "删除此标注？"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "remove": {
+    "message": "删除"
+  },
+  "placeholder": {
+    "message": "记下重点或想法"
+  },
+  "warning": {
+    "message": "相关笔记也会一并删除，且无法恢复。"
+  }
+}

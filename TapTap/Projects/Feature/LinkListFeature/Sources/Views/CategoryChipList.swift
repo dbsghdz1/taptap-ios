@@ -43,7 +43,7 @@ extension CategoryChipList: View {
           ForEach(store.categories, id: \.categoryName) { category in
             let isOn = store.selectedCategory?.categoryName == category.categoryName
             ChipButton(
-              title: category.categoryName,
+              title: category.categoryName == "전체" ? String(localized: "All") : category.categoryName,
               style: .soft,
               isOn: .constant(isOn)
             ) {

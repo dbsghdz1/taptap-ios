@@ -1,0 +1,29 @@
+{
+  "extension_name": {
+    "message": "TapTap"
+  },
+  "extension_description": {
+    "message": "Resalta texto y toma notas mientras lees en Safari."
+  },
+  "enabled": {
+    "message": "TapTap está activo"
+  },
+  "hint": {
+    "message": "Toca dos veces una frase que te guste."
+  },
+  "deleteNote": {
+    "message": "¿Eliminar este resaltado?"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "remove": {
+    "message": "Eliminar"
+  },
+  "placeholder": {
+    "message": "Anota una idea o un punto clave"
+  },
+  "warning": {
+    "message": "También se eliminarán las notas asociadas y no se podrán recuperar."
+  }
+}

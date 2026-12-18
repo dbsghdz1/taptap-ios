@@ -22,7 +22,7 @@ extension AddMemoView {
   var body: some View {
     ZStack(alignment: .topLeading) {
       if text.isEmpty && !isFocused {
-        Text("추가할 메모를 입력해주세요")
+        Text(String(localized: "Write a note"))
           .font(.B1_M_HL)
           .foregroundStyle(.caption2)
           .padding(.leading, 16)
@@ -43,7 +43,7 @@ extension AddMemoView {
         .toolbar {
           ToolbarItemGroup(placement: .keyboard) {
             Spacer()
-            Button("완료") {
+            Button(String(localized: "Done")) {
               isFocused = false
               onDone()
             }

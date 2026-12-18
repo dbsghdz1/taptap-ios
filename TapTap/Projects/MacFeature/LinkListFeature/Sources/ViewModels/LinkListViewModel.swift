@@ -187,11 +187,11 @@ public final class LinkListViewModel {
   public var categoryTitle: String {
     switch activeContext {
     case .allLinks:
-      return "전체"
+      return String(localized: "All")
     case let .category(id):
-      return categories.first { $0.id == id }?.categoryName ?? "전체"
+      return categories.first { $0.id == id }?.categoryName ?? String(localized: "All")
     case .article:
-      return "전체"
+      return String(localized: "All")
     }
   }
 
@@ -536,7 +536,7 @@ public final class LinkListViewModel {
 
   public func showArticleDeleteToast(title: String) {
     articleDeleteToastDismissTask?.cancel()
-    articleDeleteToast = ArticleDeleteToastState(message: "'\(title)'을 삭제했어요")
+    articleDeleteToast = ArticleDeleteToastState(message: String(format: String(localized: "Deleted “%@”"), String(describing: title)))
 
     articleDeleteToastDismissTask = Task {
       try? await Task.sleep(for: .seconds(3))
@@ -624,11 +624,11 @@ private extension LinkListViewModel {
   func title(for context: OpenedLinkTab.Context) -> String {
     switch context {
     case .allLinks:
-      return "모두 보기"
+      return String(localized: "View all")
     case let .category(id):
-      return categories.first { $0.id == id }?.categoryName ?? "전체"
+      return categories.first { $0.id == id }?.categoryName ?? String(localized: "All")
     case let .article(id):
-      return articles.first { $0.id == id }?.title ?? "링크"
+      return articles.first { $0.id == id }?.title ?? String(localized: "Links")
     }
   }
 
@@ -680,7 +680,7 @@ private extension LinkListViewModel {
   }
 
   func categoryName(for category: CategoryItem?) -> String {
-    category?.categoryName ?? "전체"
+    category?.categoryName ?? String(localized: "All")
   }
 
   func saveChanges(onSuccess: () -> Void) {

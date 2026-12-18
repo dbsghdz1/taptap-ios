@@ -27,27 +27,27 @@ public struct HighlightEditFeature {
     var title: String {
       switch context {
       case .highlight:
-        return "하이라이트 편집"
+        return String(localized: "Edit highlight")
       case .comment:
-        return "하이라이트 메모 편집"
+        return String(localized: "Edit note")
       }
     }
     
     var alertTitle: String {
       switch context {
       case .highlight:
-        return "해당 하이라이트 삭제할까요?"
+        return String(localized: "Delete this highlight?")
       case .comment:
-        return "해당 메모를 삭제할까요?"
+        return String(localized: "Delete this note?")
       }
     }
     
     var alertSubTitle: String {
       switch context {
       case .highlight:
-        return "메모도 함께 삭제 되며,\n삭제한 하이라이트는 복구할 수 없어요"
+        return String(localized: "This also deletes its notes. You can’t undo this.")
       case .comment:
-        return "삭제한 메모는 복구할 수 없어요"
+        return String(localized: "Deleted notes can’t be recovered.")
       }
     }
   }

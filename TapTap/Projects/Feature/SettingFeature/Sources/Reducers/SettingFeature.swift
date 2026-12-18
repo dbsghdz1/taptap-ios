@@ -73,15 +73,15 @@ public struct SettingFeature {
       case .privacyPolicyTapped:
         analytics.track(UsageEvent.settingRowTapped(row: "privacy_policy"))
         return .send(.delegate(.route(.policyDetail(
-          title: "개인정보 처리방침",
+          title: String(localized: "Privacy policy"),
           text: Constants.AppInfo.privacyPolicy
         ))))
         
       case .termsOfServiceTapped:
         analytics.track(UsageEvent.settingRowTapped(row: "terms_of_service"))
         return .send(.delegate(.route(.policyDetail(
-          title: "서비스 이용약관",
-          text: Constants.AppInfo.privacyPolicy
+          title: String(localized: "Terms of use"),
+          text: Constants.AppInfo.termsOfService
         ))))
         
       case .openSourceTapped:

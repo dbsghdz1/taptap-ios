@@ -43,7 +43,7 @@ extension OnboardingHighlightGuideView: View {
         
         VStack(alignment: .leading, spacing: 6) {
           HStack(spacing: 0) {
-            Text("나의 하이라이트가 쌓일수록, ")
+            Text(String(localized: "As your highlights grow,"))
               .overlay {
                 GeometryReader { geometry in
                   if store.state.visibleDrag {
@@ -80,7 +80,7 @@ extension OnboardingHighlightGuideView: View {
               }
               .zIndex(2)
             
-            Text("글은 단순한 읽을거리가")
+            Text(String(localized: "what you read becomes"))
               .onTapGesture {
                 store.send(.tapHighlightEvent)
               }
@@ -101,7 +101,7 @@ extension OnboardingHighlightGuideView: View {
           .overlay(alignment: .top) {
             GeometryReader { geometry in
               if store.state.visibleDragFirstTip {
-                OnboardingToolTipBoxBottom(text: "해당 문장이 드래그 돼요")
+                OnboardingToolTipBoxBottom(text: String(localized: "The sentence is selected"))
                   .frame(maxWidth: .infinity)
                   .offset(y: geometry.size.height - 80)
                   .animation(.easeOut(duration: 0.3), value: store.state.visibleDragFirstTip)
@@ -109,7 +109,7 @@ extension OnboardingHighlightGuideView: View {
               
               if store.state.visibleDragSecondTip {
                 OnboardingToolTipBoxBottom(
-                  text: "드래그를 통해 하이라이트 부분을\n수정할 수 있어요",
+                  text: String(localized: "Drag to adjust the selection"),
                   multilineTextAlignment: .center
                 )
                 .frame(maxWidth: .infinity)
@@ -120,7 +120,7 @@ extension OnboardingHighlightGuideView: View {
           }
           .frame(maxWidth: .infinity)
           
-          Text("아니라 나만의 데이터가 됩니다.")
+          Text(String(localized: "your own library."))
             .onTapGesture {
               store.send(.tapHighlightEvent)
             }
@@ -175,7 +175,7 @@ extension OnboardingHighlightGuideView: View {
         .overlay(alignment: .top) {
           GeometryReader { geometry in
             if store.state.visibleFirstTip {
-              OnboardingToolTipBox(text: "하이라이트 치는 방법을 배워볼게요")
+              OnboardingToolTipBox(text: String(localized: "Let’s try highlighting"))
                 .frame(maxWidth: .infinity)
                 .offset(y: geometry.size.height + 6)
                 .animation(.easeInOut(duration: 0.3), value: store.state.visibleFirstTip)
@@ -183,7 +183,7 @@ extension OnboardingHighlightGuideView: View {
             
             if store.state.visibleSecondTip {
               OnboardingToolTipBox(
-                text: "하이라이트 치고 싶은 부분을\n'두 번' 탭해요",
+                text: String(localized: "Double-tap the text you want to highlight"),
                 multilineTextAlignment: .center
               )
               .frame(maxWidth: .infinity)
@@ -208,7 +208,7 @@ extension OnboardingHighlightGuideView: View {
             
             if store.state.visibleSelectColorFirstTip {
               OnboardingToolTipBox(
-                text: "색상을 선택하여\n수정된 범위를 하이라이트해요",
+                text: String(localized: "Choose a color to highlight the selection"),
                 multilineTextAlignment: .center
               )
               .frame(maxWidth: .infinity)
@@ -218,7 +218,7 @@ extension OnboardingHighlightGuideView: View {
             
             if store.state.visibleTapHighlightFirstTip {
               OnboardingToolTipBox(
-                text: "하이라이트 된 문장을 '한 번' 탭하여\n툴팁을 꺼내요",
+                text: String(localized: "Tap the highlight once to show the tools"),
                 multilineTextAlignment: .center
               )
               .frame(maxWidth: .infinity)
@@ -228,7 +228,7 @@ extension OnboardingHighlightGuideView: View {
             
             if store.state.visibleMemoFirstTip {
               OnboardingToolTipBox(
-                text: "'메모 아이콘'을 선택하여\n하이라이트에 메모를 남겨요",
+                text: String(localized: "Tap the note icon to add a note"),
                 multilineTextAlignment: .center
               )
               .frame(maxWidth: .infinity)
@@ -316,7 +316,7 @@ extension OnboardingHighlightGuideView: View {
               .opacity(store.state.visibleMemoChip ? 0 : 1)
               .overlay {
                 if store.state.visibleMemoChip {
-                  MainButton("완료") {
+                  MainButton(String(localized: "Done")) {
                     store.send(.nextButtonTapped)
                   }
                   .buttonStyle(.plain)
@@ -341,7 +341,7 @@ extension OnboardingHighlightGuideView: View {
           Spacer()
             .frame(height: 320)
           
-          Text("하이라이트 문장을 읽고 중요한 것들에 대한 메모\n를 동시에 남겨요.")
+          Text(String(localized: "Write down what matters as you revisit your highlights."))
             .font(.B1_M_HL)
             .foregroundStyle(.text1)
             .multilineTextAlignment(.leading)
@@ -353,7 +353,7 @@ extension OnboardingHighlightGuideView: View {
             .overlay {
               GeometryReader { geometry in
                 if store.state.visibleMemoBox {
-                  OnboardingToolTipBox(text: "원하는 메모를 입력하면")
+                  OnboardingToolTipBox(text: String(localized: "When you write a note,"))
                     .frame(maxWidth: .infinity)
                     .offset(y: geometry.size.height - 32)
                     .animation(.easeInOut(duration: 0.8), value: store.state.visibleMemoBox)
@@ -376,7 +376,7 @@ extension OnboardingHighlightGuideView: View {
             .overlay {
               GeometryReader { geometry in
                 if store.state.visibleMemoChip {
-                  OnboardingToolTipBox(text: "해당 메모 하단에 메모칩이 생성돼요")
+                  OnboardingToolTipBox(text: String(localized: "a tag appears below it"))
                     .frame(maxWidth: .infinity)
                     .offset(y: geometry.size.height + 6)
                     .animation(.easeInOut(duration: 0.8), value: store.state.visibleMemoChip)

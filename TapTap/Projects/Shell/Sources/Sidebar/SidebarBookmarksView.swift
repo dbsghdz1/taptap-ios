@@ -24,7 +24,7 @@ struct SidebarBookmarksView: View {
         .fill(Color.n40.opacity(0.24))
         .frame(height: 1)
 
-      Text("즐겨찾는 카테고리")
+      Text(String(localized: "Favorite categories"))
         .font(.B2_M)
         .foregroundStyle(SidebarForeground.caption3)
         .frame(height: 32, alignment: .center)

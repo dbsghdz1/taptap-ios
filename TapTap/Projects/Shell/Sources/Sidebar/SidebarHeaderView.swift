@@ -28,7 +28,7 @@ struct SidebarHeaderView: View {
             MacSidebarLogoIcon()
               .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
 
-            Text("탭탭")
+            Text(String(localized: "TapTap"))
               .font(.H4_M)
               .foregroundStyle(SidebarForeground.text1)
           }

@@ -82,9 +82,9 @@ public struct MacPopup: View {
 #Preview {
   MacPopup(
     normalImage: Image(systemName: "square.and.pencil"),
-    normalTitle: "링크 편집하기",
+    normalTitle: String(localized: "Edit links"),
     dangerImage: Image(systemName: "trash"),
-    dangerTitle: "링크 삭제하기",
+    dangerTitle: String(localized: "Delete link"),
     onNormalTap: {
       print("edit")
     },

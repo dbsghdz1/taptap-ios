@@ -21,9 +21,9 @@ struct EmptySearchView: View {
   var title: String {
     switch type {
     case .emptyRecentSearch:
-      return "최근 검색어가 아직 없어요"
+      return String(localized: "No recent searches")
     case .emptyResult(let searchTerm):
-      return "'\(searchTerm.truncatedString(count: 7))' 관련 링크를 찾을 수 없어요\n다른 단어로 검색해보세요"
+      return String(format: String(localized: "No links found for “%@”. Try another search."), String(describing: searchTerm.truncatedString(count: 7)))
     }
   }
 }

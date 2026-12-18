@@ -22,7 +22,7 @@ struct RecentLinkListView: View {
 extension RecentLinkListView {
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("최근 본 링크")
+      Text(String(localized: "Recently viewed"))
         .font(.B2_SB)
         .foregroundStyle(.caption2)
         .padding(.horizontal, 4)
@@ -35,7 +35,7 @@ extension RecentLinkListView {
             } label: {
               ArticleCard(
                 title: item.title,
-                categoryName: item.category?.categoryName ?? "전체",
+                categoryName: item.category?.categoryName ?? String(localized: "All"),
                 imageURL: item.imageURL ?? "notImage",
                 linkURL: item.urlString,
                 dateString: item.createAt.formattedKoreanDate()

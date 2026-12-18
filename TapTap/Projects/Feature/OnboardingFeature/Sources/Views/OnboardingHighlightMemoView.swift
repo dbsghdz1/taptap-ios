@@ -34,7 +34,7 @@ extension  OnboardingHighlightMemoView: View {
       )
       Spacer()
       VStack(spacing: 0) {
-        MainButton("다음", hasGradient: true) {
+        MainButton(String(localized: "Next"), hasGradient: true) {
           store.send(.nextButtonTapped)
         }
         .buttonStyle(.plain)
@@ -43,7 +43,7 @@ extension  OnboardingHighlightMemoView: View {
         Button(action: {
           store.send(.skipButtonTapped)
         }) {
-          Text("건너뛰기")
+          Text(String(localized: "Skip"))
             .font(.C2)
             .foregroundStyle(.caption2)
             .underline()

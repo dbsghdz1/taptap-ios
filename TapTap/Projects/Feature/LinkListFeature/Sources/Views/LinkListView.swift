@@ -46,8 +46,8 @@ extension LinkListView: View {
       .sheet(item: $store.scope(state: \.selectBottomSheet, action: \.selectBottomSheet)
       ) { selectStore in
         TCASelectBottomSheet(
-          title: "카테고리 선택",
-          buttonTitle: "선택하기",
+          title: String(localized: "Select category"),
+          buttonTitle: String(localized: "Select"),
           store: selectStore)
         .presentationDetents([.medium])
         .presentationCornerRadius(16)
@@ -63,7 +63,7 @@ extension LinkListView: View {
           else { return }
           
           let count = info["movedCount"] as? Int ?? 0
-          store.send(.showAlert(title: "\(count)개의 링크를 이동했어요", tint: .info))
+          store.send(.showAlert(title: String(format: String(localized: "Links moved: %@"), String(describing: count)), tint: .info))
           
           if let name = info["categoryName"] as? String {
             store.send(.moveToCategoryName(name))
@@ -79,7 +79,7 @@ extension LinkListView: View {
           queue: .main
         ) { notification in
           let count = (notification.object as? [String: Int])?["deletedCount"] ?? 0
-          let message = count == 1 ? "링크를 삭제했어요" : "\(count)개의 링크를 삭제했어요"
+          let message = count == 1 ? String(localized: "Link deleted") : String(format: String(localized: "Links deleted: %@"), String(describing: count))
           store.send(.showAlert(title: message, tint: .danger))
           store.send(.refresh)
         }
@@ -121,7 +121,7 @@ extension LinkListView: View {
     VStack(spacing: .zero) {
       // 상단 네비게이션바
       TopAppBarDefault(
-        title: "내 링크 모음",
+        title: String(localized: "My links"),
         onTapBackButton: { store.send(.backButtonTapped) },
         onTapSearchButton: { store.send(.searchButtonTapped) },
         onTapSettingButton: { store.send(.editButtonTapped) }

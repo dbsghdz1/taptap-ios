@@ -69,7 +69,7 @@ public struct LinkActionToast: View {
         Button {
           onUndoTap()
         } label: {
-          Text("실행 취소")
+          Text(String(localized: "Undo"))
             .font(.H4_SB)
             .foregroundStyle(tintColor)
             .padding(.horizontal, 12)
@@ -147,14 +147,14 @@ private extension LinkActionToast {
     switch variant {
     case .move:
       if count == 1, let title {
-        return "링크를 \(title)\(roPostposition(for: title)) 이동했어요"
+        return String(format: String(localized: "Moved to %@"), String(describing: title))
       }
-      return "\(count)개의 링크를 이동했어요"
+      return String(format: String(localized: "Links moved: %@"), String(describing: count))
     case .delete:
       if count == 1, let title {
-        return "'\(title)'을 삭제했어요"
+        return String(format: String(localized: "Deleted “%@”"), String(describing: title))
       }
-      return "\(count)개의 링크를 삭제했어요"
+      return String(format: String(localized: "Links deleted: %@"), String(describing: count))
     }
   }
 

@@ -29,11 +29,11 @@ extension HighlightEditSheetView {
         switch store.context {
         case .comment:
           VStack(spacing: 8) {
-            ActionSheetButton(icon: Icon.edit2, title: "수정하기") {
+            ActionSheetButton(icon: Icon.edit2, title: String(localized: "Edit")) {
               store.send(.editButtonTapped)
             }
             .padding(.vertical, 8)
-            ActionSheetButton(icon: Icon.trash, title: "삭제하기", style: .danger) {
+            ActionSheetButton(icon: Icon.trash, title: String(localized: "Delete"), style: .danger) {
               store.send(.deleteButtonTapped)
             }
             .padding(.vertical, 8)
@@ -41,11 +41,11 @@ extension HighlightEditSheetView {
           .padding(.bottom, 12)
         case .highlight:
           VStack(spacing: 8) {
-            ActionSheetButton(icon: Icon.edit2, title: "메모 추가하기") {
+            ActionSheetButton(icon: Icon.edit2, title: String(localized: "Add note")) {
               store.send(.editButtonTapped)
             }
             .padding(.vertical, 8)
-            ActionSheetButton(icon: Icon.trash, title: "삭제하기", style: .danger) {
+            ActionSheetButton(icon: Icon.trash, title: String(localized: "Delete"), style: .danger) {
               store.send(.deleteButtonTapped)
             }
             .padding(.vertical, 8)
@@ -63,7 +63,7 @@ extension HighlightEditSheetView {
           title: store.alertTitle,
           subtitle: store.alertSubTitle,
           onCancel: { store.send(.canceleDeleteButtonTapped)},
-          buttonType: .delete(title: "삭제", action: {
+          buttonType: .delete(title: String(localized: "Delete"), action: {
             store.send(.confirmDeleteButtonTapped)
           })
         )

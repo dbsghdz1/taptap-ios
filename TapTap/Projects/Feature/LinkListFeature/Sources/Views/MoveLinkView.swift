@@ -53,8 +53,8 @@ extension MoveLinkView {
         .sheet(item: $store.scope(state: \.selectBottomSheet, action: \.selectBottomSheet)
         ) { selectStore in
           TCASelectBottomSheet(
-            title: "카테고리 이동",
-            buttonTitle: "이동하기",
+            title: String(localized: "Change category"),
+            buttonTitle: String(localized: "Move"),
             store: selectStore
           )
           .presentationDetents([.medium])
@@ -68,7 +68,7 @@ extension MoveLinkView {
   
   /// 링크 이동하기 네비게이션바
   private var topContents: some View {
-    TopAppBarDefaultRightIconx(title: "링크 이동하기") {
+    TopAppBarDefaultRightIconx(title: String(localized: "Move links")) {
       store.send(.backButtonTapped)
     }
   }
@@ -99,13 +99,13 @@ extension MoveLinkView {
   /// 링크 개수 + 선택
   private var linkSelectView: some View {
     HStack(spacing: 10) {
-      Text("\(store.categoryName) (\(store.totalCount)개)")
+      Text(String(format: String(localized: "%@ (%@)"), String(describing: store.categoryName == "전체" ? String(localized: "All") : store.categoryName), String(describing: store.totalCount)))
         .font(.B2_M)
         .foregroundStyle(.caption3)
       
       Spacer()
       
-      Text("모두 선택")
+      Text(String(localized: "Select all"))
         .font(.B2_SB)
         .foregroundStyle(.caption1)
       
@@ -129,7 +129,7 @@ extension MoveLinkView {
         
         ArticleCard(
           title: link.title,
-          categoryName: link.category?.categoryName ?? "전체",
+          categoryName: link.category?.categoryName ?? String(localized: "All"),
           imageURL: link.imageURL ?? "notImage",
           linkURL: link.urlString,
           dateString: link.createAt.formattedKoreanDate(),
@@ -150,7 +150,7 @@ extension MoveLinkView {
   /// 이동하기 버튼 모음
   private var bottomContents: some View {
     MainButton(
-      "\(store.selectedLinks.isEmpty ? "" : "\(store.selectedLinks.count)개 ")이동하기",
+      store.selectedLinks.isEmpty ? String(localized: "Move") : String(localized: "Move") + " (\(store.selectedLinks.count))",
       style: .deep,
       isDisabled: store.selectedLinks.isEmpty,
       hasGradient: true

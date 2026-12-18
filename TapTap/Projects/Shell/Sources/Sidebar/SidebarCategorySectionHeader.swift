@@ -30,11 +30,11 @@ struct SidebarCategorySectionHeader: View {
       .frame(height: 48)
 
       HStack {
-        Text("카테고리")
+        Text(String(localized: "Category"))
           .font(.B2_M)
           .foregroundStyle(SidebarForeground.caption3)
         Spacer(minLength: 0)
-        SidebarPlusButton(accessibilityLabel: "카테고리 추가", action: onAddCategory)
+        SidebarPlusButton(accessibilityLabel: String(localized: "Add category"), action: onAddCategory)
       }
       .padding(.leading, 4)
       .padding(.top, 7)

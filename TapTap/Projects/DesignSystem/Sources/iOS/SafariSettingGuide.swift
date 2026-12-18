@@ -13,16 +13,16 @@ public struct SafariSettingGuide {
 
   public init(showsFullPath: Bool) {
     let path = [
-      Step(text: "설정 > Safari에서 확장 프로그램을 선택해주세요", image: DesignSystemAsset.onboardingSafari1.swiftUIImage),
-      Step(text: "탭탭 > 확장 프로그램 ‘탭탭'을 선택해주세요", image: DesignSystemAsset.onboardingSafari2.swiftUIImage)
+      Step(text: String(localized: "In Settings, open Safari and select Extensions."), image: DesignSystemAsset.onboardingSafari1.swiftUIImage),
+      Step(text: String(localized: "Choose TapTap."), image: DesignSystemAsset.onboardingSafari2.swiftUIImage)
     ]
     let permissions = [
-      Step(text: "확장 프로그램을 ‘허용' 해주세요", image: DesignSystemAsset.onboardingSafari3.swiftUIImage),
-      Step(text: "모든 웹사이트를 ‘허용' 해주세요", image: DesignSystemAsset.onboardingSafari4.swiftUIImage)
+      Step(text: String(localized: "Allow the extension."), image: DesignSystemAsset.onboardingSafari3.swiftUIImage),
+      Step(text: String(localized: "Allow access to all websites."), image: DesignSystemAsset.onboardingSafari4.swiftUIImage)
     ]
 
-    highlightedText = showsFullPath ? "설정 > Safari" : "설정하기"
-    followingText = showsFullPath ? "에서 권한 설정을 함께 진행할게요" : "버튼을 누르면 탭탭 설정이 바로 열려요"
+    highlightedText = showsFullPath ? String(localized: "Settings > Safari") : String(localized: "Set up")
+    followingText = showsFullPath ? String(localized: "→ Extensions") : String(localized: "opens TapTap settings.")
     videoPrefix = showsFullPath ? "safariSetting" : "safariPermission"
     steps = (showsFullPath ? path + permissions : permissions).enumerated().map { index, step in
       Step(text: "\(index + 1).  \(step.text)", image: step.image)

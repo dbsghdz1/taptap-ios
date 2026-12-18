@@ -23,7 +23,7 @@ extension OnboardingFinishView: View {
   public var body: some View {
     VStack(spacing: 0) {
       HStack(spacing: 8) {
-        Text("탭탭 시작하기")
+        Text(String(localized: "Get started with TapTap"))
           .font(.H2)
           .foregroundStyle(.text1)
       }
@@ -31,7 +31,7 @@ extension OnboardingFinishView: View {
       .padding(.leading, 20)
       .padding(.top, 60)
 
-      Text("읽고, 밑줄 긋고, 기록하며 만들어가는 시사 습관\n탭탭을 통해 만들어가요")
+      Text(String(localized: "Make reading, highlighting and taking notes a daily habit with TapTap."))
         .font(.C1)
         .foregroundStyle(.caption2)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -44,7 +44,7 @@ extension OnboardingFinishView: View {
         .padding(.horizontal, 30)
         .padding(.top, 55)
       Spacer()
-      MainButton("시작하기") {
+      MainButton(String(localized: "Get started")) {
         store.send(.startButtonTapped)
       }
       .buttonStyle(.plain)

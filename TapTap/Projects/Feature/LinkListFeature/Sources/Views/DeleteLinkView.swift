@@ -54,13 +54,13 @@ extension DeleteLinkView {
             .onTapGesture { showAlertDialog = false }
           
           AlertDialog(
-            title: "선택한 링크를 삭제할까요?",
-            subtitle: "삭제한 링크는 복구할 수 없어요",
-            cancelTitle: "취소",
+            title: String(localized: "Delete selected links?"),
+            subtitle: String(localized: "Deleted links can’t be recovered."),
+            cancelTitle: String(localized: "Cancel"),
             onCancel: {
               showAlertDialog = false
             },
-            buttonType: .delete(title: "삭제") {
+            buttonType: .delete(title: String(localized: "Delete")) {
               showAlertDialog = false
               store.send(.confirmDeleteTapped)
             }
@@ -75,7 +75,7 @@ extension DeleteLinkView {
   
   /// 링크 삭제하기 네비게이션바
   private var topContents: some View {
-    TopAppBarDefaultRightIconx(title: "링크 삭제하기") {
+    TopAppBarDefaultRightIconx(title: String(localized: "Delete link")) {
       store.send(.backButtonTapped)
     }
   }
@@ -104,13 +104,13 @@ extension DeleteLinkView {
   /// 링크 개수 + 선택
   private var linkSelectView: some View {
     HStack(spacing: 10) {
-      Text("\(store.categoryName) (\(store.totalCount)개)")
+      Text(String(format: String(localized: "%@ (%@)"), String(describing: store.categoryName == "전체" ? String(localized: "All") : store.categoryName), String(describing: store.totalCount)))
         .font(.B2_M)
         .foregroundStyle(.caption3)
       
       Spacer()
       
-      Text("모두 선택")
+      Text(String(localized: "Select all"))
         .font(.B2_SB)
         .foregroundStyle(.caption1)
       
@@ -134,7 +134,7 @@ extension DeleteLinkView {
         
         ArticleCard(
           title: link.title,
-          categoryName: link.category?.categoryName ?? "전체",
+          categoryName: link.category?.categoryName ?? String(localized: "All"),
           imageURL: link.imageURL ?? "notImage",
           linkURL: link.urlString,
           dateString: link.createAt.formattedKoreanDate(),
@@ -155,7 +155,7 @@ extension DeleteLinkView {
   /// 취소 + 삭제하기 버튼 모음
   private var bottomContents: some View {
     MainButton(
-      "\(store.selectedLinks.isEmpty ? "" : "\(store.selectedLinks.count)개 " )삭제하기",
+      store.selectedLinks.isEmpty ? String(localized: "Delete") : String(localized: "Delete") + " (\(store.selectedLinks.count))",
       style: .danger,
       isDisabled: store.selectedLinks.isEmpty,
       hasGradient: true

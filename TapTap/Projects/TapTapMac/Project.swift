@@ -24,7 +24,8 @@ let macSafariExtensionTarget = Target.target(
     "../App/SafariExtension/Resources/*.js",
     "../App/SafariExtension/Resources/*.css",
     "../App/SafariExtension/Resources/images/**",
-    "../App/SafariExtension/Resources/_locales/**"
+    .folderReference(path: "../App/SafariExtension/Resources/_locales"),
+    "../Localization/InfoPlist.xcstrings"
   ],
   entitlements: .file(path: "MacSafariExtension.entitlements")
 )
@@ -46,7 +47,7 @@ let project = Project.project(
         "ITSAppUsesNonExemptEncryption": false
       ]),
       sources: .sources,
-      resources: .default,
+      resources: ["Resources/**", "../Localization/*.xcstrings"],
       entitlements: .file(path: "TapTapMac.entitlements"),
       dependencies: [
         .target(name: "MacSafariExtension"),

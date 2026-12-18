@@ -54,7 +54,7 @@ public enum ArticleReminder {
 
     let content = UNMutableNotificationContent()
     content.title = title
-    content.body = "알림을 맞춰 둔 글이에요"
+    content.body = String(localized: "You wanted to revisit this article.")
     content.sound = .default
     content.userInfo = userInfo(for: articleID)
 

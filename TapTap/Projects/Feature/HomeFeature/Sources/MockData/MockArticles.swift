@@ -19,7 +19,7 @@ struct MockArticle: ArticleDisplayable, Identifiable, Equatable {
   
   var dateToString: String {
 //    let formatter = DateFormatter()
-//    formatter.dateFormat = "yyyy년 M월 d일"
+//    formatter.setLocalizedDateFormatFromTemplate("yMMMd")
 //    return formatter.string(from: createAt)
     return ""
   }

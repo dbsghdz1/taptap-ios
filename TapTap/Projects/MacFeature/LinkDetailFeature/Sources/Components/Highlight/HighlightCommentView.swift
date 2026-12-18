@@ -71,15 +71,15 @@ private extension HighlightCommentView {
     )
     .contextMenu {
       if let comment {
-        Button("수정하기") {
+        Button(String(localized: "Edit")) {
           onEditComment(highlight, comment)
         }
 
-        Button("삭제하기", role: .destructive) {
+        Button(String(localized: "Delete"), role: .destructive) {
           onDeleteComment(highlight, comment)
         }
       } else {
-        Button("메모 추가하기") {
+        Button(String(localized: "Add note")) {
           onAddComment(highlight)
         }
       }

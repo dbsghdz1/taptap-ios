@@ -99,7 +99,7 @@ public final class LinkDetailViewModel {
     saveChanges {
       ShellEvents.send(.memoSaved(isEdit: isEdit))
       if showsToast {
-        showToast("메모를 저장했어요")
+        showToast(String(localized: "Note saved"))
       }
     }
   }
@@ -107,7 +107,7 @@ public final class LinkDetailViewModel {
   public func deleteArticle() {
     guard !isDeleted else { return }
     guard let persistence else {
-      showToast("삭제하지 못했어요")
+      showToast(String(localized: "Couldn’t delete"))
       return
     }
 
@@ -118,7 +118,7 @@ public final class LinkDetailViewModel {
       isDeleted = true
       ShellEvents.send(.linksDeleted(ids: [articleID]))
     } catch {
-      showToast("삭제하지 못했어요")
+      showToast(String(localized: "Couldn’t delete"))
       print("delete link failed: \(error)")
     }
   }
@@ -200,7 +200,7 @@ public final class LinkDetailViewModel {
     }
     saveChanges {
       ShellEvents.send(.memoDeleted)
-      showDeleteToast("메모를 삭제했어요")
+      showDeleteToast(String(localized: "Note deleted"))
     }
   }
 
@@ -215,7 +215,7 @@ public final class LinkDetailViewModel {
     persistence?.delete(highlight)
     saveChanges {
       ShellEvents.send(.highlightDeleted)
-      showDeleteToast("하이라이트를 삭제했어요")
+      showDeleteToast(String(localized: "Highlight deleted"))
     }
   }
 
@@ -252,7 +252,7 @@ private extension LinkDetailViewModel {
       try persistence?.save()
       onSuccess()
     } catch {
-      showToast("저장하지 못했어요")
+      showToast(String(localized: "Couldn’t save"))
       print("save link detail failed: \(error)")
     }
   }

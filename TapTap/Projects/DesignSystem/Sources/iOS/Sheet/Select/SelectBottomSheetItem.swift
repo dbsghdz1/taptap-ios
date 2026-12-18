@@ -61,6 +61,6 @@ extension SelectBottomSheetItem {
 }
 
 #Preview {
-  SelectBottomSheetItem(title: "전체", isSelected: true, action: {})
+  SelectBottomSheetItem(title: String(localized: "All"), isSelected: true, action: {})
 }
 #endif

@@ -11,8 +11,8 @@ import DesignSystem
 
 struct SafariPIP: View {
   @State var showHome = false
-  let title = "Safari 권한 설정하기"
-  let dec = "실시간 하이라이트와 메모 기능을 사용하기 위해\nSafari 권한 설정을 함께 진행할게요"
+  let title = String(localized: "Set up Safari permissions")
+  let dec = String(localized: "Allow TapTap in Safari to highlight text and take notes as you read.")
   
   @StateObject private var pip: SimplePiPController = {
     guard let url = Bundle.main.url(forResource: "SafariSettingVideo1080", withExtension: "mov") else {
@@ -51,7 +51,7 @@ struct SafariPIP: View {
         pip.play()
         startPipThenOpenSetting()
       }) {
-        Text("다음")
+        Text(String(localized: "Next"))
           .frame(maxWidth: .infinity)
           .padding()
           .font(.B1_SB)
@@ -65,7 +65,7 @@ struct SafariPIP: View {
       Button {
         showHome = true
       } label: {
-        Text("건너뛰기")
+        Text(String(localized: "Skip"))
           .font(.C2)
           .foregroundStyle(.caption2)
           .underline()

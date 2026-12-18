@@ -31,7 +31,7 @@ public struct LinkDetailView: View {
     ZStack(alignment: .top) {
       VStack(spacing: 0) {
         LinkDetailToolbar(
-          categoryName: viewModel.article.category?.categoryName ?? "전체",
+          categoryName: viewModel.article.category?.categoryName ?? String(localized: "All"),
           categoryIconNumber: viewModel.article.category?.icon.number ?? 1,
           title: viewModel.article.title,
           onOpenOriginalLink: openOriginalLink,

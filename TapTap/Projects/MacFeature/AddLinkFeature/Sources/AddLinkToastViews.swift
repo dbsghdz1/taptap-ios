@@ -86,7 +86,7 @@ private struct DuplicateLinkToast: View {
   
   var body: some View {
     HStack(spacing: 12) {
-      Text("이미 저장된 링크예요")
+      Text(String(localized: "Link already saved"))
         .font(.system(size: 14, weight: .semibold))
         .foregroundStyle(Color.text1)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -95,7 +95,7 @@ private struct DuplicateLinkToast: View {
       Button {
         onShowLink()
       } label: {
-        Text("보러가기")
+        Text(String(localized: "View"))
           .font(.system(size: 14, weight: .semibold))
           .foregroundStyle(Color.bl7)
           .padding(.horizontal, 16)

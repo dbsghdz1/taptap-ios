@@ -80,7 +80,7 @@ extension SettingTipCard {
     Color.black.ignoresSafeArea()
     SettingTipCard(
       icon: DesignSystemAsset.settingSafari.swiftUIImage,
-      title: "Safari extension 허용하기"
+      title: String(localized: "Enable the Safari extension")
     )
   }
 }

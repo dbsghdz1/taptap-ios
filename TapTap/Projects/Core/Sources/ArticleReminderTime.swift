@@ -32,16 +32,20 @@ public enum ArticleReminderTime {
     max(0, Int((date.timeIntervalSince(now) / 3600).rounded(.up)))
   }
 
-  public static func text(for date: Date, now: Date, calendar: Calendar = .current) -> String {
+  public static func text(for date: Date, now: Date, calendar: Calendar = .current, locale: Locale = .current) -> String {
     let formatter = DateFormatter()
-    formatter.locale = Locale(identifier: "ko_KR")
+    formatter.locale = locale
     formatter.calendar = calendar
     formatter.timeZone = calendar.timeZone
 
     let isThisYear = calendar.component(.year, from: date) == calendar.component(.year, from: now)
-    let day = isThisYear ? "M월 d일(E)" : "yyyy년 M월 d일(E)"
-    let time = calendar.component(.minute, from: date) == 0 ? "a h시" : "a h:mm"
-    formatter.dateFormat = "\(day) \(time)"
+    if locale.language.languageCode == "ko" {
+      let day = isThisYear ? "M월 d일(E)" : "yyyy년 M월 d일(E)"
+      let time = calendar.component(.minute, from: date) == 0 ? "a h시" : "a h:mm"
+      formatter.dateFormat = "\(day) \(time)"
+    } else {
+      formatter.setLocalizedDateFormatFromTemplate(isThisYear ? "MMMEdjm" : "yMMMEdjm")
+    }
     return formatter.string(from: date)
   }
 }

@@ -64,7 +64,7 @@ extension TopAppBarSearch: View {
 
       HStack(spacing: 0) {
         TextField(
-          "검색어를 입력해주세요",
+          String(localized: "Search"),
           text: $text,
           onCommit: { onSubmit?() }
         )

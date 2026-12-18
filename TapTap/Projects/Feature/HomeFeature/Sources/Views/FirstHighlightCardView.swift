@@ -18,14 +18,14 @@ extension FirstHighlightCardView: View {
   var body: some View {
     ZStack(alignment: .topTrailing) {
       VStack(spacing: 0) {
-        Text("Safari에서 문장을\n두 번 탭하면 남아요")
+        Text(String(localized: "Double-tap a sentence in Safari to save it"))
           .font(.H3)
           .foregroundStyle(.text1)
           .frame(maxWidth: .infinity, alignment: .leading)
           .padding(.leading, 20)
           .padding(.top, 20)
         
-        Text("남긴 문장은 이곳에 모여요")
+        Text(String(localized: "Your highlights will appear here"))
           .font(.B2_M)
           .foregroundStyle(.caption1)
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -36,7 +36,7 @@ extension FirstHighlightCardView: View {
           .frame(width: 300, height: 160)
           .padding(.top, 40)
         
-        MainButton("첫 문장 남기러 가기 →") {
+        MainButton(String(localized: "Save your first highlight →")) {
           buttonTap()
         }
         .padding(.top, 40)

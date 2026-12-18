@@ -118,19 +118,19 @@ struct SidebarCategoryMorePopup: View {
         .frame(height: 0.5)
 
       SidebarCategoryMorePopupButton(
-        title: "새 탭에서 열기",
+        title: String(localized: "Open in new tab"),
         icon: MacIcon.openWindow,
         action: onOpenInNewTab
       )
 
       SidebarCategoryMorePopupButton(
-        title: "카테고리 편집하기",
+        title: String(localized: "Edit category"),
         icon: MacIcon.sidebarEdit,
         action: onEdit
       )
 
       SidebarCategoryMorePopupButton(
-        title: "카테고리 삭제하기",
+        title: String(localized: "Delete category"),
         icon: MacIcon.trash,
         foregroundColor: Color.danger,
         hoverColor: Color.bgDimDanger,

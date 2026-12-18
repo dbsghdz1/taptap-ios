@@ -62,7 +62,7 @@ private struct AddLinkTopBar: View {
 
   var body: some View {
     ZStack {
-      Text("링크 추가하기")
+      Text(String(localized: "Add link"))
         .font(.system(size: 16, weight: .semibold))
         .foregroundStyle(Color.text1)
 
@@ -121,7 +121,7 @@ private struct AddLinkSubmitButtonLabel: View {
           .font(.system(size: 15, weight: .semibold))
       }
       
-      Text(isSaving ? "추가 중" : "추가")
+      Text(isSaving ? String(localized: "Adding…") : String(localized: "Add"))
         .font(.system(size: 16, weight: .semibold))
     }
   }
@@ -134,12 +134,12 @@ private struct AddLinkAddressSection: View {
   
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("추가할 링크")
+      Text(String(localized: "Link to add"))
         .font(.system(size: 12, weight: .semibold))
         .foregroundStyle(Color.caption1)
         .padding(.horizontal, 4)
       
-      TextField("링크를 입력해주세요", text: $linkURL)
+      TextField(String(localized: "Enter a valid link"), text: $linkURL)
         .textFieldStyle(.plain)
         .font(.system(size: 14, weight: .medium))
         .foregroundStyle(Color.text1)
@@ -177,7 +177,7 @@ private struct AddLinkCategorySection: View {
       ScrollView {
         LazyVGrid(columns: categoryColumns, alignment: .leading, spacing: 10) {
           AddLinkCategoryCard(
-            title: "전체",
+            title: String(localized: "All"),
             countText: totalLinkCount.linkCountText,
             iconNumber: 24,
             isSelected: selectedCategoryID == nil
@@ -235,7 +235,7 @@ private struct AddLinkCategoryHeader: View {
   
   var body: some View {
     HStack {
-      Text("카테고리 선택")
+      Text(String(localized: "Select category"))
         .font(.system(size: 12, weight: .semibold))
         .foregroundStyle(Color.caption1)
       
@@ -250,7 +250,7 @@ private struct AddLinkCategoryHeader: View {
             .frame(width: 20, height: 20)
             .foregroundStyle(.bl6)
 
-          Text("새 카테고리")
+          Text(String(localized: "New category"))
             .font(.system(size: 12, weight: .semibold))
         }
         .foregroundStyle(Color.bl6)

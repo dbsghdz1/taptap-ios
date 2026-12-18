@@ -22,7 +22,7 @@ public extension SearchResultEmptyView {
       Image(icon: "MacEmptySearchResultImage")
         .frame(width: 160, height: 160)
       
-      Text("'\(query)' 관련 링크를 찾을 수 없어요\n다른 단어로 검색해보세요")
+      Text(String(format: String(localized: "No links found for “%@”. Try another search."), String(describing: query)))
         .font(.B1_M)
         .foregroundStyle(.caption3)
         .lineLimit(2)

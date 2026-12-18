@@ -118,7 +118,7 @@ public struct AddLinkFeature {
         return .none
         
       case .didFetchArticleItemsFailed:
-        state.toastMessage = "링크 불러오기 실패"
+        state.toastMessage = String(localized: "Couldn’t load the link")
         state.showToast = true
         return .run { send in
           try await Task.sleep(nanoseconds: 2_000_000_000)
@@ -212,7 +212,7 @@ public struct AddLinkFeature {
       case let .didCheckURLExists(exists):
         state.isURLExisting = exists
         if exists {
-          state.toastMessage = "이미 저장된 링크입니다"
+          state.toastMessage = String(localized: "Link already saved")
           state.showToast = true
         } else {
           state.showToast = false
