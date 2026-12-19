@@ -1,1 +1,1 @@
-Save articles from Safari, highlight a sentence with a double-tap, and keep your notes organized. Set a reminder to return when it suits you.
+Fixed a blank screen that could not be closed when sharing text. If the text contains a link, you can now save it.
