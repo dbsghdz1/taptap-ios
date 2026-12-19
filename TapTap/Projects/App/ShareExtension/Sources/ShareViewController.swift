@@ -73,6 +73,10 @@ private extension ShareViewController {
       newRootView = AnyView(originalRootView)
     }
     
+    present(newRootView)
+  }
+
+  func present(_ newRootView: AnyView) {
     DispatchQueue.main.async { [weak self] in
       guard let self = self else { return }
       
@@ -164,85 +168,101 @@ private extension ShareViewController {
 // MARK: - ShareExtension Method
 private extension ShareViewController {
   func extractAllData() {
-    guard let extensionItem = extensionContext?.inputItems.first as? NSExtensionItem,
-          let attachments = extensionItem.attachments else {
-      self.closeExtension(clearDrafts: false)
-      return
-    }
-    
-    let propertyListIdentifier = UTType.propertyList.identifier
-    let urlIdentifier = UTType.url.identifier
-    
-    var propertyListFound = false
-    
-    for itemProvider in attachments {
-      if itemProvider.hasItemConformingToTypeIdentifier(propertyListIdentifier) {
-        propertyListFound = true
-        itemProvider.loadItem(forTypeIdentifier: propertyListIdentifier, options: nil) { [weak self] (item, error) in
-          DispatchQueue.main.async {
-            guard let self = self,
-                  let dictionary = item as? [String: Any],
-                  let results = dictionary[NSExtensionJavaScriptPreprocessingResultsKey] as? [String: Any] else {
-              return
-            }
+    let items = extensionContext?.inputItems.compactMap { $0 as? NSExtensionItem } ?? []
+    let providers = items.flatMap { $0.attachments ?? [] }
+    let contentTexts = items.compactMap { $0.attributedContentText?.string }
 
-            if let title = results["title"] as? String, let url = results["url"] as? String {
-              self.pageTitle = title
-              self.pageURL = url
-            }
-            
-            if let imageURL = results["imageURL"] as? String {
-              self.pageImageURL = imageURL
-            }
-            
-            if let mediaCompany = results["mediaCompany"] as? String {
-              self.pageMediaCompany = mediaCompany
-            }
-            
-            if let highlightsJSON = results["highlightsJSON"] as? String {
-              do {
-                if let data = highlightsJSON.data(using: .utf8),
-                   let highlights = try JSONSerialization.jsonObject(with: data, options: []) as? [[String: Any]] {
-                  self.draftHighlights = highlights
-                  print("하이라이트 내용")
-                  print(highlights)
-                }
-              } catch {
-                print(error.localizedDescription)
-              }
-            } else {
-              if let highlights = results["highlights"] as? [[String: Any]] {
-                self.draftHighlights = highlights
-              }
-            }
-            self.checkIfURLExistsAndConfigure()
-          }
-        }
-        break
+    Task { [weak self] in
+      if let results = await Self.preprocessingResults(from: providers), self?.apply(results) == true {
+        self?.checkIfURLExistsAndConfigure()
+        return
       }
+      var url = await Self.webURL(from: providers)
+      if url == nil {
+        url = await Self.textLink(from: providers)
+      }
+      if url == nil {
+        url = contentTexts.lazy.compactMap { SharedLink.firstWebURL(in: $0) }.first
+      }
+      guard let url else {
+        self?.showUnsupportedShare()
+        return
+      }
+      self?.apply(url)
+      self?.checkIfURLExistsAndConfigure()
     }
-    
-    if !propertyListFound {
-      for itemProvider in attachments {
-        if itemProvider.hasItemConformingToTypeIdentifier(urlIdentifier) {
-          itemProvider.loadItem(forTypeIdentifier: urlIdentifier, options: nil) { [weak self] (item, error) in
-            guard let self = self, let url = item as? URL else {
-              self?.closeExtension(clearDrafts: false)
-              return
-            }
-            DispatchQueue.main.async {
-              if self.pageURL.isEmpty {
-                self.pageURL = url.absoluteString
-                self.pageTitle = url.host ?? ""
-                self.draftHighlights = []
-                self.checkIfURLExistsAndConfigure()
-              }
-            }
-          }
-          break
+
+    DispatchQueue.main.asyncAfter(deadline: .now() + 10) { [weak self] in
+      guard let self, self.hostingController == nil else { return }
+      self.showUnsupportedShare()
+    }
+  }
+
+  static func preprocessingResults(from providers: [NSItemProvider]) async -> PreprocessingResults? {
+    let identifier = UTType.propertyList.identifier
+    for provider in providers where provider.hasItemConformingToTypeIdentifier(identifier) {
+      return await withCheckedContinuation { continuation in
+        provider.loadItem(forTypeIdentifier: identifier, options: nil) { item, _ in
+          let dictionary = item as? [String: Any]
+          let results = dictionary?[NSExtensionJavaScriptPreprocessingResultsKey] as? [String: Any]
+          continuation.resume(returning: results.map(PreprocessingResults.init))
         }
       }
     }
+    return nil
+  }
+
+  static func webURL(from providers: [NSItemProvider]) async -> URL? {
+    let identifier = UTType.url.identifier
+    for provider in providers where provider.hasItemConformingToTypeIdentifier(identifier) {
+      let url: URL? = await withCheckedContinuation { continuation in
+        provider.loadItem(forTypeIdentifier: identifier, options: nil) { item, _ in
+          continuation.resume(returning: item as? URL)
+        }
+      }
+      if let url, SharedLink.isWeb(url) { return url }
+    }
+    return nil
+  }
+
+  static func textLink(from providers: [NSItemProvider]) async -> URL? {
+    let identifier = UTType.plainText.identifier
+    for provider in providers where provider.hasItemConformingToTypeIdentifier(identifier) {
+      let text: String? = await withCheckedContinuation { continuation in
+        provider.loadItem(forTypeIdentifier: identifier, options: nil) { item, _ in
+          let text = item as? String
+            ?? (item as? NSAttributedString)?.string
+            ?? (item as? Data).flatMap { String(data: $0, encoding: .utf8) }
+          continuation.resume(returning: text)
+        }
+      }
+      if let text, let url = SharedLink.firstWebURL(in: text) { return url }
+    }
+    return nil
+  }
+
+  func apply(_ results: PreprocessingResults) -> Bool {
+    guard let url = results.url.flatMap(URL.init(string:)), SharedLink.isWeb(url),
+          let urlString = results.url else { return false }
+    pageURL = urlString
+    pageTitle = results.title ?? url.host ?? ""
+    pageImageURL = results.imageURL
+    pageMediaCompany = results.mediaCompany
+    draftHighlights = results.highlights
+    return true
+  }
+
+  func apply(_ url: URL) {
+    pageURL = url.absoluteString
+    pageTitle = url.host ?? ""
+    draftHighlights = []
+  }
+
+  func showUnsupportedShare() {
+    let view = UnsupportedShareView { [weak self] in
+      self?.closeExtension(clearDrafts: false)
+    }
+    present(AnyView(view))
   }
   
   func checkIfURLExistsAndConfigure() {
@@ -266,6 +286,28 @@ private extension ShareViewController {
       extensionItem.attachments = [NSItemProvider(item: arguments as NSSecureCoding, typeIdentifier: UTType.propertyList.identifier)]
     }
     self.extensionContext?.completeRequest(returningItems: [extensionItem], completionHandler: nil)
+  }
+}
+
+// MARK: - PreprocessingResults
+private struct PreprocessingResults: @unchecked Sendable {
+  let title: String?
+  let url: String?
+  let imageURL: String?
+  let mediaCompany: String?
+  let highlights: [[String: Any]]?
+
+  init(_ results: [String: Any]) {
+    title = results["title"] as? String
+    url = results["url"] as? String
+    imageURL = results["imageURL"] as? String
+    mediaCompany = results["mediaCompany"] as? String
+    if let json = results["highlightsJSON"] as? String {
+      let parsed = json.data(using: .utf8).flatMap { try? JSONSerialization.jsonObject(with: $0) }
+      highlights = parsed as? [[String: Any]] ?? []
+    } else {
+      highlights = results["highlights"] as? [[String: Any]] ?? []
+    }
   }
 }
 
