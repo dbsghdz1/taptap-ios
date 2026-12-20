@@ -15,8 +15,8 @@ let appTarget = Target.target(
         "UIColorName": "",
         "UIImageName": "",
       ],
-      "CFBundleDevelopmentRegion": "ko",
-      "CFBundleLocalizations": ["ko"],
+      "CFBundleDevelopmentRegion": "en",
+      "CFBundleLocalizations": ["en", "ko", "ja", "es", "zh-Hans", "zh-Hant"],
       "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
       "CFBundleDisplayName": "$(INFOPLIST_KEY_CFBundleDisplayName)",
       "CFBundleShortVersionString": "$(MARKETING_VERSION)",
@@ -51,7 +51,7 @@ let appTarget = Target.target(
     ]
   ),
   sources: .sources,
-  resources: .default,
+  resources: ["Resources/**", "../Localization/*.xcstrings"],
   entitlements: .file(path: "App.entitlements"),
   dependencies: [
     .safariEx(),
@@ -81,7 +81,8 @@ let safariTarget = Target.target(
     "SafariExtension/Resources/*.js",
     "SafariExtension/Resources/*.css",
     "SafariExtension/Resources/images/**",
-    "SafariExtension/Resources/_locales/**"
+    .folderReference(path: "SafariExtension/Resources/_locales"),
+    "../Localization/InfoPlist.xcstrings"
   ],
   entitlements: .file(path: "SafariExtension.entitlements"),
   dependencies: [
@@ -94,7 +95,7 @@ let shareExtensionTarget = Target.target(
   product: .appExtension,
   infoPlist: .file(path: "ShareExtension/info.plist"),
   sources: [SourceFileGlob(stringLiteral: TargetName.shareExtension.sourcesPath)],
-  resources: [ResourceFileElement(stringLiteral: TargetName.shareExtension.resourcesPath)],
+  resources: [ResourceFileElement(stringLiteral: TargetName.shareExtension.resourcesPath), "../Localization/*.xcstrings"],
   entitlements: .file(path: "ShareExtension.entitlements"),
   dependencies: [
     .sdk(name: "UniformTypeIdentifiers", type: .framework),

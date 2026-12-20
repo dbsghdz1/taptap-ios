@@ -42,7 +42,7 @@ extension SettingView: View {
   }
   
   private var navigationBar: some View {
-    TopAppBarDefaultRightIconx(title: "설정") {
+    TopAppBarDefaultRightIconx(title: String(localized: "Settings")) {
       store.send(.backButtonTapped)
     }
   }
@@ -62,7 +62,7 @@ extension SettingView: View {
   
   private var topContents: some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("알아두면 좋은 팁")
+      Text(String(localized: "Tips"))
         .font(.B2_M)
         .foregroundStyle(.caption1)
         .multilineTextAlignment(.leading)
@@ -83,37 +83,39 @@ extension SettingView: View {
     ) {
       SettingTipCard(
         icon: DesignSystemAsset.settingSafari.swiftUIImage,
-        title: "Safari extension 허용하기"
+        title: String(localized: "Enable the Safari extension")
       ) {
         store.send(.safariExtensionTipTapped)
       }
       
       SettingTipCard(
         icon: DesignSystemAsset.settingHighlight.swiftUIImage,
-        title: "하이라이트 및 메모 \n연습하기"
+        title: String(localized: "Practice highlighting and taking notes")
       ) {
         store.send(.highlightTipTapped)
       }
       
-      SettingTipCard(
-        icon: DesignSystemAsset.settingShare.swiftUIImage,
-        title: "우리앱으로 손쉽게 \n공유하기"
-      ) {
-        store.send(.shareTipTapped)
-      }
-      
-      SettingTipCard(
-        icon: DesignSystemAsset.settingFavorite.swiftUIImage,
-        title: "즐겨찾기 설정하기"
-      ) {
-        store.send(.favoriteTipTapped)
+      if Constants.showsKoreanGuideVideos {
+        SettingTipCard(
+          icon: DesignSystemAsset.settingShare.swiftUIImage,
+          title: String(localized: "Share to TapTap")
+        ) {
+          store.send(.shareTipTapped)
+        }
+
+        SettingTipCard(
+          icon: DesignSystemAsset.settingFavorite.swiftUIImage,
+          title: String(localized: "Set up favorites")
+        ) {
+          store.send(.favoriteTipTapped)
+        }
       }
     }
   }
   
   private var bottomContents: some View {
     VStack(alignment: .leading, spacing: .zero) {
-      Text("정보")
+      Text(String(localized: "About"))
         .font(.B2_M)
         .foregroundStyle(.caption1)
         .multilineTextAlignment(.leading)
@@ -130,19 +132,19 @@ extension SettingView: View {
     VStack(spacing: .zero) {
       InfoListItem(
         icon: Icon.info,
-        title: "앱 버전",
+        title: String(localized: "App version"),
         trailing: .text { Constants.appVersion }
       )
       
       InfoListItem(
-        icon: Icon.shield, title: "개인정보 처리방침",
+        icon: Icon.shield, title: String(localized: "Privacy policy"),
         trailing: .chevron
       ) {
         store.send(.privacyPolicyTapped)
       }
       
       InfoListItem(
-        icon: Icon.file, title: "서비스 이용약관",
+        icon: Icon.file, title: String(localized: "Terms of use"),
         trailing: .chevron
       ) {
         store.send(.termsOfServiceTapped)
@@ -150,7 +152,7 @@ extension SettingView: View {
       
       InfoListItem(
         icon: Icon.opensource,
-        title: "사용된 오픈 소스",
+        title: String(localized: "Open source licenses"),
         trailing: .chevron
       ) {
         store.send(.openSourceTapped)
@@ -158,7 +160,7 @@ extension SettingView: View {
       
       InfoListItem(
         icon: Icon.heart,
-        title: "탭탭 서비스 소개",
+        title: String(localized: "About TapTap"),
         trailing: .chevron
       ) {
         if let url = URL(string: Constants.notionLink) {

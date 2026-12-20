@@ -166,7 +166,7 @@ private struct MacToastPreiview: View {
       MacToast(
         title: "Primary 타이틀",
         explanation: "설명설명설명",
-        actionTitle: "되돌리기",
+        actionTitle: String(localized: "Undo"),
         onActionTap: {},
         onCloseTap: {}
       )
@@ -176,7 +176,7 @@ private struct MacToastPreiview: View {
         variant: .danger,
         title: "Primary 타이틀",
         explanation: "설명설명설명",
-        actionTitle: "되돌리기",
+        actionTitle: String(localized: "Undo"),
         onActionTap: {},
         onCloseTap: {}
       )

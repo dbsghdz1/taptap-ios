@@ -21,7 +21,7 @@ public struct JNTextFieldLink: View {
   public init(
     text: Binding<String>,
     style: Binding<JNTextFieldStyle> = .constant(.default),
-    placeholder: String = "링크를 입력해주세요",
+    placeholder: String = String(localized: "Enter a valid link"),
     caption: String = "",
     header: String = "",
     isValidURL: Binding<Bool> = .constant(true)
@@ -64,7 +64,7 @@ public struct JNTextFieldLink: View {
       internalCaption = ""
     } else {
       isValidURL = false
-      internalCaption = "유효하지 않은 URL"
+      internalCaption = String(localized: "Invalid URL")
     }
   }
   
@@ -91,7 +91,7 @@ public struct JNTextFieldLink: View {
           .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
               Spacer()
-              Button("완료") {
+              Button(String(localized: "Done")) {
                 isFocused = false
               }
             }

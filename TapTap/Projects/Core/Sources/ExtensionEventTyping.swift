@@ -23,9 +23,9 @@ public enum ExtensionEventTyping {
 
   public static func typedValue(forKey key: String, rawValue: String) -> ExtensionEventValue {
     switch key {
-    case "is_edit", "is_practice":
+    case "is_edit", "is_practice", "is_granted", "is_change":
       return .bool(rawValue == "true")
-    case "text_length", "count":
+    case "text_length", "count", "lead_hours":
       return Int(rawValue).map(ExtensionEventValue.int) ?? .string(rawValue)
     default:
       return .string(rawValue)

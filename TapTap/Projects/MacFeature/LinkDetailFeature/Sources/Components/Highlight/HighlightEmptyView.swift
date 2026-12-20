@@ -19,12 +19,12 @@ struct HighlightEmptyView: View {
         .scaledToFit()
         .frame(width: 160, height: 160)
       
-      Text("나의 요약본이 존재하지 않아요!")
+      Text(String(localized: "No highlights yet"))
         .font(.B1_SB)
         .foregroundStyle(.caption1)
         .frame(maxWidth: .infinity)
       
-      Text("원문을 읽고 중요한 부분에 하이라이트와 메모를 남겨보세요")
+      Text(String(localized: "Highlight key passages and take notes as you read."))
         .font(.B1_M)
         .foregroundStyle(.caption3)
         .multilineTextAlignment(.center)
@@ -37,7 +37,7 @@ struct HighlightEmptyView: View {
             .renderingMode(.template)
             .frame(width: 20, height: 20)
 
-          Text("링크 원문보기")
+          Text(String(localized: "View original"))
             .font(.H4_SB)
         }
         .foregroundStyle(.textw)

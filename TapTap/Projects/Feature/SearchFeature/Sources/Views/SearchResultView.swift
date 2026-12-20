@@ -22,7 +22,7 @@ extension SearchResultView {
   var body: some View {
     VStack(alignment: .leading) {
       HStack(alignment: .center) {
-        Text("'\(store.query.truncatedString(count: 7))' 관련 결과 \(store.totalCount)개")
+        Text(String(format: String(localized: "Results for “%@”: %@"), String(describing: store.query.truncatedString(count: 7)), String(describing: store.totalCount)))
           .font(.B2_M)
           .foregroundStyle(.caption2)
           .lineLimit(1)
@@ -36,7 +36,7 @@ extension SearchResultView {
             store.send(.categoryButtonTapped)
           } label: {
             HStack(spacing: 8) {
-              Text(store.selectedCategoryTitle.truncatedString(count: 5))
+              Text(store.selectedCategoryTitle == "카테고리" ? String(localized: "Category") : store.selectedCategoryTitle.truncatedString(count: 5))
                 .padding(.leading, 18)
                 .foregroundStyle(.caption1)
                 .font(.B2_M)
@@ -64,7 +64,7 @@ extension SearchResultView {
             } label: {
               ArticleCard(
                 title: result.title,
-                categoryName: result.category?.categoryName ?? "전체",
+                categoryName: result.category?.categoryName ?? String(localized: "All"),
                 imageURL: result.imageURL ?? "notImage",
                 linkURL: result.urlString,
                 dateString: result.createAt.formattedKoreanDate()
@@ -89,8 +89,8 @@ extension SearchResultView {
     .background(Color.clear)
     .sheet(item: $store.scope(state: \.selectBottomSheet, action: \.selectBottomSheet)) { store in
       TCASelectBottomSheet(
-        title: "카테고리 선택",
-        buttonTitle: "선택하기",
+        title: String(localized: "Select category"),
+        buttonTitle: String(localized: "Select"),
         store: store
       )
       .presentationDetents([.medium])

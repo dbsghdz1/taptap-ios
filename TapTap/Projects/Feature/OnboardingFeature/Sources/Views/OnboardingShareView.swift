@@ -27,7 +27,7 @@ extension OnboardingShareView: View {
       }
       VStack(spacing: 0) {
         HStack(spacing: 8) {
-          Text("Safari에서 작성한 내용 공유하기")
+          Text(String(localized: "Share from Safari"))
             .font(.H2)
             .foregroundStyle(.text1)
             Text("\(3)/\(3)")
@@ -38,14 +38,14 @@ extension OnboardingShareView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.leading, 20)
 
-        Text("하이라이트와 메모를 함께 저장하기 위해")
+        Text(String(localized: "To save highlights and notes,"))
           .font(.C1)
           .foregroundStyle(.caption2)
           .frame(maxWidth: .infinity, alignment: .leading)
           .padding(.leading, 20)
           .padding(.top, 8)
 
-        Text("Safari에서 바로 공유를 권장해요")
+        Text(String(localized: "share directly from Safari."))
           .font(.B1_SB)
           .foregroundStyle(.caption2)
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -58,7 +58,7 @@ extension OnboardingShareView: View {
 
       Spacer()
       VStack(spacing: 0) {
-        MainButton("다음", hasGradient: true) {
+        MainButton(String(localized: "Next"), hasGradient: true) {
           store.send(.nextButtonTapped)
         }
         .buttonStyle(.plain)
@@ -67,7 +67,7 @@ extension OnboardingShareView: View {
         Button(action: {
           store.send(.skipButtonTapped)
         }) {
-          Text("건너뛰기")
+          Text(String(localized: "Skip"))
             .font(.C2)
             .foregroundStyle(.caption2)
             .underline()

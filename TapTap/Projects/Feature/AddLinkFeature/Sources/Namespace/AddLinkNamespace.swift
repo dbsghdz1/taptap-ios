@@ -1,3 +1,4 @@
+import Foundation
 //
 //  AddLinkNamespace.swift
 //  Feature
@@ -6,11 +7,11 @@
 //
 
 enum AddLinkNamespace {
-  static let naviTitle = "링크 추가하기"
-  static let addLink = "추가할 링크"
-  static let placeHoler = "링크를 입력해주세요"
-  static let selectCategory = "카테고리 선택"
-  static let newCategory = "새 카테고리"
-  static let count = "개"
-  static let ctaButtonTitle = "추가하기"
+  static let naviTitle = String(localized: "Add link")
+  static let addLink = String(localized: "Link to add")
+  static let placeHoler = String(localized: "Enter a valid link")
+  static let selectCategory = String(localized: "Select category")
+  static let newCategory = String(localized: "New category")
+  static let count = String(localized: "count.unit")
+  static let ctaButtonTitle = String(localized: "Add")
 }

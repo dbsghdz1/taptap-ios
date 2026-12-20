@@ -17,15 +17,15 @@ extension OnboardingSafariShare: View {
   public var body: some View {
     HStack(spacing: 10) {
       VStack {
-        Text("Safari에서 공유하기")
+        Text(String(localized: "Share from Safari"))
           .font(.B2_SB)
           .foregroundStyle(.bl6)
         
         VStack(spacing: 0) {
           Group {
-            Text("하이라이트와 메모가")
+            Text(String(localized: "Highlights and notes"))
               .padding(.top, 24)
-            Text("모두 저장돼요")
+            Text(String(localized: "are saved together"))
           }
           .font(.B2_M)
           .foregroundStyle(.caption1)
@@ -41,15 +41,15 @@ extension OnboardingSafariShare: View {
       }
       
       VStack {
-        Text("탭탭에서 추가하기")
+        Text(String(localized: "Add in TapTap"))
           .font(.B2_SB)
           .foregroundStyle(.caption1)
         
         VStack(spacing: 0) {
           Group {
-            Text("하이라이트와 메모 없이")
+            Text(String(localized: "Without highlights or notes,"))
               .padding(.top, 24)
-            Text("링크 주소만 저장돼요")
+            Text(String(localized: "only the link is saved"))
           }
           .font(.B2_M)
           .foregroundStyle(.caption1)

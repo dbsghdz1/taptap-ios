@@ -1,0 +1,1 @@
+Fixed a blank screen that could not be closed when sharing text. If the text contains a link, you can now save it.

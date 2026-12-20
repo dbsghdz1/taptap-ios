@@ -24,7 +24,7 @@ extension DeleteCategoryView: View {
   public var body: some View {
     VStack(spacing: 15) {
       TopAppBarDefaultRightIconx(
-        title: "카테고리 삭제하기",
+        title: String(localized: "Delete category"),
         onTapBackButton: { store.send(.backButtonTapped) }
       )
       CategoryGridView(
@@ -34,7 +34,7 @@ extension DeleteCategoryView: View {
         )
       )
       MainButton(
-        "(\(store.selectedCategories.count)) 삭제하기",
+        String(format: String(localized: "Delete (%@)"), String(describing: store.selectedCategories.count)),
         style: .danger,
         isDisabled: store.selectedCategories.isEmpty
       ) {
@@ -48,11 +48,11 @@ extension DeleteCategoryView: View {
         ZStack {
           Color.dim.ignoresSafeArea()
           AlertDialog(
-            title: "\(store.selectedCategories.count)개의 카테고리를 삭제할까요?",
-            subtitle: "포함된 링크는 전체 카테고리로 이동돼요",
-            cancelTitle: "취소",
+            title: String(format: String(localized: "Delete selected categories (%@)?"), String(describing: store.selectedCategories.count)),
+            subtitle: String(localized: "Links will stay in All."),
+            cancelTitle: String(localized: "Cancel"),
             onCancel: { store.send(.confirmAlertDismissed) },
-            buttonType: .delete(title: "삭제", action: {
+            buttonType: .delete(title: String(localized: "Delete"), action: {
               store.send(.confirmAlertConfirmButtonTapped)
             })
           )

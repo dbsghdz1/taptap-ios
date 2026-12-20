@@ -11,9 +11,9 @@ public enum ShellGuide: String, CaseIterable, Identifiable {
 
   var title: String {
     switch self {
-    case .safariExtension: return "Safari 확장 켜기"
-    case .highlight: return "하이라이트 연습하기"
-    case .share: return "Safari에서 공유로 저장하기"
+    case .safariExtension: return String(localized: "Enable the Safari extension")
+    case .highlight: return String(localized: "Practice highlighting")
+    case .share: return String(localized: "Save via Safari sharing")
     }
   }
 

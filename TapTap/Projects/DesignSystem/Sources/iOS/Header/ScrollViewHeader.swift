@@ -30,7 +30,7 @@ public struct ScrollViewHeader {
 extension ScrollViewHeader: View {
   public var body: some View {
     HStack(spacing: 0) {
-      Text(headerTitle.rawValue)
+      Text(NSLocalizedString(headerTitle.rawValue, comment: ""))
         .font(.B1_SB)
         .foregroundStyle(.caption1)
         .padding(.leading, 6)
@@ -41,7 +41,7 @@ extension ScrollViewHeader: View {
           onTap?()
         } label: {
           HStack(spacing: 0) {
-            Text(buttonTitle.rawValue)
+            Text(NSLocalizedString(buttonTitle.rawValue, comment: ""))
               .font(.B2_M)
               .foregroundStyle(.caption1)
             Image(icon: Icon.smallChevronRight)

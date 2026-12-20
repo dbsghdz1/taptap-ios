@@ -178,7 +178,7 @@ private extension LinkListFeature {
     case .editSheet(.presented(.delegate(.moveLink))):
       state.editSheet = nil
       if state.articleList.link.isEmpty {
-        return .send(.showAlert(title: "이 카테고리에 이동할 링크가 없어요", tint: .alert))
+        return .send(.showAlert(title: String(localized: "No links to move in this category"), tint: .alert))
       }
       return .send(.delegate(.route(.moveLink(
         allLinks: state.articleList.link,
@@ -208,7 +208,7 @@ private extension LinkListFeature {
     case .editSheet(.presented(.delegate(.deleteLink))):
       state.editSheet = nil
       if state.articleList.link.isEmpty {
-        return .send(.showAlert(title: "이 카테고리에 삭제할 링크가 없어요", tint: .alert))
+        return .send(.showAlert(title: String(localized: "No links to delete in this category"), tint: .alert))
       }
       return .send(.delegate(.route(.deleteLink(
         allLinks: state.articleList.link,
@@ -301,7 +301,7 @@ private extension LinkListFeature {
       
     case .fetchLinksResponseFailed:
       state.isFetching = false
-      return .send(.showAlert(title: "링크를 불러오지 못했어요", tint: .danger))
+      return .send(.showAlert(title: String(localized: "Couldn’t load the link"), tint: .danger))
     case let .fetchLinksResponse(items):
       state.isFetching = false
 

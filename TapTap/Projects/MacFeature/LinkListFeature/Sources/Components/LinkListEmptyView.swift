@@ -19,7 +19,7 @@ struct LinkListEmptyView: View {
         .scaledToFit()
         .frame(width: 160, height: 160)
       
-      Text("아직 저장한 링크가 없어요")
+      Text(String(localized: "No saved links yet"))
         .font(.B1_M)
         .foregroundStyle(Color.caption3)
         .padding(.bottom, 80)
@@ -32,7 +32,7 @@ struct LinkListEmptyView: View {
             .aspectRatio(contentMode: .fit)
             .frame(width: 24, height: 24)
             .foregroundStyle(.textw)
-          Text("새 링크 추가하기")
+          Text(String(localized: "Add link"))
             .font(.H4_SB)
             .foregroundStyle(.textw)
             .padding(.horizontal, 6)

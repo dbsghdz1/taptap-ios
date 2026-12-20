@@ -18,7 +18,7 @@ public extension SearchQueryEmptyView {
       Image(icon: "MacEmptySearchImage")
         .frame(width: 100, height: 100)
       
-      Text("아직 검색 기록이 없어요")
+      Text(String(localized: "No recent searches"))
         .font(.B1_M)
         .foregroundStyle(.caption3)
     }

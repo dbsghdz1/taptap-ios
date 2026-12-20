@@ -30,7 +30,7 @@ public struct JNTextField: View {
   public init(
     text: Binding<String>,
     style: Binding<JNTextFieldStyle> = .constant(.default),
-    placeholder: String = "링크를 입력해주세요",
+    placeholder: String = String(localized: "Enter a valid link"),
     caption: String = "",
     header: String = ""
   ) {
@@ -79,7 +79,7 @@ public struct JNTextField: View {
           .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
               Spacer()
-              Button("완료") {
+              Button(String(localized: "Done")) {
                 isFocused = false
               }
             }

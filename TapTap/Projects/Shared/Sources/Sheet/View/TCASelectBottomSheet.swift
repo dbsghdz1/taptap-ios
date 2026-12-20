@@ -48,8 +48,8 @@ extension TCASelectBottomSheet {
 
 #Preview {
   TCASelectBottomSheet(
-    title: "카테고리 선택",
-    buttonTitle: "선택하기",
+    title: String(localized: "Select category"),
+    buttonTitle: String(localized: "Select"),
     store: Store(
       initialState: SelectBottomSheetFeature.State(),
       reducer: { SelectBottomSheetFeature() }

@@ -21,7 +21,7 @@ extension CategoryFavoriteView: View {
         Color.clear
           .frame(width: 44, height: 44)
           .allowsHitTesting(false)
-        Text("즐겨찾기")
+        Text(String(localized: "Favorites"))
           .font(.B1_SB)
           .foregroundStyle(.text1)
           .frame(maxWidth: .infinity, alignment: .center)
@@ -56,7 +56,7 @@ extension CategoryFavoriteView: View {
             .foregroundStyle(.icon)
             .padding(10)
             .contentShape(Rectangle())
-          Text(store.isFavorite ? "즐겨찾기 해제" : "즐겨찾기 추가")
+          Text(store.isFavorite ? String(localized: "Remove from favorites") : String(localized: "Add to favorites"))
             .font(.B1_M)
             .foregroundStyle(.text1)
             .frame(maxWidth: .infinity, alignment: .leading)

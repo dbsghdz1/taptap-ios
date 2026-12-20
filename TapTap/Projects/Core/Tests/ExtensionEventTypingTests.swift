@@ -17,6 +17,22 @@ final class ExtensionEventTypingTests: XCTestCase {
     XCTAssertEqual(typed["count"], .int(3))
   }
 
+  func test_글_알림_이벤트의_속성도_타입을_되돌린다() {
+    let typed = ExtensionEventTyping.typedProperties([
+      "surface": "share_extension",
+      "option": ArticleReminderOption.tomorrowEvening.rawValue,
+      "lead_hours": "27",
+      "is_change": "false",
+      "is_granted": "true"
+    ])
+
+    XCTAssertEqual(typed["surface"], .string("share_extension"))
+    XCTAssertEqual(typed["option"], .string("tomorrow_evening"))
+    XCTAssertEqual(typed["lead_hours"], .int(27))
+    XCTAssertEqual(typed["is_change"], .bool(false))
+    XCTAssertEqual(typed["is_granted"], .bool(true))
+  }
+
   func test_숫자가_아닌_값은_문자열로_남는다() {
     XCTAssertEqual(ExtensionEventTyping.typedValue(forKey: "count", rawValue: "many"), .string("many"))
   }

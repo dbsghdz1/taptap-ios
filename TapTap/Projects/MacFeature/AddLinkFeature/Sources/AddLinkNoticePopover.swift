@@ -32,18 +32,18 @@ public struct AddLinkNoticePopover: View {
 
       HStack(spacing: 10) {
         guideColumn(
-          label: "Safari에서 공유하기",
+          label: String(localized: "Share from Safari"),
           labelColor: Color.bl6,
           cardBackground: Color.bl1,
-          message: "하이라이트와 메모가\n모두 저장돼요",
+          message: String(localized: "Highlights and notes are saved together"),
           image: DesignSystemAsset.safariShareGuide1.swiftUIImage
         )
 
         guideColumn(
-          label: "탭탭에서 추가하기",
+          label: String(localized: "Add in TapTap"),
           labelColor: Color.caption1,
           cardBackground: Color.n20,
-          message: "하이라이트와 메모 없이\n링크 주소만 저장돼요",
+          message: String(localized: "Only the link is saved, without highlights or notes"),
           image: DesignSystemAsset.safariShareGuide2.swiftUIImage
         )
       }
@@ -62,7 +62,7 @@ public struct AddLinkNoticePopover: View {
 
   private var titleRow: some View {
     HStack(spacing: 0) {
-      Text("링크 자체 추가 시 주의 사항")
+      Text(String(localized: "Adding a link manually"))
         .font(.system(size: 16, weight: .semibold))
         .foregroundStyle(Color.text1)
         .padding(.leading, 22)
@@ -80,14 +80,14 @@ public struct AddLinkNoticePopover: View {
           .macHoverBackground(cornerRadius: 8, style: .continuous, normal: .clear, hovered: .n30)
       }
       .buttonStyle(.plain)
-      .accessibilityLabel("닫기")
+      .accessibilityLabel(String(localized: "Close"))
       .padding(.trailing, 12)
     }
     .frame(height: 40)
   }
 
   private var subtitleText: AttributedString {
-    var text = AttributedString("하이라이트와 메모를 함께 저장하기 위해 Safari에서 바로 공유를 권장해요")
+    var text = AttributedString(String(localized: "Share directly from Safari to save your highlights and notes."))
     text.foregroundColor = Color.caption1
 
     if let range = text.range(of: "Safari") {
@@ -148,7 +148,7 @@ public struct AddLinkNoticePopover: View {
         }
         .frame(width: 32, height: 32)
 
-        Text("다시 보지 않기")
+        Text(String(localized: "Don’t show again"))
           .font(.system(size: 12, weight: .medium))
           .foregroundStyle(Color.caption1)
           .padding(.trailing, 10)
@@ -156,6 +156,6 @@ public struct AddLinkNoticePopover: View {
       .macHoverBackground(cornerRadius: 8, style: .continuous, normal: .clear, hovered: .n20)
     }
     .buttonStyle(.plain)
-    .accessibilityLabel("다시 보지 않기")
+    .accessibilityLabel(String(localized: "Don’t show again"))
   }
 }

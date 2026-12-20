@@ -19,7 +19,7 @@ public struct SearchDeleteButton: View {
 public extension SearchDeleteButton {
   var body: some View {
     Button(action: action) {
-      Text("전체 삭제")
+      Text(String(localized: "Clear all"))
         .font(.B2_M)
         .foregroundStyle(.caption1)
         .frame(width: 64, height: 28)

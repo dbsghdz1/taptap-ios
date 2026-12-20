@@ -26,7 +26,7 @@ struct SettingAlertView: View {
     NavigationStack(path: $path) {
       VStack {
         HStack {
-          Text("설정")
+          Text(String(localized: "Settings"))
             .font(.B1_SB)
             .foregroundStyle(.text1)
           Spacer()
@@ -101,17 +101,17 @@ struct SettingAlertView: View {
 
   @ViewBuilder
   private var infoRows: some View {
-    SettingRowButton(type: .text(appVersion), icon: MacIcon.info, title: "앱 버전")
+    SettingRowButton(type: .text(appVersion), icon: MacIcon.info, title: String(localized: "App version"))
 
-    SettingRowButton(icon: MacIcon.shield, title: "개인정보 처리방침") {
+    SettingRowButton(icon: MacIcon.shield, title: String(localized: "Privacy policy")) {
       path.append(SettingDestination.privacy)
     }
 
-    SettingRowButton(icon: MacIcon.file, title: "서비스 이용약관") {
+    SettingRowButton(icon: MacIcon.file, title: String(localized: "Terms of use")) {
       path.append(SettingDestination.terms)
     }
 
-    SettingRowButton(icon: MacIcon.opensource, title: "사용된 오픈 소스") {
+    SettingRowButton(icon: MacIcon.opensource, title: String(localized: "Open source licenses")) {
       path.append(SettingDestination.opensource)
     }
   }

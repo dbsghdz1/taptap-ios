@@ -21,6 +21,7 @@ struct PadHomeView: View {
     recentService: DefaultRecentSearchService()
   )
   @State private var addLinkRequest: String?
+  @State private var openArticleRequest: String?
   @State private var presentedGuide: ShellGuide?
   @State private var presentedLayout: Layout?
   @State private var hasPresentedLayout = false
@@ -86,10 +87,11 @@ struct PadHomeView: View {
       searchViewModel: searchViewModel,
       options: ShellOptions(
         listHeader: homeStore.state.isGuideCardVisible ? AnyView(HomeGuideCard(store: homeStore)) : nil,
-        guides: ShellGuide.allCases,
+        guides: ShellGuide.allCases.filter { $0 != .share || Constants.showsKoreanGuideVideos },
         onGuideTap: openGuide
       ),
-      addLinkRequest: $addLinkRequest
+      addLinkRequest: $addLinkRequest,
+      openArticleRequest: $openArticleRequest
     )
     .modelContainer(AppGroupContainer.shared)
     .overlay(alignment: .bottom) {
@@ -99,6 +101,7 @@ struct PadHomeView: View {
         .padding(.bottom, 24)
     }
     .homeLifecycle(store: homeStore)
+    .onArticleReminderRequest { openArticleRequest = $0 }
     .onAppear {
       ShellEvents.handler = { event in
         event.tracked.forEach { analytics.track($0) }
@@ -111,7 +114,8 @@ struct PadHomeView: View {
           homeStore.send(.refresh)
         case .categoryCreated(let totalCount):
           analytics.setUserProperty(.categoryCount(totalCount))
-        case .linksDeleted:
+        case .linksDeleted(let ids):
+          ArticleReminder.cancel(articleIDs: ids)
           homeStore.send(.refresh)
         default:
           break

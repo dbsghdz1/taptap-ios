@@ -14,7 +14,7 @@ public struct SearchCategoryButton: View {
   private let action: () -> Void
   
   public init(
-    selectedCategory: String = "전체",
+    selectedCategory: String = String(localized: "All"),
     isExpanded: Bool = false,
     action: @escaping () -> Void
   ) {
@@ -28,7 +28,7 @@ public extension SearchCategoryButton {
   var body: some View {
     Button(action: action) {
       HStack(spacing: 0) {
-        Text(selectedCategory)
+        Text(selectedCategory == "전체" ? String(localized: "All") : selectedCategory)
           .font(.B2_M)
           .foregroundStyle(.caption1)
           .padding(.horizontal, 8)

@@ -17,6 +17,7 @@ import OnboardingFeature
 import OriginalFeature
 import SearchFeature
 import SettingFeature
+import Shared
 
 public struct AppCoordinatorView: View {
   let store: StoreOf<AppCoordinator>
@@ -87,6 +88,9 @@ public struct AppCoordinatorView: View {
       case let .openSourceList(store):
         OpenSourceListView(store: store)
       }
+    }
+    .onArticleReminderRequest { articleID in
+      store.send(.openReminder(articleID: articleID))
     }
   }
 }

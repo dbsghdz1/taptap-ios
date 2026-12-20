@@ -16,7 +16,7 @@ struct ConfirmButton: View {
   let action: (() -> Void)?
   
   init(
-    title: String = "확인",
+    title: String = String(localized: "OK"),
     isOn: Bool = true,
     action: @escaping () -> Void,
   ) {

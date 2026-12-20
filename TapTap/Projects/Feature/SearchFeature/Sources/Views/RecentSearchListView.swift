@@ -21,14 +21,14 @@ extension RecentSearchListView {
   var body: some View {
     VStack(spacing: .zero) {
       HStack {
-        Text("최근 검색어")
+        Text(String(localized: "Recent searches"))
           .font(.B2_SB)
           .foregroundStyle(.caption2)
         Spacer()
         Button {
           store.send(.clear)
         } label: {
-          Text("전체 삭제")
+          Text(String(localized: "Clear all"))
             .font(.B2_M)
             .foregroundStyle(.caption2)
         }

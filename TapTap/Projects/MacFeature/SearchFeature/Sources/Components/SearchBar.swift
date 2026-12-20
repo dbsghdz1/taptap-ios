@@ -27,7 +27,7 @@ public struct SearchBar: View {
     HStack(spacing: 0) {
       ZStack(alignment: .leading) {
         if text.isEmpty {
-          Text("검색어를 입력해주세요")
+          Text(String(localized: "Search"))
             .font(.B1_SB)
             .foregroundStyle(.caption3)
         }

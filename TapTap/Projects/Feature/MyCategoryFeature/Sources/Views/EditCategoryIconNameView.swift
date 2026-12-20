@@ -35,22 +35,22 @@ extension EditCategoryIconNameView: View {
   public var body: some View {
     ZStack(alignment: .leading) {
       VStack(spacing: 0) {
-        TopAppBarDefaultRightIconx(title: "카테고리 수정하기") {
+        TopAppBarDefaultRightIconx(title: String(localized: "Edit category")) {
           store.send(.backButtonTapped)
         }
         
         JNTextField(
           text: $store.categoryName.sending(\.setCategoryName),
           style: $store.textFieldStyle.sending(\.setTextFieldStyle),
-          placeholder: "카테고리명을 입력해주세요",
-          caption: "이미 존재하는 카테고리예요",
-          header: "카테고리명"
+          placeholder: String(localized: "Enter a category name"),
+          caption: String(localized: "This category already exists"),
+          header: String(localized: "Category name")
         )
         .focused($isFocused)
 
         CategoryIconScrollView(selectedIcon: $store.selectedIcon.sending(\.selectIcon))
         MainButton(
-          "완료",
+          String(localized: "Done"),
           isDisabled: store.categoryName.isEmpty,
           hasGradient: true
         ) {
@@ -83,11 +83,11 @@ extension EditCategoryIconNameView: View {
         ZStack {
           Color.dim.ignoresSafeArea()
           AlertDialog(
-            title: "카테고리 수정을 중단할까요?",
-            subtitle: "페이지를 나가면 수정사항이 저장되지 않아요",
-            cancelTitle: "취소",
+            title: String(localized: "Discard changes to this category?"),
+            subtitle: String(localized: "If you leave, your changes won’t be saved."),
+            cancelTitle: String(localized: "Cancel"),
             onCancel: { store.send(.confirmAlertDismissed) },
-            buttonType: .move(title: "나가기", action: {
+            buttonType: .move(title: String(localized: "Leave"), action: {
               store.send(.confirmAlertConfirmButtonTapped)
             })
           )

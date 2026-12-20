@@ -15,14 +15,12 @@ public extension Int {
   /// 같은 개수가 화면마다 "4,009개"와 "4009개"로 갈리던 원인이라 표기를 여기서 한 번만 정합니다.
   var linkCountText: String {
     let number = Self.linkCountFormatter.string(from: NSNumber(value: self)) ?? "\(self)"
-    return "\(number)개"
+    return String(format: String(localized: "count.value"), String(describing: number))
   }
 
   private static let linkCountFormatter: NumberFormatter = {
     let formatter = NumberFormatter()
     formatter.numberStyle = .decimal
-    formatter.groupingSeparator = ","
-    formatter.groupingSize = 3
     return formatter
   }()
 }

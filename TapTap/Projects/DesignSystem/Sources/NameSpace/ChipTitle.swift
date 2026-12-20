@@ -1,3 +1,4 @@
+import Foundation
 //
 //  ChipButton.swift
 //  DesignSystem
@@ -6,6 +7,6 @@
 //
 
 enum ChipTitle {
-  static let edit = "수정"
-  static let done = "완료"
+  static let edit = String(localized: "Edit")
+  static let done = String(localized: "Done")
 }

@@ -16,15 +16,15 @@ struct SafariInfoView: View {
   
   var body: some View {
     VStack(spacing: 0) {
-      Text("링크 자체 추가 시, 주의 사항")
+      Text(String(localized: "Adding a link manually"))
         .font(.B1_SB)
         .foregroundStyle(.text1)
         .padding(.top, 28)
         .padding(.bottom, 20)
-      Text("하이라이트와 메모를 함께 저장하기 위해")
+      Text(String(localized: "To save highlights and notes,"))
         .font(.C1)
         .foregroundStyle(.caption1)
-      Text("Safari에서 바로 공유를 권장해요")
+      Text(String(localized: "share directly from Safari."))
         .font(.B1_SB)
         .foregroundStyle(.caption1)
       OnboardingSafariShare()
@@ -38,7 +38,7 @@ struct SafariInfoView: View {
             .resizable()
             .scaledToFit()
             .frame(width: 15, height: 15)
-          Text("다시 보지 않기")
+          Text(String(localized: "Don’t show again"))
             .font(.B2_M)
             .foregroundStyle(.caption1)
         }
@@ -46,7 +46,7 @@ struct SafariInfoView: View {
       .frame(height: 32)
       .padding(.vertical, 24)
 
-      MainButton("확인했어요", hasGradient: true) {
+      MainButton(String(localized: "Got it"), hasGradient: true) {
         if isOn {
           UserDefaults.standard.set(true, forKey: "safariInfo")
         }

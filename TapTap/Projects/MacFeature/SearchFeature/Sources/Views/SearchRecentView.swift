@@ -31,7 +31,7 @@ public extension SearchRecentView {
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       HStack {
-        Text("최근 검색어")
+        Text(String(localized: "Recent searches"))
           .font(.B2_M)
           .foregroundStyle(.caption2)
         Spacer()

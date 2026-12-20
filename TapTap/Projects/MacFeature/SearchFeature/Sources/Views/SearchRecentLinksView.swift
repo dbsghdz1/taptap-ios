@@ -41,7 +41,7 @@ public extension SearchRecentLinksView {
       }
       
       HStack {
-        Text("최근 본 링크")
+        Text(String(localized: "Recently viewed"))
           .font(.B2_M)
           .foregroundStyle(.caption2)
       }

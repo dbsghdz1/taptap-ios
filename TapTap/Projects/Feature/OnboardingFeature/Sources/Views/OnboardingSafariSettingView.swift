@@ -10,6 +10,7 @@ import SwiftUI
 import ComposableArchitecture
 
 import DesignSystem
+import Shared
 
 public struct OnboardingSafariSettingView {
   @Bindable var store: StoreOf<OnboardingSafariSettingFeature>
@@ -34,7 +35,7 @@ extension OnboardingSafariSettingView: View {
       Spacer()
       HStack(spacing: 8) {
         MainButton2(
-          "설정하기",
+          String(localized: "Set up"),
           style: store.opensSettingsDirectly ? .deep : .soft,
           hasGradient: false
         ) {
@@ -43,7 +44,7 @@ extension OnboardingSafariSettingView: View {
         .buttonStyle(.plain)
 
         MainButton2(
-          "다음",
+          String(localized: "Next"),
           style: store.opensSettingsDirectly ? .soft : .deep,
           isDisabled: false
         ) {
@@ -66,11 +67,11 @@ extension OnboardingSafariSettingView: View {
         ZStack {
           Color.dim.ignoresSafeArea()
           AlertDialog(
-            title: "Safari 권한 허용을 확인해주세요",
-            subtitle: "권한을 설정하지 않으면\n제공하는 기능 사용이 제한돼요!",
-            cancelTitle: "취소",
+            title: String(localized: "Check Safari permissions"),
+            subtitle: String(localized: "Some features need Safari permissions."),
+            cancelTitle: String(localized: "Cancel"),
             onCancel: { store.send(.alertCancelButtonTapped) },
-            buttonType: .move(title: "확인", action: { store.send(.alertConfirmButtonTapped) })
+            buttonType: .move(title: String(localized: "OK"), action: { store.send(.alertConfirmButtonTapped) })
           )
           .offset(y: 4)
         }
@@ -99,7 +100,9 @@ extension OnboardingSafariSettingView {
     isOpeningSettings = true
 
     Task {
-      await playGuideVideo()
+      if Constants.showsKoreanGuideVideos {
+        await playGuideVideo()
+      }
       if store.opensSettingsDirectly {
         store.send(.settingButtonTapped)
       } else {

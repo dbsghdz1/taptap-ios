@@ -57,7 +57,7 @@ extension SearchCategoryDropdownRow {
   var body: some View {
     Button(action: onTap) {
       HStack {
-        Text(title)
+        Text(title == "전체" ? String(localized: "All") : title)
           .font(.B2_M)
           .foregroundStyle(.caption1)
         Spacer()

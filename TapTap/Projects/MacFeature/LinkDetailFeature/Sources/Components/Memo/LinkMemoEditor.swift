@@ -49,7 +49,7 @@ extension LinkMemoEditor {
         .frame(width: 24, height: 24)
         .padding(.leading, 10)
       
-      Text("추가 메모")
+      Text(String(localized: "Notes"))
         .font(.B1_M)
         .foregroundStyle(.text1)
       
@@ -78,7 +78,7 @@ extension LinkMemoEditor {
   private var textEditor: some View {
     ZStack(alignment: .topLeading) {
       if text.isEmpty && !isFocused {
-        Text("하이라이트에 대한 메모를 입력해주세요")
+        Text(String(localized: "Write a note"))
           .font(.B3_R_HLM)
           .foregroundStyle(.caption3)
           .padding(.horizontal, 12)

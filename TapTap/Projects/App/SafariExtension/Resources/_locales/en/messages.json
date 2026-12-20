@@ -1,10 +1,29 @@
 {
-    "extension_name": {
-        "message": "safariExtension",
-        "description": "The display name for the extension."
-    },
-    "extension_description": {
-        "message": "This is safariExtension. You should tell us what your extension does here.",
-        "description": "Description of what the extension does."
-    }
+  "extension_name": {
+    "message": "TapTap"
+  },
+  "extension_description": {
+    "message": "Highlight text and take notes as you read in Safari."
+  },
+  "enabled": {
+    "message": "TapTap is on"
+  },
+  "hint": {
+    "message": "Double-tap a sentence you like as you read."
+  },
+  "deleteNote": {
+    "message": "Delete this highlight?"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "remove": {
+    "message": "Delete"
+  },
+  "placeholder": {
+    "message": "Write down a key point or thought"
+  },
+  "warning": {
+    "message": "Attached notes will also be deleted and can’t be recovered."
+  }
 }

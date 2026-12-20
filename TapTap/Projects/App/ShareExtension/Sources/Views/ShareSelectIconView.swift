@@ -32,7 +32,7 @@ extension ShareSelectIconView {
           .padding(.bottom, 8)
         selectCategoryIconView
         Spacer()
-        MainButton("추가하기", isDisabled: isSaveButtonDisabled) {
+        MainButton(String(localized: "Add"), isDisabled: isSaveButtonDisabled) {
           saveCategory()
         }
         .padding(.bottom, 16)
@@ -58,7 +58,7 @@ extension ShareSelectIconView {
         .padding(10)
         Spacer()
       }
-      Text("새 카테고리")
+      Text(String(localized: "New category"))
         .font(.H4_SB)
         .foregroundStyle(.text1)
       Spacer()
@@ -70,7 +70,7 @@ extension ShareSelectIconView {
   
   private var selectCategoryIconView: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("카테고리 아이콘")
+      Text(String(localized: "Category icon"))
         .font(.B2_SB)
         .foregroundStyle(.caption1)
         .padding(.leading, 20)

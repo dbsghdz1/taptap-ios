@@ -24,7 +24,7 @@ extension OnboardingSafariSetting: View {
   public var body: some View {
     VStack(spacing: 0) {
       HStack(spacing: 8) {
-        Text("Safari 권한 설정하기")
+        Text(String(localized: "Set up Safari permissions"))
           .font(.H2)
           .foregroundStyle(.text1)
         if showPage {
@@ -37,7 +37,7 @@ extension OnboardingSafariSetting: View {
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(.leading, 20)
       
-      Text("실시간 하이라이트와 메모 기능을 사용하기 위해")
+      Text(String(localized: "To highlight and take notes in Safari"))
         .font(.C1)
         .foregroundStyle(.caption2)
         .frame(maxWidth: .infinity, alignment: .leading)

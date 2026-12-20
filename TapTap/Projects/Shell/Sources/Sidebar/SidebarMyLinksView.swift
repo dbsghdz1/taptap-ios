@@ -22,11 +22,11 @@ struct SidebarMyLinksView: View {
         .frame(height: 1)
 
       HStack {
-        Text("내 링크")
+        Text(String(localized: "My links"))
           .font(.B2_M)
           .foregroundStyle(SidebarForeground.caption3)
         Spacer(minLength: 0)
-        SidebarPlusButton(accessibilityLabel: "링크 추가", action: onAddLink)
+        SidebarPlusButton(accessibilityLabel: String(localized: "Add link"), action: onAddLink)
       }
       .padding(.leading, 4)
 
@@ -36,7 +36,7 @@ struct SidebarMyLinksView: View {
             .resizable()
             .scaledToFit()
             .frame(width: 24, height: 24)
-          Text("모두 보기")
+          Text(String(localized: "View all"))
             .font(.B1_SB)
             .foregroundStyle(SidebarForeground.text1)
             .frame(maxWidth: .infinity, alignment: .leading)

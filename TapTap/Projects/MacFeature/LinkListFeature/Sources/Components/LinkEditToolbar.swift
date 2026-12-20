@@ -30,7 +30,7 @@ struct LinkEditToolbar: View {
         
         HStack(spacing: 12) {
           toolbarActionButton(
-            title: "삭제",
+            title: String(localized: "Delete"),
             icon: Icon.trash,
             isEnabled: selectedCount > 0,
             foreground: .danger,
@@ -40,7 +40,7 @@ struct LinkEditToolbar: View {
           )
           
           toolbarActionButton(
-            title: "이동",
+            title: String(localized: "Move"),
             icon: Icon.openWindow,
             isEnabled: selectedCount > 0,
             foreground: .textw,
@@ -63,7 +63,7 @@ struct LinkEditToolbar: View {
 
 private extension LinkEditToolbar {
   var toolbarTitle: String {
-    selectedCount > 0 ? "\(selectedCount.linkCountText)의 링크 선택됨" : "링크 편집하기"
+    selectedCount > 0 ? String(format: String(localized: "Selected links: %@"), String(describing: selectedCount.linkCountText)) : String(localized: "Edit links")
   }
   
   func toolbarActionButton(

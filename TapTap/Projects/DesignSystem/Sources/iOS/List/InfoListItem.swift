@@ -95,8 +95,8 @@ extension InfoListItem {
 
 #Preview {
   VStack(spacing: .zero) {
-    InfoListItem(icon: Icon.info, title: "앱 버전", trailing: .text { "1.0.0" } )
-    InfoListItem(icon: Icon.shield, title: "개인정보 처리방침")
+    InfoListItem(icon: Icon.info, title: String(localized: "App version"), trailing: .text { "1.0.0" } )
+    InfoListItem(icon: Icon.shield, title: String(localized: "Privacy policy"))
   }
   .padding()
 }

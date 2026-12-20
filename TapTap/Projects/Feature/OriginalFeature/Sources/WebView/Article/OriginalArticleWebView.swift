@@ -83,7 +83,7 @@ public struct OriginalArticleWebView: UIViewRepresentable {
     }
     
     guard let articleURL = URL(string: articleItem.urlString) else {
-      onLoadEvent(.failed(message: "원문 주소가 올바르지 않습니다."))
+      onLoadEvent(.failed(message: String(localized: "Invalid article URL.")))
 #if DEBUG
       print("[OriginalArticleWebView] event=invalid_url url=\(articleItem.urlString)")
 #endif

@@ -23,13 +23,13 @@ TapTap.customAlert = {
     this.overlay.id = 'taptap-custom-alert-overlay';
     this.overlay.innerHTML = `
       <div class="modal-content">
-        <h3 class="taptap-alert-title">메모를 삭제할까요?</h3>
+        <h3 class="taptap-alert-title">${browser.i18n.getMessage('deleteNote')}</h3>
         <p class="taptap-alert-message"></p>
         <div class="modal-separator"></div>
         <div class="modal-buttons">
-          <button class="taptap-alert-button cancel">취소</button>
+          <button class="taptap-alert-button cancel">${browser.i18n.getMessage('cancel')}</button>
           <div class="vertical-separator"></div>
-          <button class="taptap-alert-button confirm delete-btn">삭제</button>
+          <button class="taptap-alert-button confirm delete-btn">${browser.i18n.getMessage('remove')}</button>
         </div>
       </div>
     `;

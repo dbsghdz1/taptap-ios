@@ -36,7 +36,7 @@ extension ArticleFilterList: View {
   private var infoContents: some View {
     HStack(spacing: .zero) {
       HStack(spacing: 0) {
-        Text("총 ")
+        Text(String(localized: "Total:"))
           .font(.B1_M)
           .foregroundStyle(.caption1)
         
@@ -44,7 +44,7 @@ extension ArticleFilterList: View {
           .font(.B1_SB)
           .foregroundStyle(.caption1)
         
-        Text("개")
+        Text(String(localized: "count.unit"))
           .font(.B1_M)
           .foregroundStyle(.caption1)
       }
@@ -60,7 +60,7 @@ extension ArticleFilterList: View {
       Button {
         store.send(.sortOrderChanged(.oldest))
       } label: {
-        Text("오래된순")
+        Text(String(localized: "Oldest first"))
           .font(store.sortOrder == .oldest ? .B2_M : .C2)
           .foregroundStyle(
             store.sortOrder == .oldest ? .caption1 : .caption2
@@ -76,7 +76,7 @@ extension ArticleFilterList: View {
       Button {
         store.send(.sortOrderChanged(.latest))
       } label: {
-        Text("최신순")
+        Text(String(localized: "Newest first"))
           .font(store.sortOrder == .latest ? .B2_M : .C2)
           .foregroundStyle(
             store.sortOrder == .latest ? .caption1 : .caption2

@@ -34,9 +34,9 @@ extension AddCategoryView: View {
         JNTextField(
           text: $store.categoryName,
           style: $store.textFieldStyle.sending(\.setTextFieldStyle),
-          placeholder: "카테고리명을 입력해주세요",
-          caption: "이미 존재하는 카테고리예요",
-          header: "카테고리명"
+          placeholder: String(localized: "Enter a category name"),
+          caption: String(localized: "This category already exists"),
+          header: String(localized: "Category name")
         )
         .focused($isFocused)
         
@@ -125,11 +125,11 @@ extension AddCategoryView: View {
         ZStack {
           Color.dim.ignoresSafeArea()
           AlertDialog(
-            title: "카테고리 추가를 중단할까요?",
-            subtitle: "페이지를 나가면 카테고리가 저장되지 않아요",
-            cancelTitle: "취소",
+            title: String(localized: "Stop adding this category?"),
+            subtitle: String(localized: "If you leave, this category won’t be saved."),
+            cancelTitle: String(localized: "Cancel"),
             onCancel: { store.send(.confirmAlertDismissed)},
-            buttonType: .confirm(title: "나가기", action: {
+            buttonType: .confirm(title: String(localized: "Leave"), action: {
               store.send(.confirmAlertConfirmButtonTapped)
             })
           )

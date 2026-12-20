@@ -15,7 +15,9 @@ import Core
 struct ShareBottomSheetView: View {
   @Query(sort: [SortDescriptor<CategoryItem>(\.createdAt, order: .reverse)]) private var categories: [CategoryItem]
   @State private var selectedCategory: CategoryItem? = nil
+  @State private var reminder: ShareReminder?
   let saveAction: (CategoryItem?) -> Void
+  let onReminderChange: (ShareReminder?) -> Void
 }
 
 // MARK: - View
@@ -30,7 +32,9 @@ extension ShareBottomSheetView {
           CategoryListView
             .frame(height: 109)
           Spacer()
-          MainButton("저장") {
+          ReminderRowLink
+            .padding(.bottom, 12)
+          MainButton(String(localized: "Save")) {
             saveAction(selectedCategory)
           }
           .padding(.bottom, 16)
@@ -38,13 +42,16 @@ extension ShareBottomSheetView {
         .padding(.top, 8)
       }
     }
-    .frame(minHeight: 308)
+    .frame(minHeight: 404)
     .clipShape(RoundedRectangle(cornerRadius: 16))
+    .onChange(of: reminder) { _, reminder in
+      onReminderChange(reminder)
+    }
   }
   
   private var HeaderView: some View {
     HStack {
-      Text("카테고리 선택해주세요")
+      Text(String(localized: "Choose a category"))
         .font(.B1_SB)
         .foregroundStyle(.text1)
       Spacer()
@@ -60,7 +67,7 @@ extension ShareBottomSheetView {
               .foregroundStyle(.bl6)
               .padding(.leading, 10)
             
-            Text("새 카테고리")
+            Text(String(localized: "New category"))
               .font(.B2_SB)
               .foregroundStyle(.bl6)
               .padding(.trailing, 16)
@@ -76,11 +83,22 @@ extension ShareBottomSheetView {
     .padding(.horizontal, 20)
   }
   
+  private var ReminderRowLink: some View {
+    NavigationLink {
+      ShareReminderPickerView(selection: $reminder)
+    } label: {
+      ShareReminderRow(
+        timeText: reminder.map { ArticleReminderTime.text(for: $0.date, now: Date()) }
+      )
+      .padding(.horizontal, 20)
+    }
+  }
+
   private var CategoryListView: some View {
     ScrollView(.horizontal, showsIndicators: false) {
       LazyHStack(spacing: 16) {
         CategoryButton(
-          title: "전체",
+          title: String(localized: "All"),
           icon: "primaryCategoryIcon16",
           isOn: Binding(
             get: { self.selectedCategory == nil},

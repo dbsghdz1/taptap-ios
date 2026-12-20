@@ -17,7 +17,7 @@ extension OnboardingMemoChip: View {
   public var body: some View {
     VStack {
       HStack {
-        Text("하이라이트 문장을...")
+        Text(String(localized: "Highlight a sentence…"))
           .lineLimit(1)
           .font(.B2_M)
           .foregroundStyle(.chipPinkLine)

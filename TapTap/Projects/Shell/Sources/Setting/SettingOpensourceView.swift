@@ -25,7 +25,7 @@ struct SettingOpensourceView: View {
             .macHoverBackground(cornerRadius: 6, normal: .clear, hovered: .n30)
         }
         .buttonStyle(.plain)
-        Text("사용된 오픈 소스")
+        Text(String(localized: "Open source licenses"))
           .font(.B1_SB)
           .foregroundStyle(.text1)
           .padding(.leading, 10)

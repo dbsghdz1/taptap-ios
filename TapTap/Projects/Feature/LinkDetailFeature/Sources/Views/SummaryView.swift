@@ -89,7 +89,7 @@ extension SummaryView {
                 .toolbar {
                   ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button("완료") {
+                    Button(String(localized: "Done")) {
                       store.send(.saveCommentButtonTapped)
                     }
                   }
@@ -132,7 +132,7 @@ extension SummaryView {
             .toolbar {
               ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("완료") {
+                Button(String(localized: "Done")) {
                   store.send(.saveNewCommentButtonTapped)
                 }
               }

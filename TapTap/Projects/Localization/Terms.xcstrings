@@ -1,0 +1,88 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "terms.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Article 1 (Purpose)**\nThese Terms govern the rights, obligations, and responsibilities of TapTap (the “Company”) and users regarding the Company’s article summarization and clipping service (the “Service”).\n\n**Article 2 (Definitions)**\n“User” means anyone who uses the Service provided by the Company under these Terms.\nThe Service is available through the Safari extension and app without registration or login.\n\n**Article 3 (Effect and Changes to the Terms)**\nThese Terms take effect when posted within the Service.\nThe Company may amend these Terms as long as the amendments do not violate applicable laws, and will announce changes within the Service.\n\n**Article 4 (Provision and Changes to the Service)**\nThe Service may be temporarily suspended when unavoidable, including for system maintenance.\nThe Service’s features may change in accordance with Company policy.\n\n**Article 5 (Personal Information)**\nThe Company collects and uses only the minimum personal information necessary in connection with the Service.\nThe Company does not separately store users’ personal information or link it to login or membership information.\nOther matters concerning personal information are governed by the separate Privacy Policy.\n\n**Article 6 (Copyright)**\nCopyright in articles, images, summaries, and other content provided through the Service belongs to the original authors or other rightful owners.\nUsers may use this content only for personal, non-commercial purposes and within the scope set by the Company. Users are responsible for issues arising from violations.\n\n**Article 7 (Disclaimer)**\nThe Company is not liable for service interruptions caused by force majeure, including natural disasters.\nThe Company is also not liable for service disruptions attributable to a user.\n\n**Article 8 (Jurisdiction and Governing Law)**\nDisputes related to the Service are governed by the laws of the Republic of Korea, and the competent court is determined under the Civil Procedure Act.\n\nSupplementary Provision\nThese Terms take effect on October 31, 2025."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Artículo 1 (Objeto)**\nEstas condiciones regulan los derechos, obligaciones y responsabilidades de TapTap (la «Empresa») y sus usuarios respecto al servicio de resumen y guardado de artículos (el «Servicio»).\n\n**Artículo 2 (Definiciones)**\n«Usuario» es cualquier persona que utiliza el Servicio ofrecido por la Empresa conforme a estas condiciones.\nEl Servicio está disponible mediante la extensión de Safari y la aplicación, sin registro ni inicio de sesión.\n\n**Artículo 3 (Vigencia y modificación)**\nEstas condiciones entran en vigor al publicarse en el Servicio.\nLa Empresa puede modificarlas siempre que no infrinjan la legislación aplicable y anunciará los cambios en el Servicio.\n\n**Artículo 4 (Prestación y cambios del Servicio)**\nEl Servicio puede interrumpirse temporalmente por causas inevitables, como tareas de mantenimiento.\nLas funciones del Servicio pueden cambiar conforme a la política de la Empresa.\n\n**Artículo 5 (Datos personales)**\nLa Empresa recopila y utiliza únicamente los datos personales mínimos necesarios para prestar el Servicio.\nLa Empresa no almacena por separado los datos personales de los usuarios ni los vincula con información de acceso o de membresía.\nLos demás aspectos relativos a los datos personales se rigen por la Política de privacidad independiente.\n\n**Artículo 6 (Derechos de autor)**\nLos derechos de autor de los artículos, imágenes, resúmenes y demás contenidos del Servicio pertenecen a sus autores originales o titulares legítimos.\nEl usuario solo podrá utilizarlos con fines personales y no comerciales, dentro del alcance establecido por la Empresa. El usuario será responsable de los problemas derivados de su incumplimiento.\n\n**Artículo 7 (Exención de responsabilidad)**\nLa Empresa no será responsable de las interrupciones causadas por fuerza mayor, como desastres naturales.\nTampoco será responsable de los problemas del Servicio atribuibles al usuario.\n\n**Artículo 8 (Jurisdicción y ley aplicable)**\nLas controversias relativas al Servicio se regirán por las leyes de la República de Corea y el tribunal competente se determinará conforme a la Ley de Enjuiciamiento Civil.\n\nDisposición adicional\nEstas condiciones entran en vigor el 31 de octubre de 2025."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**第1条（目的）**\n本規約は、TapTap（以下「当社」）が提供する記事の要約および保存サービス（以下「本サービス」）の利用に関する当社と利用者の権利、義務および責任を定めるものです。\n\n**第2条（定義）**\n「利用者」とは、本規約に従って当社の本サービスを利用するすべての人をいいます。\n本サービスは、会員登録やログインをせずにSafari拡張機能およびアプリから利用できます。\n\n**第3条（規約の効力および変更）**\n本規約は、本サービス内に掲載した時点で効力を生じます。\n当社は、適用法令に違反しない範囲で本規約を変更でき、変更時は本サービス内で告知します。\n\n**第4条（サービスの提供および変更）**\nシステムの保守などやむを得ない場合、本サービスを一時停止することがあります。\n本サービスの内容は当社の方針により変更される場合があります。\n\n**第5条（個人情報）**\n当社は、本サービスの利用に関して必要最小限の個人情報のみを取得・利用します。\n当社は利用者の個人情報を別途保存せず、ログイン情報や会員情報にも紐付けません。\n個人情報に関するその他の事項は、別途定めるプライバシーポリシーに従います。\n\n**第6条（著作権）**\n本サービスで提供される記事、画像、要約その他のコンテンツの著作権は、各原著作者または正当な権利者に帰属します。\n利用者は当社が定める範囲内で、個人的かつ非商業的な目的に限り利用できます。違反により生じた問題は利用者本人が責任を負います。\n\n**第7条（免責）**\n当社は、自然災害などの不可抗力によるサービスの中断について責任を負いません。\n利用者の責に帰すべき事由によるサービス利用上の障害についても責任を負いません。\n\n**第8条（管轄裁判所および準拠法）**\n本サービスに関する紛争には大韓民国法を適用し、管轄裁判所は民事訴訟法に従います。\n\n附則\n本規約は2025年10月31日から施行します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**제1조(목적)**\n이 약관은 탭탭 TapTap(이하 '회사')이 제공하는 기사 요약 및 스크랩 서비스(이하 '서비스')의 이용과 관련하여 회사와 이용자 간의 권리, 의무 및 책임사항을 규정함을 목적으로 합니다.\n\n**제2조(정의)**\n'이용자'란 본 약관에 따라 회사가 제공하는 서비스를 이용하는 모든 자를 말합니다.\n본 서비스는 별도의 회원가입 또는 로그인 절차 없이 Safari 확장 기능 및 앱을 통해 이용할 수 있습니다.\n\n**제3조(약관의 효력 및 변경)**\n본 약관은 서비스 내에 게시함으로써 효력이 발생합니다.\n회사는 관련 법령을 위배하지 않는 범위 내에서 약관을 변경할 수 있으며, 변경 시 서비스 내에 공지합니다.\n\n**제4조(서비스의 제공 및 변경)**\n시스템 점검 등 불가피한 사유가 있는 경우 서비스 제공이 일시 중단될 수 있습니다.\n서비스의 내용은 회사의 정책에 따라 변경될 수 있습니다.\n\n**제5조(개인정보보호)**\n회사는 본 서비스 이용과 관련하여 최소한의 개인정보만을 수집·이용합니다.\n회사는 이용자의 개인정보를 별도로 저장하거나 로그인·회원정보와 연계하지 않습니다.\n기타 개인정보 관련 사항은 별도의 개인정보처리방침에 따릅니다.\n\n**제6조(저작권)**\n서비스 내 제공되는 기사, 이미지, 요약 내용 등 모든 콘텐츠의 저작권은 해당 원저작자 또는 정당한 권리자에게 귀속됩니다.\n이용자는 회사가 정한 범위 내에서만 이를 개인적, 비상업적 용도로 이용할 수 있으며, 이를 위반하여 발생하는 문제에 대한 책임은 이용자 본인에게 있습니다.\n\n**제7조(면책)**\n회사는 천재지변 등 불가항력 사유로 인한 서비스 중단에 대해 책임을 지지 않습니다.\n또한 이용자의 귀책사유로 인한 서비스 이용 장애에 대해서도 책임을 지지 않습니다.\n\n**제8조(관할법원 및 준거법)**\n서비스와 관련된 분쟁은 대한민국 법을 적용하며, 관할법원은 민사소송법에 따릅니다.\n\n부칙\n본 약관은 2025년 10월 31일부터 시행합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**第一条（目的）**\n本条款旨在规定 TapTap（以下简称“公司”）与用户之间有关公司提供的文章摘要与收藏服务（以下简称“服务”）的权利、义务和责任。\n\n**第二条（定义）**\n“用户”是指依据本条款使用公司所提供服务的任何人。\n用户无需注册会员或登录，即可通过 Safari 扩展和应用使用本服务。\n\n**第三条（条款的效力与修改）**\n本条款自发布于服务内时生效。\n公司可在不违反适用法律的范围内修改本条款，并会在服务内公告变更。\n\n**第四条（服务的提供与变更）**\n因系统维护等不可避免的原因，服务可能暂时中断。\n服务内容可能依据公司的政策进行调整。\n\n**第五条（个人信息）**\n公司仅收集和使用与服务相关的必要最少个人信息。\n公司不会另行保存用户的个人信息，也不会将其与登录或会员信息关联。\n个人信息的其他事项以单独的《隐私政策》为准。\n\n**第六条（著作权）**\n服务提供的文章、图片、摘要及其他内容的著作权归原作者或合法权利人所有。\n用户仅可在公司规定的范围内将其用于个人、非商业用途。因违反规定而产生的问题由用户本人负责。\n\n**第七条（免责声明）**\n因自然灾害等不可抗力导致服务中断的，公司不承担责任。\n因用户自身原因造成的服务使用障碍，公司亦不承担责任。\n\n**第八条（管辖法院与适用法律）**\n与服务相关的争议适用大韩民国法律，管辖法院依照《民事诉讼法》确定。\n\n附则\n本条款自 2025 年 10 月 31 日起施行。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**第一條（目的）**\n本條款旨在規定 TapTap（以下稱「公司」）與使用者之間，關於公司提供的文章摘要與收藏服務（以下稱「服務」）的權利、義務及責任。\n\n**第二條（定義）**\n「使用者」是指依本條款使用公司所提供服務的任何人。\n使用者無須註冊會員或登入，即可透過 Safari 延伸功能及 App 使用本服務。\n\n**第三條（條款效力與修改）**\n本條款自刊載於服務內時生效。\n公司得在不違反適用法令的範圍內修改本條款，並會在服務內公告變更。\n\n**第四條（服務提供與變更）**\n因系統維護等不可避免的原因，服務可能暫時中斷。\n服務內容可能依公司的政策調整。\n\n**第五條（個人資料）**\n公司僅蒐集及使用提供服務所需的最低限度個人資料。\n公司不會另行儲存使用者的個人資料，也不會將其與登入或會員資料連結。\n個人資料的其他事項依另行訂定的《隱私權政策》辦理。\n\n**第六條（著作權）**\n服務提供的文章、圖片、摘要及其他內容，其著作權均屬原作者或合法權利人所有。\n使用者僅得在公司規定範圍內將內容用於個人、非商業用途。違反規定所衍生的問題由使用者自行負責。\n\n**第七條（免責聲明）**\n因天災等不可抗力造成服務中斷，公司不承擔責任。\n因使用者自身原因造成服務使用障礙，公司亦不承擔責任。\n\n**第八條（管轄法院與準據法）**\n與服務相關的爭議適用大韓民國法律，管轄法院依《民事訴訟法》確定。\n\n附則\n本條款自 2025 年 10 月 31 日起施行。"
+          }
+        }
+      }
+    },
+    "terms.mac": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Article 1 (Purpose)\nThese Terms govern the rights, obligations, and responsibilities of TapTap (the “Company”) and users regarding the Company’s article summarization and clipping service (the “Service”).\n\nArticle 2 (Definitions)\n“User” means anyone who uses the Service provided by the Company under these Terms.\nThe Service is available through the Safari extension and app without registration or login.\n\nArticle 3 (Effect and Changes to the Terms)\nThese Terms take effect when posted within the Service.\nThe Company may amend these Terms as long as the amendments do not violate applicable laws, and will announce changes within the Service.\n\nArticle 4 (Provision and Changes to the Service)\nThe Service may be temporarily suspended when unavoidable, including for system maintenance.\nThe Service’s features may change in accordance with Company policy.\n\nArticle 5 (Personal Information)\nThe Company collects and uses only the minimum personal information necessary in connection with the Service.\nThe Company does not separately store users’ personal information or link it to login or membership information.\nOther matters concerning personal information are governed by the separate Privacy Policy.\n\nArticle 6 (Copyright)\nCopyright in articles, images, summaries, and other content provided through the Service belongs to the original authors or other rightful owners.\nUsers may use this content only for personal, non-commercial purposes and within the scope set by the Company. Users are responsible for issues arising from violations.\n\nArticle 7 (Disclaimer)\nThe Company is not liable for service interruptions caused by force majeure, including natural disasters.\nThe Company is also not liable for service disruptions attributable to a user.\n\nArticle 8 (Jurisdiction and Governing Law)\nDisputes related to the Service are governed by the laws of the Republic of Korea, and the competent court is determined under the Civil Procedure Act.\n\nSupplementary Provision\nThese Terms take effect on July 15, 2026."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artículo 1 (Objeto)\nEstas condiciones regulan los derechos, obligaciones y responsabilidades de TapTap (la «Empresa») y sus usuarios respecto al servicio de resumen y guardado de artículos (el «Servicio»).\n\nArtículo 2 (Definiciones)\n«Usuario» es cualquier persona que utiliza el Servicio ofrecido por la Empresa conforme a estas condiciones.\nEl Servicio está disponible mediante la extensión de Safari y la aplicación, sin registro ni inicio de sesión.\n\nArtículo 3 (Vigencia y modificación)\nEstas condiciones entran en vigor al publicarse en el Servicio.\nLa Empresa puede modificarlas siempre que no infrinjan la legislación aplicable y anunciará los cambios en el Servicio.\n\nArtículo 4 (Prestación y cambios del Servicio)\nEl Servicio puede interrumpirse temporalmente por causas inevitables, como tareas de mantenimiento.\nLas funciones del Servicio pueden cambiar conforme a la política de la Empresa.\n\nArtículo 5 (Datos personales)\nLa Empresa recopila y utiliza únicamente los datos personales mínimos necesarios para prestar el Servicio.\nLa Empresa no almacena por separado los datos personales de los usuarios ni los vincula con información de acceso o de membresía.\nLos demás aspectos relativos a los datos personales se rigen por la Política de privacidad independiente.\n\nArtículo 6 (Derechos de autor)\nLos derechos de autor de los artículos, imágenes, resúmenes y demás contenidos del Servicio pertenecen a sus autores originales o titulares legítimos.\nEl usuario solo podrá utilizarlos con fines personales y no comerciales, dentro del alcance establecido por la Empresa. El usuario será responsable de los problemas derivados de su incumplimiento.\n\nArtículo 7 (Exención de responsabilidad)\nLa Empresa no será responsable de las interrupciones causadas por fuerza mayor, como desastres naturales.\nTampoco será responsable de los problemas del Servicio atribuibles al usuario.\n\nArtículo 8 (Jurisdicción y ley aplicable)\nLas controversias relativas al Servicio se regirán por las leyes de la República de Corea y el tribunal competente se determinará conforme a la Ley de Enjuiciamiento Civil.\n\nDisposición adicional\nEstas condiciones entran en vigor el 15 de julio de 2026."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第1条（目的）\n本規約は、TapTap（以下「当社」）が提供する記事の要約および保存サービス（以下「本サービス」）の利用に関する当社と利用者の権利、義務および責任を定めるものです。\n\n第2条（定義）\n「利用者」とは、本規約に従って当社の本サービスを利用するすべての人をいいます。\n本サービスは、会員登録やログインをせずにSafari拡張機能およびアプリから利用できます。\n\n第3条（規約の効力および変更）\n本規約は、本サービス内に掲載した時点で効力を生じます。\n当社は、適用法令に違反しない範囲で本規約を変更でき、変更時は本サービス内で告知します。\n\n第4条（サービスの提供および変更）\nシステムの保守などやむを得ない場合、本サービスを一時停止することがあります。\n本サービスの内容は当社の方針により変更される場合があります。\n\n第5条（個人情報）\n当社は、本サービスの利用に関して必要最小限の個人情報のみを取得・利用します。\n当社は利用者の個人情報を別途保存せず、ログイン情報や会員情報にも紐付けません。\n個人情報に関するその他の事項は、別途定めるプライバシーポリシーに従います。\n\n第6条（著作権）\n本サービスで提供される記事、画像、要約その他のコンテンツの著作権は、各原著作者または正当な権利者に帰属します。\n利用者は当社が定める範囲内で、個人的かつ非商業的な目的に限り利用できます。違反により生じた問題は利用者本人が責任を負います。\n\n第7条（免責）\n当社は、自然災害などの不可抗力によるサービスの中断について責任を負いません。\n利用者の責に帰すべき事由によるサービス利用上の障害についても責任を負いません。\n\n第8条（管轄裁判所および準拠法）\n本サービスに関する紛争には大韓民国法を適用し、管轄裁判所は民事訴訟法に従います。\n\n附則\n本規約は2026年7月15日から施行します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제1조(목적)\n이 약관은 탭탭 TapTap(이하 ‘회사‘)이 제공하는 기사 요약 및 스크랩 서비스(이하 ‘서비스‘)의 이용과 관련하여 회사와 이용자 간의 권리, 의무 및 책임사항을 규정함을 목적으로 합니다.\n\n제2조(정의)\n‘이용자‘란 본 약관에 따라 회사가 제공하는 서비스를 이용하는 모든 자를 말합니다.\n본 서비스는 별도의 회원가입 또는 로그인 절차 없이 Safari 확장 기능 및 앱을 통해 이용할 수 있습니다.\n\n제3조(약관의 효력 및 변경)\n본 약관은 서비스 내에 게시함으로써 효력이 발생합니다.\n회사는 관련 법령을 위배하지 않는 범위 내에서 약관을 변경할 수 있으며, 변경 시 서비스 내에 공지합니다.\n\n제4조(서비스의 제공 및 변경)\n시스템 점검 등 불가피한 사유가 있는 경우 서비스 제공이 일시 중단될 수 있습니다.\n서비스의 내용은 회사의 정책에 따라 변경될 수 있습니다.\n\n제5조(개인정보보호)\n회사는 본 서비스 이용과 관련하여 최소한의 개인정보만을 수집·이용합니다.\n회사는 이용자의 개인정보를 별도로 저장하거나 로그인·회원정보와 연계하지 않습니다.\n기타 개인정보 관련 사항은 별도의 개인정보처리방침에 따릅니다.\n\n제6조(저작권)\n서비스 내 제공되는 기사, 이미지, 요약 내용 등 모든 콘텐츠의 저작권은 해당 원저작자 또는 정당한 권리자에게 귀속됩니다.\n이용자는 회사가 정한 범위 내에서만 이를 개인적, 비상업적 용도로 이용할 수 있으며, 이를 위반하여 발생하는 문제에 대한 책임은 이용자 본인에게 있습니다.\n\n제7조(면책)\n회사는 천재지변 등 불가항력 사유로 인한 서비스 중단에 대해 책임을 지지 않습니다.\n또한 이용자의 귀책사유로 인한 서비스 이용 장애에 대해서도 책임을 지지 않습니다.\n\n제8조(관할법원 및 준거법)\n서비스와 관련된 분쟁은 대한민국 법을 적용하며, 관할법원은 민사소송법에 따릅니다.\n\n부칙\n이 약관은 2026년 7월 15일부터 시행합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第一条（目的）\n本条款旨在规定 TapTap（以下简称“公司”）与用户之间有关公司提供的文章摘要与收藏服务（以下简称“服务”）的权利、义务和责任。\n\n第二条（定义）\n“用户”是指依据本条款使用公司所提供服务的任何人。\n用户无需注册会员或登录，即可通过 Safari 扩展和应用使用本服务。\n\n第三条（条款的效力与修改）\n本条款自发布于服务内时生效。\n公司可在不违反适用法律的范围内修改本条款，并会在服务内公告变更。\n\n第四条（服务的提供与变更）\n因系统维护等不可避免的原因，服务可能暂时中断。\n服务内容可能依据公司的政策进行调整。\n\n第五条（个人信息）\n公司仅收集和使用与服务相关的必要最少个人信息。\n公司不会另行保存用户的个人信息，也不会将其与登录或会员信息关联。\n个人信息的其他事项以单独的《隐私政策》为准。\n\n第六条（著作权）\n服务提供的文章、图片、摘要及其他内容的著作权归原作者或合法权利人所有。\n用户仅可在公司规定的范围内将其用于个人、非商业用途。因违反规定而产生的问题由用户本人负责。\n\n第七条（免责声明）\n因自然灾害等不可抗力导致服务中断的，公司不承担责任。\n因用户自身原因造成的服务使用障碍，公司亦不承担责任。\n\n第八条（管辖法院与适用法律）\n与服务相关的争议适用大韩民国法律，管辖法院依照《民事诉讼法》确定。\n\n附则\n本条款自2026年7月15日起施行。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第一條（目的）\n本條款旨在規定 TapTap（以下稱「公司」）與使用者之間，關於公司提供的文章摘要與收藏服務（以下稱「服務」）的權利、義務及責任。\n\n第二條（定義）\n「使用者」是指依本條款使用公司所提供服務的任何人。\n使用者無須註冊會員或登入，即可透過 Safari 延伸功能及 App 使用本服務。\n\n第三條（條款效力與修改）\n本條款自刊載於服務內時生效。\n公司得在不違反適用法令的範圍內修改本條款，並會在服務內公告變更。\n\n第四條（服務提供與變更）\n因系統維護等不可避免的原因，服務可能暫時中斷。\n服務內容可能依公司的政策調整。\n\n第五條（個人資料）\n公司僅蒐集及使用提供服務所需的最低限度個人資料。\n公司不會另行儲存使用者的個人資料，也不會將其與登入或會員資料連結。\n個人資料的其他事項依另行訂定的《隱私權政策》辦理。\n\n第六條（著作權）\n服務提供的文章、圖片、摘要及其他內容，其著作權均屬原作者或合法權利人所有。\n使用者僅得在公司規定範圍內將內容用於個人、非商業用途。違反規定所衍生的問題由使用者自行負責。\n\n第七條（免責聲明）\n因天災等不可抗力造成服務中斷，公司不承擔責任。\n因使用者自身原因造成服務使用障礙，公司亦不承擔責任。\n\n第八條（管轄法院與準據法）\n與服務相關的爭議適用大韓民國法律，管轄法院依《民事訴訟法》確定。\n\n附則\n本條款自 2026 年 7 月 15 日起施行。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

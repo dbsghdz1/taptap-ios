@@ -15,8 +15,8 @@ struct LinkDetailSegment: View {
   @Binding var selectedTab: Tab
   
   enum Tab: String, CaseIterable, Identifiable {
-    case summary = "하이라이트"
-    case memo = "추가 메모"
+    case summary = "Highlights"
+    case memo = "Notes"
     var id: String { rawValue }
   }
   
@@ -47,7 +47,7 @@ extension LinkDetailSegment {
               selectedTab = tab
             }
           } label: {
-            Text(tab.rawValue)
+            Text(NSLocalizedString(tab.rawValue, comment: ""))
               .font(.B1_M)
               .foregroundStyle(selectedTab == tab ? .bl6 : .caption3)
               .frame(maxWidth: .infinity)

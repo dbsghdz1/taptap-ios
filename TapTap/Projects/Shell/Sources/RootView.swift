@@ -24,7 +24,7 @@ public struct RootView: View {
   @State private var linkListViewModel = LinkListViewModel()
   @State private var selectedDetail: DetailDestination = .linkList
   @State private var isSaveSuccessToastPresented: Bool = false
-  @State private var saveSuccessCategoryName: String = "전체"
+  @State private var saveSuccessCategoryName: String = String(localized: "All")
   @State private var saveSuccessToastID: UUID = UUID()
   @State private var isAddCategoryPopoverPresented: Bool = false
   @State private var newCategoryName: String = ""
@@ -34,6 +34,7 @@ public struct RootView: View {
   @ObservedObject var searchViewModel: SearchViewModel
   private let options: ShellOptions
   @Binding private var addLinkRequest: String?
+  @Binding private var openArticleRequest: String?
   @State private var addLinkURL: String = ""
   @State private var isSearchOverlayPresented: Bool = false
   
@@ -58,11 +59,13 @@ public struct RootView: View {
   public init(
     searchViewModel: SearchViewModel,
     options: ShellOptions = ShellOptions(),
-    addLinkRequest: Binding<String?> = .constant(nil)
+    addLinkRequest: Binding<String?> = .constant(nil),
+    openArticleRequest: Binding<String?> = .constant(nil)
   ) {
     self.searchViewModel = searchViewModel
     self.options = options
     self._addLinkRequest = addLinkRequest
+    self._openArticleRequest = openArticleRequest
   }
 
   private var isSeeAllSelected: Bool {
@@ -205,7 +208,7 @@ public struct RootView: View {
             .onTapGesture { closeEditCategoryPopover() }
 
           AddCategoryPopover(
-            title: "카테고리 수정하기",
+            title: String(localized: "Edit category"),
             categoryName: $editCategoryName,
             selectedIconNumber: $editCategoryIconNumber,
             isDuplicateName: isDuplicateEditCategoryName,
@@ -277,7 +280,7 @@ public struct RootView: View {
         if let category = categoryPendingDeletion.flatMap(category(id:)) {
           // MacAlertDialog가 배경 딤을 자체적으로 그리므로 별도 딤 레이어는 두지 않는다.
           MacAlertDialog(
-            title: "이 카테고리를 삭제할까요?",
+            title: String(localized: "Delete this category?"),
             message: deleteCategoryMessage(for: category),
             width: 536,
             onCancel: { categoryPendingDeletion = nil },
@@ -298,6 +301,14 @@ public struct RootView: View {
         guard let url else { return }
         addLinkRequest = nil
         showAddLink(url: url)
+      }
+      .onChange(of: openArticleRequest, initial: true) { _, articleID in
+        guard let articleID else { return }
+        openArticleRequest = nil
+        let descriptor = FetchDescriptor<ArticleItem>(predicate: #Predicate { $0.id == articleID })
+        guard let article = try? modelContext.fetch(descriptor).first else { return }
+        ShellEvents.send(.linkOpenedFromReminder)
+        showArticleDetail(article)
       }
       .onChange(of: isSearchOverlayPresented) { _, isPresented in
         if isPresented { ShellEvents.send(.screenViewed(.search)) }
@@ -465,7 +476,7 @@ public struct RootView: View {
   /// `CategoryCommand.deleteCategory(id:)`가 링크의 `category`를 nil로 만드는 동작과 대응한다.
   private func deleteCategoryMessage(for category: CategoryItem) -> String {
     let linkCount = (category.links ?? []).count
-    return "‘\(category.categoryName)’ 카테고리와 \(linkCount)개의 링크가 삭제되며, 포함된 링크는 전체로 이동돼요"
+    return String(format: String(localized: "Delete “%@”? Its links (%@) will stay in All."), String(describing: category.categoryName), String(describing: linkCount))
   }
 
   private func deleteCategory(_ categoryID: UUID) {
@@ -604,9 +615,13 @@ public struct RootView: View {
   }
 
   private func openArticleDetail(_ article: ArticleItem) {
+    ShellEvents.send(.linkOpened(isFromSearch: true))
+    showArticleDetail(article)
+  }
+
+  private func showArticleDetail(_ article: ArticleItem) {
     article.lastViewedDate = Date()
     try? modelContext.save()
-    ShellEvents.send(.linkOpened(isFromSearch: true))
 
     selectedDetail = .linkList
     isSearchOverlayPresented = false
@@ -632,7 +647,7 @@ public struct RootView: View {
     let context: LinkListViewModel.OpenedLinkTab.Context = article.category.map { .category($0.id) } ?? .allLinks
     linkListViewModel.selectContext(context)
 
-    saveSuccessCategoryName = article.category?.categoryName ?? "전체"
+    saveSuccessCategoryName = article.category?.categoryName ?? String(localized: "All")
     saveSuccessToastID = UUID()
     isSaveSuccessToastPresented = true
   }
@@ -660,11 +675,11 @@ private struct SaveSuccessToast: View {
   var body: some View {
     HStack(spacing: 12) {
       VStack(alignment: .leading, spacing: 2) {
-        Text("링크를 저장했어요!")
+        Text(String(localized: "Link saved"))
           .font(.system(size: 14, weight: .semibold))
           .foregroundStyle(Color.text1)
         
-        Text("\(categoryName)에서 확인할 수 있어요")
+        Text(String(format: String(localized: "Find it in %@"), String(describing: categoryName)))
           .font(.system(size: 12, weight: .medium))
           .foregroundStyle(Color.caption1)
       }

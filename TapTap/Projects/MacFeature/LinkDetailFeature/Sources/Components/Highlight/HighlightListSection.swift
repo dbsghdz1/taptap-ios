@@ -95,9 +95,9 @@ private extension HighlightListSection {
       if let highlight = highlights.first(where: { $0.id == highlightID }) {
         MacPopup(
           normalImage: Image(icon: MacIcon.plusCircle),
-          normalTitle: "메모 추가하기",
+          normalTitle: String(localized: "Add note"),
           dangerImage: Image(icon: MacIcon.trashBold),
-          dangerTitle: "삭제하기",
+          dangerTitle: String(localized: "Delete"),
           onNormalTap: {
             popupTarget = nil
             onAddComment(highlight)
@@ -114,9 +114,9 @@ private extension HighlightListSection {
          let comment = highlight.comments.first(where: { $0.id == commentID }) {
         MacPopup(
           normalImage: Image(icon: MacIcon.edit),
-          normalTitle: "수정하기",
+          normalTitle: String(localized: "Edit"),
           dangerImage: Image(icon: MacIcon.trashBold),
-          dangerTitle: "삭제하기",
+          dangerTitle: String(localized: "Delete"),
           onNormalTap: {
             popupTarget = nil
             onEditComment(highlight, comment)

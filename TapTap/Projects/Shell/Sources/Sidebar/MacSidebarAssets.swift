@@ -185,6 +185,6 @@ struct SeeMoreButton: View {
     .contentShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
     .onHover { isHovered = $0 }
     .animation(SidebarHover.animation, value: isHovered)
-    .accessibilityLabel("더보기")
+    .accessibilityLabel(String(localized: "More"))
   }
 }

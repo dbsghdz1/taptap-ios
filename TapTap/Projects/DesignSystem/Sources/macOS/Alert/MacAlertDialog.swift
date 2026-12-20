@@ -37,8 +37,8 @@ public struct MacAlertDialog: View {
   public init(
     title: String,
     message: String,
-    cancelTitle: String = "취소",
-    destructiveTitle: String = "삭제",
+    cancelTitle: String = String(localized: "Cancel"),
+    destructiveTitle: String = String(localized: "Delete"),
     width: CGFloat = 560,
     onCancel: @escaping () -> Void,
     onDestructive: @escaping () -> Void
@@ -112,8 +112,8 @@ public struct MacAlertDialog: View {
 #if DEBUG
 #Preview {
   MacAlertDialog(
-    title: "이 링크를 삭제할까요?",
-    message: "삭제한 링크는 복구할 수 없어요",
+    title: String(localized: "Delete this link?"),
+    message: String(localized: "Deleted links can’t be recovered."),
     onCancel: {},
     onDestructive: {}
   )

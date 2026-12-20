@@ -38,7 +38,7 @@ extension OpenSourceListView {
   
   private var naivgationBar: some View {
     TopAppBarDefaultRightIconx(
-      title: "사용된 오픈소스",
+      title: String(localized: "Open source licenses"),
       onTapBackButton: { store.send(.backButtonTapped) }
     )
   }

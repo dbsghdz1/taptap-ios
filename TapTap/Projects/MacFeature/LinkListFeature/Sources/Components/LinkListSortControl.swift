@@ -15,13 +15,13 @@ struct LinkListSortControl: View {
   
   var body: some View {
     HStack(spacing: 5) {
-      sortButton(title: "오래된순", order: .oldest)
+      sortButton(title: String(localized: "Oldest first"), order: .oldest)
       
       Rectangle()
         .fill(Color.divider2)
         .frame(width: 1, height: 15.5)
       
-      sortButton(title: "최신순", order: .latest)
+      sortButton(title: String(localized: "Newest first"), order: .latest)
     }
   }
 }

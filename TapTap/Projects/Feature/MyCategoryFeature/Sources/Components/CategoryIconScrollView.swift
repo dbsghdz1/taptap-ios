@@ -24,7 +24,7 @@ public struct CategoryIconScrollView {
 extension CategoryIconScrollView: View {
   public var body: some View {
     VStack(spacing: 0) {
-      Text("카테고리 아이콘")
+      Text(String(localized: "Category icon"))
         .font(.B2_SB)
         .foregroundStyle(.caption1)
         .frame(maxWidth: .infinity, alignment: .leading)

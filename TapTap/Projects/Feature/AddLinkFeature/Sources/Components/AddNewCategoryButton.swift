@@ -20,7 +20,7 @@ struct AddNewCategoryButton: View {
           .renderingMode(.template)
           .foregroundStyle(.bl6)
           .frame(width: 20, height: 20)
-        Text("새 카테고리")
+        Text(String(localized: "New category"))
           .font(.B2_SB)
           .foregroundStyle(.bl6)
       }

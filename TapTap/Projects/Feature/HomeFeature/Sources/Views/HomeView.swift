@@ -89,8 +89,8 @@ extension HomeView: View {
         queue: .main
       ) { notification in
         let category = notification.object as? CategoryItem
-        let categoryName = category?.categoryName ?? "전체"
-        let message = "\(categoryName)에 링크를 저장했어요!"
+        let categoryName = category?.categoryName ?? String(localized: "All")
+        let message = String(format: String(localized: "Link saved to %@"), String(describing: categoryName))
         store.send(.showToast(message))
       }
     }
@@ -100,14 +100,14 @@ extension HomeView: View {
         object: nil,
         queue: .main
       ) { notification in
-        store.send(.showDeleteAlert("링크를 삭제했어요"))
+        store.send(.showDeleteAlert(String(localized: "Link deleted")))
         store.send(.fetchArticles)
       }
     }
     .overlay(alignment: .bottom) {
       if store.showToast {
         AlertBanner(
-          text: "링크를 저장했어요!",
+          text: String(localized: "Link saved"),
           message: store.toastMessage,
           style: .common
         )

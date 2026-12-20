@@ -34,7 +34,7 @@ extension MakeNewCategoryButton: View {
         DesignSystemAsset.promotionImage.swiftUIImage
           .resizable()
           .frame(width: 28, height: 28)
-        Text("새 카테고리 만들기")
+        Text(String(localized: "Create a category"))
           .font(.B1_SB)
           .foregroundStyle(.text1)
           .frame(minHeight: 36)

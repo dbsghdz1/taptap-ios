@@ -26,7 +26,7 @@ struct InlineCommentEditor: View {
 
       ZStack(alignment: .topLeading) {
         if text.isEmpty && !isFocused {
-          Text("하이라이트에 대한 메모를 입력해주세요")
+          Text(String(localized: "Write a note"))
             .font(.B2_M)
             .foregroundStyle(.caption2)
             .padding(.horizontal, 14)

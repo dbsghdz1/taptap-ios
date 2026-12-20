@@ -33,7 +33,7 @@ extension MyCategoryGridView: View {
                   .foregroundStyle(.text1)
                   .multilineTextAlignment(.leading)
                   .lineLimit(2)
-                Text("\((category.links ?? []).count)개")
+                Text(String(format: String(localized: "count.value"), String(describing: (category.links ?? []).count)))
                   .font(.B2_M)
                   .foregroundStyle(.caption2)
                 Spacer()

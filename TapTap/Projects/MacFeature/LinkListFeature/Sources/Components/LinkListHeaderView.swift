@@ -43,7 +43,7 @@ private extension LinkListHeaderView {
       
       Spacer(minLength: 0)
       
-      MacSmallCTAButton(title: "편집하기 ") {
+      MacSmallCTAButton(title: String(localized: "Edit")) {
         onEditTap()
       }
     }
@@ -63,7 +63,7 @@ private extension LinkListHeaderView {
       Button {
         onToggleSelectAll()
       } label: {
-        Text(isAllSelected ? "모두 선택 해제" : "모두 선택")
+        Text(isAllSelected ? String(localized: "Deselect all") : String(localized: "Select all"))
           .font(.B2_M)
           .foregroundStyle(.caption1)
           .padding(.horizontal, 10)

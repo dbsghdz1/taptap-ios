@@ -11,6 +11,7 @@ import SwiftUI
 import ComposableArchitecture
 
 import DesignSystem
+import Shared
 
 public struct ExtensionSettingView {
   @Bindable var store: StoreOf<ExtensionSettingFeature>
@@ -33,13 +34,13 @@ public struct ExtensionSettingView {
 extension ExtensionSettingView: View {
   public var body: some View {
     VStack(spacing: 0) {
-      TopAppBarDefaultRightIconx(title: "Safari 익스텐션 허용하기") {
+      TopAppBarDefaultRightIconx(title: String(localized: "Enable the Safari extension")) {
         store.send(.backButtonTapped)
       }
       VStack(spacing: 0) {
         Group {
-          Text("Safari 익스텐션을 허용해")
-          Text("하이라이트와 메모 기능을 사용해보세요")
+          Text(String(localized: "Allow Safari access"))
+          Text(String(localized: "to highlight and take notes"))
         }
         .font(.B1_M)
         .foregroundStyle(.caption1)
@@ -72,7 +73,7 @@ extension ExtensionSettingView: View {
       .padding(.horizontal, 20)
       Spacer()
         MainButton2(
-          "설정하기",
+          String(localized: "Set up"),
           style: .deep,
           hasGradient: false
         ) {
@@ -107,7 +108,9 @@ extension ExtensionSettingView {
     isOpeningSettings = true
 
     Task {
-      await playGuideVideo()
+      if Constants.showsKoreanGuideVideos {
+        await playGuideVideo()
+      }
       store.send(.settingButtonTapped)
       if !store.opensSettingsDirectly {
         openSettings()

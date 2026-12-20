@@ -31,7 +31,7 @@ extension EmptyArticleCard: View {
       Image(uiImage: DesignSystemAsset.emptyImage.image)
         .resizable()
         .frame(width: 120, height: 120)
-      Text("아직 저장한 링크가 없어요")
+      Text(String(localized: "No saved links yet"))
         .font(.B1_M)
         .foregroundStyle(.caption3)
     }
@@ -40,11 +40,11 @@ extension EmptyArticleCard: View {
   private var titleText: String {
     switch type {
     case .noLinks:
-      return "아직 저장한 링크가 없어요"
+      return String(localized: "No saved links yet")
     case .noRecentSearch:
-      return "최근 검색어가 아직 없어요"
+      return String(localized: "No recent searches")
     case .noSearchResult(let text):
-      return "‘\(text)’ 관련 링크를 찾을 수 없어요\n다른 단어로 검색해보세요"
+      return String(format: String(localized: "No links found for “%@”. Try another search."), String(describing: text))
     }
   }
 }

@@ -28,7 +28,7 @@ struct AddLinkCategoryCard: View {
             .lineLimit(2)
             .frame(maxWidth: .infinity, alignment: .leading)
           
-          Text(countText ?? "0개")
+          Text(countText ?? String(localized: "count.zero"))
             .font(.system(size: 12, weight: .medium))
             .foregroundStyle(isSelected ? Color.caption1 : Color.caption2)
         }

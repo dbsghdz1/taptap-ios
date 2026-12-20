@@ -30,7 +30,7 @@ public extension SearchResultView {
           SearchResultCard(
             title: item.title,
             date: formattedDate(item.createAt),
-            category: item.category?.categoryName ?? "전체",
+            category: item.category?.categoryName ?? String(localized: "All"),
             image: item.imageURL ?? "",
             linkURL: item.urlString,
             action: {
@@ -46,8 +46,8 @@ public extension SearchResultView {
 private extension SearchResultView {
   func formattedDate(_ date: Date) -> String {
     let formatter = DateFormatter()
-    formatter.locale = Locale(identifier: "ko_KR")
-    formatter.dateFormat = "yyyy.MM.dd"
+    formatter.locale = .current
+    formatter.setLocalizedDateFormatFromTemplate("yMMMd")
     return formatter.string(from: date)
   }
 }

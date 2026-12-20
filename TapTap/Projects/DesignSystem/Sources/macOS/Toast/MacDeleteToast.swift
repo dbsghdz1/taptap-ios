@@ -64,7 +64,7 @@ public extension MacDeleteToast {
         .padding(.leading, 16)
         .padding(.trailing, 12)
       
-      Text("'\(linkTitle)' 링크를 삭제했어요")
+      Text(String(format: String(localized: "Deleted “%@”"), String(describing: linkTitle)))
         .font(.B1_SB)
         .foregroundStyle(.text1)
       
@@ -95,7 +95,7 @@ public extension MacDeleteToast {
 #Preview {
   MacDeleteToast(
     linkTitle: "테스트링크",
-    actionTitle: "닫기",
+    actionTitle: String(localized: "Close"),
     onActionTap: {},
     onCloseTap: {}
   )
