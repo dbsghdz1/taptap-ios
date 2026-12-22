@@ -11,6 +11,7 @@ struct ExtensionEventContext: Equatable, Sendable {
   let osVersion: String
   let deviceModel: String
   let language: String?
+  let appLanguage: String?
 }
 
 enum ExtensionEventRequest {
@@ -69,7 +70,11 @@ enum ExtensionEventRequest {
     if let idfv = context.idfv {
       payload["idfv"] = idfv
     }
-    if let userProperties = userProperties(for: event.name) {
+    var userProperties = userProperties(for: event.name) ?? [:]
+    if let appLanguage = context.appLanguage {
+      userProperties["app_language"] = appLanguage
+    }
+    if !userProperties.isEmpty {
       payload["user_properties"] = userProperties
     }
     return payload
@@ -280,7 +285,8 @@ extension ExtensionEventUploader {
       osName: UIDevice.current.systemName.lowercased(),
       osVersion: UIDevice.current.systemVersion,
       deviceModel: deviceModel,
-      language: Locale.preferredLanguages.first
+      language: Locale.preferredLanguages.first,
+      appLanguage: containingAppBundle.flatMap { DisplayLanguage.current(bundle: $0) }
     )
   }
 
@@ -292,7 +298,8 @@ extension ExtensionEventUploader {
     osName: String,
     osVersion: String,
     deviceModel: String,
-    language: String?
+    language: String?,
+    appLanguage: String? = nil
   ) -> ExtensionEventContext? {
     let validIDFV = idfv.flatMap { $0 == emptyIDFV ? nil : $0 }
     let stored = storedDeviceID.flatMap { $0.isEmpty ? nil : $0 }
@@ -305,7 +312,8 @@ extension ExtensionEventUploader {
       osName: osName,
       osVersion: osVersion,
       deviceModel: deviceModel,
-      language: language
+      language: language,
+      appLanguage: appLanguage
     )
   }
 

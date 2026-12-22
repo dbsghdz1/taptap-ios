@@ -14,7 +14,8 @@ final class ExtensionEventUploaderTests: XCTestCase {
     osName: "ios",
     osVersion: "26.5",
     deviceModel: "iPhone17,3",
-    language: "ko-KR"
+    language: "ko-KR",
+    appLanguage: "ja"
   )
 
   override func setUp() {
@@ -59,7 +60,8 @@ final class ExtensionEventUploaderTests: XCTestCase {
     XCTAssertEqual(sent["ip"] as? String, "$remote")
     XCTAssertEqual(sent["library"] as? String, "taptap-extension/1")
     XCTAssertNil(sent["session_id"])
-    XCTAssertNil(sent["user_properties"])
+    XCTAssertEqual((sent["user_properties"] as? [String: Any])?["app_language"] as? String, "ja")
+    XCTAssertNil(sent["app_language"])
     XCTAssertEqual(properties["link_source"] as? String, "share_extension")
     XCTAssertEqual(properties["occurred_at"] as? String, "2023-11-14T22:13:20Z")
     XCTAssertEqual(properties["delivered_by"] as? String, "direct")
@@ -89,7 +91,9 @@ final class ExtensionEventUploaderTests: XCTestCase {
 
     XCTAssertEqual((highlight["user_properties"] as? [String: Any])?["has_highlighted"] as? Bool, true)
     XCTAssertEqual((activation["user_properties"] as? [String: Any])?["has_activated_extension"] as? Bool, true)
-    XCTAssertNil(memo["user_properties"])
+    XCTAssertEqual((highlight["user_properties"] as? [String: Any])?["app_language"] as? String, "ja")
+    XCTAssertEqual((memo["user_properties"] as? [String: Any])?["app_language"] as? String, "ja")
+    XCTAssertNil((memo["user_properties"] as? [String: Any])?["has_highlighted"])
   }
 
   func test_값이_없는_기기_정보는_싣지_않는다() {
@@ -101,7 +105,8 @@ final class ExtensionEventUploaderTests: XCTestCase {
       osName: "ios",
       osVersion: "26.5",
       deviceModel: "iPhone17,3",
-      language: nil
+      language: nil,
+      appLanguage: nil
     )
 
     let payload = ExtensionEventRequest.payload(for: event("memo_saved"), context: bare)
@@ -109,6 +114,7 @@ final class ExtensionEventUploaderTests: XCTestCase {
     XCTAssertNil(payload["idfv"])
     XCTAssertNil(payload["app_version"])
     XCTAssertNil(payload["language"])
+    XCTAssertNil(payload["user_properties"])
   }
 
   func test_받았다는_응답이면_보관함에서_지운다() {
