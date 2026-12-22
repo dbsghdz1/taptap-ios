@@ -75,6 +75,13 @@ final class AnalyticsEventTests: XCTestCase {
     XCTAssertEqual(UsageEvent.firstHighlightCardDismissed.event.name, "first_highlight_card_dismiss")
   }
 
+  func test_표시_언어_유저프로퍼티() {
+    for language in ["ko", "en", "ja", "es", "zh-Hans", "zh-Hant"] {
+      XCTAssertEqual(AnalyticsUserProperty.appLanguage(language).name, "app_language")
+      XCTAssertEqual(AnalyticsUserProperty.appLanguage(language).value, .string(language))
+    }
+  }
+
   func test_확장_활성화_유저프로퍼티() {
     XCTAssertEqual(AnalyticsUserProperty.hasActivatedExtension(true).name, "has_activated_extension")
     XCTAssertEqual(AnalyticsUserProperty.hasActivatedExtension(true).value, .bool(true))

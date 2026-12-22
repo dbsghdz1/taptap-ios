@@ -37,6 +37,7 @@ struct NbsApp: App {
       guard phase == .active else { return }
       appDelegate.deliverPendingExtensionEvents(trigger: .foreground)
       appDelegate.updateExtensionState()
+      appDelegate.updateAppLanguage()
     }
   }
 }
@@ -53,6 +54,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     UNUserNotificationCenter.current().delegate = self
     analytics.start()
     analytics.setUserProperty(.deviceShell(UIDevice.current.userInterfaceIdiom == .pad ? "pad" : "phone"))
+    updateAppLanguage()
     shareAnalyticsStateWithExtensions()
     deliverPendingExtensionEvents(trigger: .appLaunch)
     return true
@@ -61,6 +63,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
   private func shareAnalyticsStateWithExtensions() {
     ExtensionEventUploader.setDebugRemoteDeliveryEnabled(AnalyticsConfiguration.fromMainBundle().isRemoteDeliveryEnabled)
     ExtensionEventUploader.saveDeviceID(analytics.deviceIdentifier(AmplitudeAnalyticsProvider.providerIdentifier))
+  }
+
+  func updateAppLanguage() {
+    guard let language = DisplayLanguage.current() else { return }
+    analytics.setUserProperty(.appLanguage(language))
   }
 
   func updateExtensionState() {
