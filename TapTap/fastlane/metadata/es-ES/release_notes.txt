@@ -1,1 +1,1 @@
-Corregimos una pantalla en blanco que no se podía cerrar al compartir texto. Si el texto incluye un enlace, ahora puedes guardarlo.
+Mejoras internas para entender mejor cómo se usa la app.
